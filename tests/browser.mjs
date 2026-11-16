@@ -1,0 +1,44 @@
+import {validateCatalog,loadImages} from '../js/assets.js';
+import {makeLayout,presetState} from '../js/layout.js';
+import {Renderer} from '../js/renderer.js';
+const output=document.getElementById('result');
+try {
+  const catalog=validateCatalog(await(await fetch('../data/assets.json')).json());
+  // Paths are intentionally site-relative. This test page lives one directory below index.
+  const testCatalog=structuredClone(catalog);
+  for(const a of testCatalog.assets)a.path='../'+a.path;
+  const {images,missing}=await loadImages(testCatalog);
+  if(missing.length)throw Error('Missing images: '+missing.join(', '));
+  const canvas=()=>{const c=document.createElement('canvas');c.width=c.height=1024;return c;};
+  const results=[];
+  const empty=presetState('empty',catalog),items=makeLayout(catalog,empty),full=canvas(),back=canvas();
+  new Renderer(full).draw(catalog,images,items,empty);
+  new Renderer(back).draw(catalog,images,items.filter(i=>i.assetId!=='bowl_aka_front'),empty);
+  const a=full.getContext('2d').getImageData(0,0,1024,1024).data,b=back.getContext('2d').getImageData(0,0,1024,1024).data;
+  let differences=0,max=0;for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-b[i]);if(d)differences++;max=Math.max(max,d);}
+  if(differences)throw Error(`Empty bowl differs in ${differences} channels (max ${max})`);
+  results.push('PASS：空のお椀 前面ON/OFFの全RGBA画素一致（差分0）');
+  const fixtures=[['empty','01-empty','空のお椀'],['A','02-sumashi','すまし汁＋角餅＋具材2種類'],['miso','03-miso','白味噌＋丸餅＋具材4種類'],['D','04-all','具材全部入り']];
+  for(const[key,id,title]of fixtures){
+    const state=presetState(key,catalog),c=canvas(),renderer=new Renderer(c);c.id=id;
+    renderer.draw(catalog,images,makeLayout(catalog,state),state);
+    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG failed');
+    const decoded=await createImageBitmap(blob);if(decoded.width!==1024||decoded.height!==1024)throw Error('PNG size');decoded.close();
+    const section=document.createElement('section'),h=document.createElement('h2'),link=document.createElement('a');h.textContent=title;link.href=URL.createObjectURL(blob);link.download=id+'.png';link.textContent=title+' PNG保存';section.append(h,c,link);document.getElementById('gallery').append(section);
+  }
+  results.push('PASS：4プリセットのPNGエンコード/デコード・1024×1024');
+  const front=new Renderer(canvas()).exportFront(catalog,images);
+  if(front.width!==1536||front.height!==1024)throw Error('Front source canvas mismatch');
+  const fc=front.getContext('2d');if(fc.getImageData(768,150,1,1).data[3]!==0||fc.getImageData(768,800,1,1).data[3]===0)throw Error('Front mask includes interior or loses exterior');
+  results.push('PASS：前面PNG 1536×1024・内側は透明・外壁を保持');
+  // All illustrations and controls get at least one actual Canvas render beyond the fixtures.
+  const c=canvas(),renderer=new Renderer(c);
+  for(const asset of catalog.assets.filter(a=>a.category==='ingredient'))for(const soup of ['soup_sumashi','soup_shiromiso']){
+    const state={...presetState('base',catalog),soup,ingredients:[asset.id],effects:['steam','soup_highlight','bubbles','yuzu','shichimi']};renderer.draw(catalog,images,makeLayout(catalog,state),state);
+  }
+  for(const mochi of ['mochi_square','mochi_round'])for(const size of ['small','medium','large'])for(const count of [1,2,3]){const state={...presetState('base',catalog),mochi,size,count};renderer.draw(catalog,images,makeLayout(catalog,state),state);}
+  const curved=structuredClone(catalog);curved.regions.soup.type='bezier';curved.regions.soup.top=.9;curved.regions.soup.rotation=3;curved.frontMask.curves[0][3]-=8;
+  renderer.draw(curved,images,makeLayout(curved,presetState('D',curved)),presetState('D',curved),{mask:true,front:true,points:true});
+  results.push('PASS：全12具材×2汁、餅18パターン、全演出、ベジェマスクをCanvas描画');
+  output.textContent=results.join('\n');
+} catch(error){output.textContent='FAIL: '+error.message;}

@@ -1,0 +1,41 @@
+export const DEFAULT_STATE = {bowl:'bowl_aka',soup:'soup_sumashi',mochi:'mochi_square',size:'medium',count:1,ingredients:['chicken','daikon','carrot_flower','shiitake_decorated','mitsuba'],effects:['steam','soup_highlight'],counts:{},seed:42};
+export function random(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+export function presetState(key,catalog){
+ const presets={empty:{soup:'',count:0,ingredients:[],effects:[]},base:{ingredients:[],effects:[]},A:{ingredients:['chicken','mitsuba']},B:{mochi:'mochi_round',count:2,ingredients:['daikon','carrot_flower']},C:{},miso:{soup:'soup_shiromiso',mochi:'mochi_round',ingredients:['chicken','daikon','carrot_flower','shiitake_decorated']},D:{count:2,ingredients:catalog.assets.filter(a=>a.category==='ingredient').map(a=>a.id)}};
+ return {...structuredClone(DEFAULT_STATE),...presets[key]};
+}
+// Each illustration may contain several pieces; its whole group is one unit.
+const ROLE_SLOTS={protein:[[-128,27],[135,32],[-215,12]],root:[[116,-51],[-124,-47],[177,72],[-167,75]],mushroom:[[-64,79],[73,84],[207,-28]],leaf:[[42,-82]]};
+export function makeLayout(catalog,state,overrides={}){
+ const rng=random(state.seed),items=[],layout=catalog.layout;
+ const selected=catalog.assets.filter(a=>state.ingredients.includes(a.id)&&a.category==='ingredient');
+ const spread=selected.length<=3?layout.sparseSpread:selected.length<=6?layout.normalSpread:layout.denseSpread;
+ const shrink=selected.length>=7?layout.denseScale:1;
+ const add=(a,index,changes={})=>{const key=`${a.id}:${index}`;items.push({key,assetId:a.id,x:a.position.x,y:a.position.y,width:a.size.width,height:a.size.height,scale:1,rotation:a.rotation,z:a.order,visible:true,opacity:a.opacity,immersion:a.immersion,...changes,...overrides[key]});};
+ for(const a of catalog.assets){
+  if((a.category==='bowl'&&(a.id===state.bowl||a.parent===state.bowl))||(a.category==='soup'&&a.id===state.soup))add(a,0);
+  if(['effect','garnish'].includes(a.category))add(a,0,{visible:state.effects.includes(a.id)});
+ }
+ const base=catalog.assets.find(a=>a.id===state.mochi);
+ const mochi=state.size==='small'?catalog.assets.find(a=>a.variantOf===state.mochi)||base:base;
+ if(mochi)for(let i=0;i<state.count;i++)add(mochi,i,{x:layout.centerX+mochi.position.x-512+(i-(state.count-1)/2)*layout.mochiSpacing,y:layout.centerY+mochi.position.y-525+(i%2)*25,scale:(state.size==='large'?1.16:1)*(state.count===3?.92:1),rotation:mochi.rotation+(i-(state.count-1)/2)*8,z:mochi.order+i});
+ const used={};
+ for(const a of [...selected].sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id))){
+  const slots=ROLE_SLOTS[a.role]||ROLE_SLOTS.root;
+  for(let i=0;i<(state.counts[a.id]??a.defaultCount);i++){
+   const index=used[a.role]||0;used[a.role]=index+1;
+   const [dx,dy]=slots[index%slots.length],extra=Math.floor(index/slots.length);
+   let x=layout.centerX+a.position.x-512+dx*spread+(rng()-.5)*layout.jitter+extra*14;
+   let y=layout.centerY+a.position.y-525+dy*spread+(rng()-.5)*layout.jitter-extra*12;
+   const r=catalog.regions.food,angle=r.rotation*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
+   let localX=(x-r.cx)*cos+(y-r.cy)*sin,localY=-(x-r.cx)*sin+(y-r.cy)*cos;
+   const ry=r.ry*(r.type==='bezier'?(localY<0?r.top:r.bottom):1),d=Math.hypot(localX/r.rx,localY/ry);
+   if(d>.84){localX*=.84/d;localY*=.84/d;x=r.cx+localX*cos-localY*sin;y=r.cy+localX*sin+localY*cos;}
+   add(a,i,{x,y,scale:shrink,rotation:a.rotation+(rng()-.5)*12,z:a.role==='leaf'?a.order:a.order+(y>=layout.centerY?7:-10)+i*.01});
+  }
+ }
+ // Lock both halves to the same source canvas and transform.
+ const back=items.find(i=>i.assetId===state.bowl),front=items.find(i=>catalog.assets.find(a=>a.id===i.assetId)?.parent===state.bowl);
+ if(back&&front)for(const k of ['x','y','width','height','scale','rotation'])front[k]=back[k];
+ return items.sort((a,b)=>a.z-b.z||a.key.localeCompare(b.key));
+}

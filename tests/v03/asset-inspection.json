@@ -1,0 +1,1290 @@
+[
+  {
+    "path": "assets/bowls/bowl_aka.png",
+    "sha256": "8e17e83187a9246dbded01b84454e73cd67caaab977433301a8b83cd0701382b",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 724204,
+      "partial": 848660,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      180,
+      27,
+      1350,
+      999
+    ],
+    "marginFraction": 0.277,
+    "edgeLightDarkPixels": 124,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/effects/bubbles.png",
+    "sha256": "c9c750798c0e685f846cbd1472b402acf5e3247824db2046ed9f71a451fd3cc7",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 919552,
+      "partial": 653312,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        17,
+        12,
+        6,
+        0
+      ],
+      [
+        46,
+        35,
+        16,
+        0
+      ],
+      [
+        8,
+        5,
+        1,
+        0
+      ],
+      [
+        12,
+        8,
+        2,
+        0
+      ]
+    ],
+    "bounds": [
+      52,
+      50,
+      1496,
+      974
+    ],
+    "marginFraction": 0.1517,
+    "edgeLightDarkPixels": 17,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/effects/soup_highlight.png",
+    "sha256": "2a6df16209bbe531711c5e0498fb5cc7dc19dd9ef614b2ec1f6470cd48a6562e",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 1166360,
+      "partial": 406504,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "bounds": [
+      56,
+      119,
+      1493,
+      903
+    ],
+    "marginFraction": 0.2837,
+    "edgeLightDarkPixels": 109,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/effects/steam.png",
+    "sha256": "78d22e509d0b8d5c89899b1082fad29ea72023e4d19a7e621c2ad0e5bd77ec29",
+    "mode": "RGBA",
+    "size": [
+      1535,
+      1025
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 919650,
+      "partial": 653377,
+      "opaque": 348,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      45,
+      39,
+      1506,
+      987
+    ],
+    "marginFraction": 0.1197,
+    "edgeLightDarkPixels": 28427,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/garnish/shichimi.png",
+    "sha256": "708511659749d262f8d5c56724b0ed4d4abecf2ce3d924140e087a2de051df97",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 965109,
+      "partial": 607755,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "bounds": [
+      42,
+      66,
+      1489,
+      985
+    ],
+    "marginFraction": 0.1545,
+    "edgeLightDarkPixels": 354,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/garnish/yuzu.png",
+    "sha256": "ef947c50a34cab58bd99bcc2e176664df1b9e7b0d630f1ca4ebdea5e76f9705d",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 960774,
+      "partial": 612090,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      72,
+      134,
+      1470,
+      897
+    ],
+    "marginFraction": 0.3218,
+    "edgeLightDarkPixels": 1357,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/carrot_flower.png",
+    "sha256": "e94cf9fc7569eda1059e3cc9b94d0e29a930f638eb09af51ca852ad33f070780",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 797041,
+      "partial": 774812,
+      "opaque": 663,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      44,
+      158,
+      1243,
+      1124
+    ],
+    "marginFraction": 0.2635,
+    "edgeLightDarkPixels": 675,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/carrot_round.png",
+    "sha256": "df654b1335432513f431204ed93b1f3d7f2cc21091f2c05b2a7470b30cddd55d",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 811322,
+      "partial": 760763,
+      "opaque": 431,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      46,
+      169,
+      1215,
+      1113
+    ],
+    "marginFraction": 0.2982,
+    "edgeLightDarkPixels": 2900,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/chicken.png",
+    "sha256": "f813ecd2bd44ad8a55977b7f708d46ee2af6288a9a1b17db660eeccb51462aa2",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 778687,
+      "partial": 793279,
+      "opaque": 550,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      49,
+      116,
+      1210,
+      1137
+    ],
+    "marginFraction": 0.2462,
+    "edgeLightDarkPixels": 4073,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/ingredients/daikon.png",
+    "sha256": "1ba6353d0d808f07e5da39f1e34c5c65443006640f49de08452e696750643960",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 839221,
+      "partial": 733032,
+      "opaque": 263,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      47,
+      192,
+      1224,
+      1093
+    ],
+    "marginFraction": 0.3256,
+    "edgeLightDarkPixels": 5121,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/ingredients/kamaboko.png",
+    "sha256": "4b3c8cf823897c18aed7af669d1167b20a4fa925acd0bdca9794c9d3ebcb8e44",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 815159,
+      "partial": 757705,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "bounds": [
+      96,
+      95,
+      1455,
+      946
+    ],
+    "marginFraction": 0.2647,
+    "edgeLightDarkPixels": 405,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/mitsuba.png",
+    "sha256": "69de81ef86afdbf3f7e45ed3b033af7cb0711893416d5edd8975f0488775950c",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 1006193,
+      "partial": 566671,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        5,
+        1,
+        0
+      ]
+    ],
+    "bounds": [
+      165,
+      9,
+      1373,
+      1009
+    ],
+    "marginFraction": 0.232,
+    "edgeLightDarkPixels": 807,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/salmon.png",
+    "sha256": "17043093cec71f9959c08ce71d09c89c1f6d01b8dec8491ca6e54a53c03bafa8",
+    "mode": "RGBA",
+    "size": [
+      1774,
+      887
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 707540,
+      "partial": 865614,
+      "opaque": 384,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      40,
+      68,
+      1759,
+      822
+    ],
+    "marginFraction": 0.1763,
+    "edgeLightDarkPixels": 7601,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/ingredients/salmon_small.png",
+    "sha256": "b22bba6e37725d645de42fca6bce22f7bda6aca957afa1cb5a1dc09230dc1fba",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 1212549,
+      "partial": 360315,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      356,
+      257,
+      1305,
+      801
+    ],
+    "marginFraction": 0.6718,
+    "edgeLightDarkPixels": 701,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/satoimo.png",
+    "sha256": "e85ec2f218cf3477d6cb9516a56da39e83d250ee925a7198bebd036c72fdd5ce",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 693036,
+      "partial": 879828,
+      "opaque": 0,
+      "min": 0,
+      "max": 254
+    },
+    "corners": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      72,
+      17,
+      1477,
+      1001
+    ],
+    "marginFraction": 0.121,
+    "edgeLightDarkPixels": 114,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/ingredients/shiitake_decorated.png",
+    "sha256": "66c62184eb7384553388825ca4492e37b2a3ce34b2cd393f3519608597d7fc5d",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 621509,
+      "partial": 950342,
+      "opaque": 665,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      27,
+      115,
+      1231,
+      1141
+    ],
+    "marginFraction": 0.2144,
+    "edgeLightDarkPixels": 5056,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/ingredients/siitake_normal.png",
+    "sha256": "725fc787f62861a65ce0733096f069d27f44b114f6d8a0658a6ba834319588c2",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 630556,
+      "partial": 941433,
+      "opaque": 527,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      35,
+      129,
+      1241,
+      1142
+    ],
+    "marginFraction": 0.2231,
+    "edgeLightDarkPixels": 5440,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/ingredients/siitake_sliced.png",
+    "sha256": "13b9d8911b37b40dfe356d26d1500d7e0556731d7824b6c41e6213b42d83e90f",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 914166,
+      "partial": 657959,
+      "opaque": 391,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      50,
+      153,
+      1219,
+      1123
+    ],
+    "marginFraction": 0.2789,
+    "edgeLightDarkPixels": 7138,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/mochi/mochi_round.png",
+    "sha256": "5cb68a68f3c7c63368fee8d56f2a1f4486059d9102a363ba10da4709e58f4b9a",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 756775,
+      "partial": 815540,
+      "opaque": 201,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      71,
+      166,
+      1191,
+      1101
+    ],
+    "marginFraction": 0.3341,
+    "edgeLightDarkPixels": 1966,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/mochi/mochi_round_small.png",
+    "sha256": "f3be91e79a676238489f319fcd9aa490ad7058c5ae7fd83a0626bc18ea8a589c",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 1126280,
+      "partial": 446026,
+      "opaque": 210,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      221,
+      307,
+      1064,
+      971
+    ],
+    "marginFraction": 0.644,
+    "edgeLightDarkPixels": 3638,
+    "texture": false,
+    "warnings": [
+      "半透明の白/黒画素あり：輪郭を目視確認（湯気等は意図的な場合あり）"
+    ]
+  },
+  {
+    "path": "assets/mochi/mochi_square.png",
+    "sha256": "accad1af92485ee9356ec52d9db0380d66f1665e774dff60c507650ca255a1b9",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 832548,
+      "partial": 739748,
+      "opaque": 220,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      40,
+      179,
+      1222,
+      1116
+    ],
+    "marginFraction": 0.2957,
+    "edgeLightDarkPixels": 2173,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/mochi/mochi_square_small.png",
+    "sha256": "bf8b3ec4c6e374d763114ab0ebf23d80fd6acaba4c735a39db67b11d02c5d66b",
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "hasAlpha": true,
+    "alpha": {
+      "zero": 964538,
+      "partial": 607755,
+      "opaque": 223,
+      "min": 0,
+      "max": 255
+    },
+    "corners": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounds": [
+      102,
+      210,
+      1162,
+      1076
+    ],
+    "marginFraction": 0.4162,
+    "edgeLightDarkPixels": 1772,
+    "texture": false,
+    "warnings": []
+  },
+  {
+    "path": "assets/soups/soup_shiromiso.png.png",
+    "sha256": "76e836e60d94fe1565a930d37fef2f90f868ecd6f95ac7867d12f47bdc22fb06",
+    "mode": "RGB",
+    "size": [
+      1024,
+      1024
+    ],
+    "hasAlpha": false,
+    "alpha": {
+      "zero": 0,
+      "partial": 0,
+      "opaque": 1048576,
+      "min": 255,
+      "max": 255
+    },
+    "corners": [
+      [
+        252,
+        243,
+        224,
+        255
+      ],
+      [
+        252,
+        237,
+        205,
+        255
+      ],
+      [
+        247,
+        229,
+        207,
+        255
+      ],
+      [
+        250,
+        229,
+        199,
+        255
+      ]
+    ],
+    "bounds": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "marginFraction": 0.0,
+    "edgeLightDarkPixels": 0,
+    "texture": true,
+    "warnings": []
+  },
+  {
+    "path": "assets/soups/soup_sumashi.png.png",
+    "sha256": "15cc28c31eec5d9c98e2d5af7385f8c8b723509f98b009fabaa1821f9c28451d",
+    "mode": "RGB",
+    "size": [
+      1024,
+      1024
+    ],
+    "hasAlpha": false,
+    "alpha": {
+      "zero": 0,
+      "partial": 0,
+      "opaque": 1048576,
+      "min": 255,
+      "max": 255
+    },
+    "corners": [
+      [
+        249,
+        198,
+        101,
+        255
+      ],
+      [
+        253,
+        217,
+        142,
+        255
+      ],
+      [
+        247,
+        202,
+        113,
+        255
+      ],
+      [
+        248,
+        208,
+        131,
+        255
+      ]
+    ],
+    "bounds": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "marginFraction": 0.0,
+    "edgeLightDarkPixels": 0,
+    "texture": true,
+    "warnings": []
+  }
+]

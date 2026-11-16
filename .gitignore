@@ -1,0 +1,14 @@
+# バックアップZIP
+zounin-toiro-v0.3-share-20261115.zip
+
+# Node.jsで生成される依存パッケージ
+node_modules/
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+
+# OSの管理ファイル
+Thumbs.db
+.DS_Store

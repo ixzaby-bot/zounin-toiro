@@ -1,0 +1,42 @@
+import {validateCatalog,loadImages,validateSettings} from './assets.js';
+import {DEFAULT_STATE,makeLayout,presetState} from './layout.js';
+import {Renderer} from './renderer.js';
+import {setupDebug} from './debug.js';
+const $=id=>document.getElementById(id);
+const startupControls=[...document.querySelectorAll('button,input,select')];
+for(const el of startupControls)el.disabled=true;
+const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:new Renderer($('canvas')),
+ status(message){$('status').textContent=message;},
+ draw(){this.renderer.draw(this.catalog,this.images,this.items,this.state,this.debugOptions?.());},
+ refresh(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.updateDebug?.();this.draw();$('summary').textContent=`具材 ${this.state.ingredients.length}種類 ・ お餅 ${this.state.count}個`;},
+ async restoreCatalog(){const next=structuredClone(this.initialCatalog),loaded=await loadImages(next);this.catalog=next;this.images=loaded.images;this.overrides={};this.state=structuredClone(DEFAULT_STATE);controls();$('preset').value='C';this.buildSceneControls();this.refresh();this.status('起動時の素材定義・配置・選択状態へ戻しました。');}
+};
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function custom(){ $('preset').value='custom'; }
+function controls(){
+ for(const[id,category]of [['bowl','bowl'],['soup','soup'],['mochi','mochi']]){
+  const options=app.catalog.assets.filter(a=>a.category===category&&!a.parent&&!a.variantOf).map(a=>{const o=new Option(a.name,a.id);o.disabled=!app.images.has(a.id);return o;});
+  if(id==='soup')options.unshift(new Option('なし（空のお椀）',''));$(id).replaceChildren(...options);
+ }
+ for(const id of ['bowl','soup','mochi','size','count','seed'])$(id).value=app.state[id];
+ $('ingredients').replaceChildren();
+ for(const a of app.catalog.assets.filter(a=>a.category==='ingredient')){
+  const row=document.createElement('div');row.className='ingredient';const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=app.state.ingredients.includes(a.id);check.disabled=!app.images.has(a.id);
+  check.onchange=()=>{app.state.ingredients=check.checked?[...app.state.ingredients,a.id]:app.state.ingredients.filter(id=>id!==a.id);custom();app.refresh();};label.append(check,document.createTextNode(a.name));
+  const count=document.createElement('input');Object.assign(count,{type:'number',min:1,max:12,step:1,value:app.state.counts[a.id]??a.defaultCount});count.setAttribute('aria-label',`${a.name}の表示単位`);
+  count.onchange=()=>{const n=Number(count.value);if(!Number.isInteger(n)||n<1||n>12){count.value=app.state.counts[a.id]??a.defaultCount;return;}app.state.counts[a.id]=n;custom();app.refresh();};row.append(label,count);$('ingredients').append(row);
+ }
+ $('effects').replaceChildren();
+ for(const a of app.catalog.assets.filter(a=>['effect','garnish'].includes(a.category))){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=app.state.effects.includes(a.id);input.disabled=!app.images.has(a.id);input.onchange=()=>{app.state.effects=input.checked?[...app.state.effects,a.id]:app.state.effects.filter(id=>id!==a.id);if(app.overrides[`${a.id}:0`])delete app.overrides[`${a.id}:0`].visible;custom();app.refresh();};label.append(input,document.createTextNode(' '+a.name));$('effects').append(label);}
+}
+for(const id of ['bowl','soup','mochi','size','count','seed'])$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=value;custom();app.buildSceneControls();app.refresh();};
+$('preset').onchange=()=>{app.state=presetState($('preset').value,app.catalog);app.overrides={};controls();app.buildSceneControls();app.refresh();app.status('プリセットを適用しました。個体上書きはリセットし、素材・マスクの基準値を維持しています。');};
+$('export').onclick=()=>download(new Blob([JSON.stringify({format:'zounin-toiro/0.3',catalog:app.catalog,state:app.state,overrides:app.overrides},null,2)],{type:'application/json'}),'zounin-toiro-v03-settings.json');
+let importBusy=false;
+$('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;if(file.size>2_000_000)throw Error('設定ファイルは2MB以下にしてください');importBusy=true;const data=validateSettings(JSON.parse(await file.text()));const loaded=await loadImages(data.catalog);app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=loaded.images;controls();custom();app.buildSceneControls();app.refresh();app.status(`設定を読み込みました。${loaded.missing.length?'未読込（描画しません）：'+loaded.missing.join('、'):''}`);}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
+function saveCanvas(canvas,name){canvas.toBlob(blob=>{if(blob){download(blob,name);app.status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else app.status('PNGの作成に失敗しました。');},'image/png');}
+$('png').onclick=()=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state);saveCanvas(canvas,'zounin-toiro.png');};
+$('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images),'bowl_aka_front.png');}catch(e){app.status(e.message);}};
+async function showAudit(){try{const r=await fetch('data/asset-inspection.json');if(!r.ok)throw Error();const rows=await r.json();$('audit').replaceChildren();for(const row of rows){const div=document.createElement('div');div.className='audit-row';const title=document.createElement('strong');title.textContent=row.path;const total=row.size[0]*row.size[1],corners=row.corners.map(v=>v[3]);const stats=document.createElement('span');stats.textContent=`${row.mode} / ${row.size.join(' × ')} / 透明 ${(row.alpha.zero/total*100).toFixed(1)}% ・ 半透明 ${(row.alpha.partial/total*100).toFixed(1)}% ・ 不透明 ${(row.alpha.opaque/total*100).toFixed(1)}% / α ${row.alpha.min}〜${row.alpha.max} / 四隅α ${corners.join(', ')} / 外側余白 ${(row.marginFraction*100).toFixed(1)}%`;div.append(title,stats);const note=document.createElement('p');note.className=row.warnings.length?'audit-warning':'hint';note.textContent=row.texture?'不透明の水彩テクスチャとして登録。':row.warnings.length?row.warnings.join(' / '):'透明領域あり。輪郭品質は合成画像で確認。';div.append(note);$('audit').append(div);}}catch{$('audit').textContent='検査レポートを取得できませんでした。';}}
+async function start(){try{const response=await fetch('data/assets.json');if(!response.ok)throw Error('素材定義を取得できません');app.catalog=validateCatalog(await response.json());app.initialCatalog=structuredClone(app.catalog);const loaded=await loadImages(app.catalog);app.images=loaded.images;for(const el of startupControls)el.disabled=false;controls();setupDebug(app);app.buildSceneControls();app.refresh();app.status(loaded.missing.length?`画像未読込（代用せず非表示）：${loaded.missing.join('、')}`:'正式素材24点を登録。具材は画像内のまとまりを1単位として表示しています。');showAudit();}catch(e){app.status(`起動できませんでした：${e.message}。HTTPサーバー経由で開いてください。`);for(const el of document.querySelectorAll('button,input,select'))el.disabled=true;}}
+start();

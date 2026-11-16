@@ -1,0 +1,827 @@
+{
+  "version": 2,
+  "coordinateSystem": {
+    "width": 1024,
+    "height": 1024
+  },
+  "regions": {
+    "soup": {
+      "type": "ellipse",
+      "cx": 512,
+      "cy": 535,
+      "rx": 337,
+      "ry": 135,
+      "rotation": 0,
+      "top": 1,
+      "bottom": 1
+    },
+    "food": {
+      "type": "ellipse",
+      "cx": 512,
+      "cy": 520,
+      "rx": 340,
+      "ry": 170,
+      "rotation": 0,
+      "top": 1,
+      "bottom": 1
+    }
+  },
+  "frontMask": {
+    "start": [
+      185,
+      380
+    ],
+    "curves": [
+      [
+        180,
+        565,
+        445,
+        689,
+        768,
+        676
+      ],
+      [
+        1080,
+        681,
+        1354,
+        555,
+        1342,
+        386
+      ]
+    ]
+  },
+  "soupStyle": {
+    "brightness": 1.04,
+    "saturation": 0.95,
+    "textureStrength": 0.8,
+    "tintStrength": 0.04,
+    "edgeShade": 0.12
+  },
+  "layout": {
+    "centerX": 512,
+    "centerY": 525,
+    "sparseSpread": 0.72,
+    "normalSpread": 1,
+    "denseSpread": 1.23,
+    "denseScale": 0.91,
+    "jitter": 8,
+    "mochiSpacing": 125
+  },
+  "assets": [
+    {
+      "id": "bowl_aka",
+      "name": "花柄の漆椀",
+      "category": "bowl",
+      "path": "assets/processed/bowl_aka_back.png",
+      "sourcePath": "assets/bowls/bowl_aka.png",
+      "crop": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "position": {
+        "x": 512,
+        "y": 565
+      },
+      "size": {
+        "width": 1000,
+        "height": 666.667
+      },
+      "rotation": 0,
+      "order": 10,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "bowl",
+      "clip": false,
+      "opacity": 1,
+      "immersion": 0
+    },
+    {
+      "id": "bowl_aka_front",
+      "name": "漆椀の前面",
+      "category": "bowl",
+      "path": "assets/processed/bowl_aka_front.png",
+      "sourcePath": "assets/bowls/bowl_aka.png",
+      "crop": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "position": {
+        "x": 512,
+        "y": 565
+      },
+      "size": {
+        "width": 1000,
+        "height": 666.667
+      },
+      "rotation": 0,
+      "order": 60,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "front",
+      "clip": false,
+      "opacity": 1,
+      "immersion": 0,
+      "parent": "bowl_aka"
+    },
+    {
+      "id": "soup_sumashi",
+      "name": "すまし汁",
+      "category": "soup",
+      "path": "assets/processed/soup_sumashi.png",
+      "sourcePath": "assets/soups/soup_sumashi.png.png",
+      "crop": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.88,
+      "immersion": 0,
+      "tint": "#d4a249"
+    },
+    {
+      "id": "soup_shiromiso",
+      "name": "白味噌",
+      "category": "soup",
+      "path": "assets/processed/soup_shiromiso.png",
+      "sourcePath": "assets/soups/soup_shiromiso.png.png",
+      "crop": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.98,
+      "immersion": 0,
+      "tint": "#f2e4c8"
+    },
+    {
+      "id": "mochi_square",
+      "name": "角餅",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_square.png",
+      "sourcePath": "assets/mochi/mochi_square.png",
+      "crop": [
+        40,
+        179,
+        1222,
+        1116
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 205,
+        "height": 162.508
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "mochi_square_small",
+      "name": "角餅・小",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_square_small.png",
+      "sourcePath": "assets/mochi/mochi_square_small.png",
+      "crop": [
+        102,
+        210,
+        1162,
+        1076
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 155,
+        "height": 126.632
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "variantOf": "mochi_square"
+    },
+    {
+      "id": "mochi_round",
+      "name": "丸餅",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_round.png",
+      "sourcePath": "assets/mochi/mochi_round.png",
+      "crop": [
+        71,
+        166,
+        1191,
+        1101
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 190,
+        "height": 158.616
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "mochi_round_small",
+      "name": "丸餅・小",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_round_small.png",
+      "sourcePath": "assets/mochi/mochi_round_small.png",
+      "crop": [
+        221,
+        307,
+        1064,
+        971
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 145,
+        "height": 114.211
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "variantOf": "mochi_round"
+    },
+    {
+      "id": "chicken",
+      "name": "鶏肉",
+      "category": "ingredient",
+      "path": "assets/ingredients/chicken.png",
+      "sourcePath": "assets/ingredients/chicken.png",
+      "crop": [
+        49,
+        116,
+        1210,
+        1137
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 175,
+        "height": 153.898
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "daikon",
+      "name": "大根",
+      "category": "ingredient",
+      "path": "assets/ingredients/daikon.png",
+      "sourcePath": "assets/ingredients/daikon.png",
+      "crop": [
+        47,
+        192,
+        1224,
+        1093
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 148,
+        "height": 113.295
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "carrot_flower",
+      "name": "にんじん・花形",
+      "category": "ingredient",
+      "path": "assets/ingredients/carrot_flower.png",
+      "sourcePath": "assets/ingredients/carrot_flower.png",
+      "crop": [
+        44,
+        158,
+        1243,
+        1124
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 123,
+        "height": 99.098
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "carrot_round",
+      "name": "にんじん・輪切り",
+      "category": "ingredient",
+      "path": "assets/ingredients/carrot_round.png",
+      "sourcePath": "assets/ingredients/carrot_round.png",
+      "crop": [
+        46,
+        169,
+        1215,
+        1113
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 120,
+        "height": 96.903
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "shiitake_decorated",
+      "name": "しいたけ・飾り切り",
+      "category": "ingredient",
+      "path": "assets/ingredients/shiitake_decorated.png",
+      "sourcePath": "assets/ingredients/shiitake_decorated.png",
+      "crop": [
+        27,
+        115,
+        1231,
+        1141
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 126,
+        "height": 107.372
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "shiitake_normal",
+      "name": "しいたけ・通常",
+      "category": "ingredient",
+      "path": "assets/processed/shiitake_normal.png",
+      "sourcePath": "assets/ingredients/siitake_normal.png",
+      "crop": [
+        35,
+        129,
+        1241,
+        1142
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 126,
+        "height": 105.836
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "shiitake_sliced",
+      "name": "しいたけ・スライス",
+      "category": "ingredient",
+      "path": "assets/processed/shiitake_sliced.png",
+      "sourcePath": "assets/ingredients/siitake_sliced.png",
+      "crop": [
+        50,
+        153,
+        1219,
+        1123
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 138,
+        "height": 114.508
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "mitsuba",
+      "name": "三つ葉",
+      "category": "ingredient",
+      "path": "assets/ingredients/mitsuba.png",
+      "sourcePath": "assets/ingredients/mitsuba.png",
+      "crop": [
+        165,
+        9,
+        1373,
+        1009
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 145,
+        "height": 120.033
+      },
+      "rotation": 0,
+      "order": 52,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "kamaboko",
+      "name": "かまぼこ",
+      "category": "ingredient",
+      "path": "assets/ingredients/kamaboko.png",
+      "sourcePath": "assets/ingredients/kamaboko.png",
+      "crop": [
+        96,
+        95,
+        1455,
+        946
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 152,
+        "height": 95.182
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "satoimo",
+      "name": "里芋",
+      "category": "ingredient",
+      "path": "assets/ingredients/satoimo.png",
+      "sourcePath": "assets/ingredients/satoimo.png",
+      "crop": [
+        72,
+        17,
+        1477,
+        1001
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 150,
+        "height": 105.053
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "salmon",
+      "name": "鮭・切り身",
+      "category": "ingredient",
+      "path": "assets/ingredients/salmon.png",
+      "sourcePath": "assets/ingredients/salmon.png",
+      "crop": [
+        40,
+        68,
+        1759,
+        822
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 202,
+        "height": 88.603
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "salmon_small",
+      "name": "鮭・小",
+      "category": "ingredient",
+      "path": "assets/ingredients/salmon_small.png",
+      "sourcePath": "assets/ingredients/salmon_small.png",
+      "crop": [
+        356,
+        257,
+        1305,
+        801
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 144,
+        "height": 82.546
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06
+    },
+    {
+      "id": "yuzu",
+      "name": "柚子",
+      "category": "garnish",
+      "path": "assets/garnish/yuzu.png",
+      "sourcePath": "assets/garnish/yuzu.png",
+      "crop": [
+        72,
+        134,
+        1470,
+        897
+      ],
+      "position": {
+        "x": 520,
+        "y": 515
+      },
+      "size": {
+        "width": 65,
+        "height": 35.476
+      },
+      "rotation": 0,
+      "order": 65,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "top",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0
+    },
+    {
+      "id": "shichimi",
+      "name": "七味",
+      "category": "garnish",
+      "path": "assets/garnish/shichimi.png",
+      "sourcePath": "assets/garnish/shichimi.png",
+      "crop": [
+        42,
+        66,
+        1489,
+        985
+      ],
+      "position": {
+        "x": 520,
+        "y": 515
+      },
+      "size": {
+        "width": 62,
+        "height": 39.377
+      },
+      "rotation": 0,
+      "order": 65,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "top",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0
+    },
+    {
+      "id": "steam",
+      "name": "湯気",
+      "category": "effect",
+      "path": "assets/effects/steam.png",
+      "sourcePath": "assets/effects/steam.png",
+      "crop": [
+        45,
+        39,
+        1506,
+        987
+      ],
+      "position": {
+        "x": 512,
+        "y": 300
+      },
+      "size": {
+        "width": 330,
+        "height": 214.127
+      },
+      "rotation": 0,
+      "order": 75,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "effect",
+      "clip": false,
+      "opacity": 0.14,
+      "immersion": 0
+    },
+    {
+      "id": "soup_highlight",
+      "name": "汁面ハイライト",
+      "category": "effect",
+      "path": "assets/effects/soup_highlight.png",
+      "sourcePath": "assets/effects/soup_highlight.png",
+      "crop": [
+        56,
+        119,
+        1493,
+        903
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 590,
+        "height": 190
+      },
+      "rotation": 0,
+      "order": 23,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "surface",
+      "clip": true,
+      "opacity": 0.1,
+      "immersion": 0
+    },
+    {
+      "id": "bubbles",
+      "name": "気泡",
+      "category": "effect",
+      "path": "assets/effects/bubbles.png",
+      "sourcePath": "assets/effects/bubbles.png",
+      "crop": [
+        52,
+        50,
+        1496,
+        974
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 590,
+        "height": 190
+      },
+      "rotation": 0,
+      "order": 23,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "surface",
+      "clip": true,
+      "opacity": 0.06,
+      "immersion": 0
+    }
+  ]
+}
