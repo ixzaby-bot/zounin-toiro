@@ -38,16 +38,36 @@
           "label": "入れない"
         }
       ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "vegetables",
+      "title": "野菜"
     },
     {
-      "id": "ingredients",
-      "title": "どの具材を入れますか？",
-      "hint": "いくつでも選べます。具材なしでも作れます。",
-      "field": "ingredients",
-      "multiple": true,
-      "source": {
-        "category": "ingredient"
-      }
+      "id": "mushrooms",
+      "title": "きのこ・山菜"
+    },
+    {
+      "id": "meat",
+      "title": "肉類"
+    },
+    {
+      "id": "seafood",
+      "title": "魚介類"
+    },
+    {
+      "id": "other",
+      "title": "その他の具材"
+    },
+    {
+      "id": "finish",
+      "title": "薬味・仕上げ"
+    },
+    {
+      "id": "unusual",
+      "title": "変わり種"
     }
   ]
 }

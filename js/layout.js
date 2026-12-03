@@ -1,3 +1,5 @@
+import {placeFood} from './plating.js';
+
 export const DEFAULT_STATE = {bowl:'bowl_aka',soup:'soup_sumashi',mochi:'mochi_square',size:'medium',count:1,ingredients:['chicken','daikon','carrot_flower','shiitake_decorated','mitsuba'],effects:['steam','soup_highlight'],counts:{},seed:42};
 export function random(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 export function presetState(key,catalog){
@@ -7,20 +9,25 @@ export function presetState(key,catalog){
 // Each illustration may contain several pieces; its whole group is one unit.
 const ROLE_SLOTS={protein:[[-128,27],[135,32],[-215,12]],root:[[116,-51],[-124,-47],[177,72],[-167,75]],mushroom:[[-64,79],[73,84],[207,-28]],leaf:[[42,-82]]};
 export function makeLayout(catalog,state,overrides={}){
- const rng=random(state.seed),items=[],layout=catalog.layout;
+ const rng=random(state.seed),items=[],layout=catalog.layout,food=[];
  const selected=catalog.assets.filter(a=>state.ingredients.includes(a.id)&&a.category==='ingredient');
  const spread=selected.length<=3?layout.sparseSpread:selected.length<=6?layout.normalSpread:layout.denseSpread;
  const shrink=selected.length>=7?layout.denseScale:1;
  const add=(a,index,changes={})=>{const key=`${a.id}:${index}`;items.push({key,assetId:a.id,x:a.position.x,y:a.position.y,width:a.size.width,height:a.size.height,scale:1,rotation:a.rotation,z:a.order,visible:true,opacity:a.opacity,immersion:a.immersion,...changes,...overrides[key]});};
  for(const a of catalog.assets){
   if((a.category==='bowl'&&(a.id===state.bowl||a.parent===state.bowl))||(a.category==='soup'&&a.id===state.soup))add(a,0);
-  if(['effect','garnish'].includes(a.category))add(a,0,{visible:state.effects.includes(a.id)});
+  if(['effect','garnish'].includes(a.category)){
+   if(a.placement&&state.effects.includes(a.id))food.push({asset:a,count:1,size:1});
+   else add(a,0,{visible:state.effects.includes(a.id)});
+  }
  }
  const base=catalog.assets.find(a=>a.id===state.mochi);
  const mochi=state.size==='small'?catalog.assets.find(a=>a.variantOf===state.mochi)||base:base;
- if(mochi)for(let i=0;i<state.count;i++)add(mochi,i,{x:layout.centerX+mochi.position.x-512+(i-(state.count-1)/2)*layout.mochiSpacing,y:layout.centerY+mochi.position.y-525+(i%2)*25,scale:(state.size==='large'?1.16:1)*(state.count===3?.92:1),rotation:mochi.rotation+(i-(state.count-1)/2)*8,z:mochi.order+i});
+ if(mochi?.placement)food.push({asset:mochi,count:state.count,size:(state.size==='large'?1.16:1)*(state.count===3?.92:1)});
+ else if(mochi)for(let i=0;i<state.count;i++)add(mochi,i,{x:layout.centerX+mochi.position.x-512+(i-(state.count-1)/2)*layout.mochiSpacing,y:layout.centerY+mochi.position.y-525+(i%2)*25,scale:(state.size==='large'?1.16:1)*(state.count===3?.92:1),rotation:mochi.rotation+(i-(state.count-1)/2)*8,z:mochi.order+i});
  const used={};
  for(const a of [...selected].sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id))){
+  if(a.placement){food.push({asset:a,count:state.counts[a.id]??a.defaultCount,size:1});continue;}
   const slots=ROLE_SLOTS[a.role]||ROLE_SLOTS.root;
   for(let i=0;i<(state.counts[a.id]??a.defaultCount);i++){
    const index=used[a.role]||0;used[a.role]=index+1;
@@ -34,6 +41,7 @@ export function makeLayout(catalog,state,overrides={}){
    add(a,i,{x,y,scale:shrink,rotation:a.rotation+(rng()-.5)*12,z:a.role==='leaf'?a.order:a.order+(y>=layout.centerY?7:-10)+i*.01});
   }
  }
+ placeFood(catalog,food,add,rng);
  // Lock both halves to the same source canvas and transform.
  const back=items.find(i=>i.assetId===state.bowl),front=items.find(i=>catalog.assets.find(a=>a.id===i.assetId)?.parent===state.bowl);
  if(back&&front)for(const k of ['x','y','width','height','scale','rotation'])front[k]=back[k];

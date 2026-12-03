@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validateCatalog} from '../js/assets.js';
+import {DEFAULT_STATE,makeLayout} from '../js/layout.js';
+import {resolveQuestions,stateFromAnswers} from '../js/questions.js';
+
+const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url)));
+const catalog = await read('../data/assets.json');
+const definitions = await read('../data/questions.json');
+const basics = new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['count',[2]]]);
+
+test('optional categories derive candidates from the catalog and omit empty categories', () => {
+  const questions = resolveQuestions(definitions,catalog);
+  assert.ok(!questions.some(q => q.id === 'unusual'));
+  const extra = {...catalog.assets.find(a => a.id === 'chicken'),id:'extra',foodGroup:'unusual'};
+  const extended = resolveQuestions(definitions,{...catalog,assets:[...catalog.assets,extra]});
+  assert.equal(extended.find(q => q.id === 'unusual').options[0].value,'extra');
+});
+
+test('partial completion and grouped multi-select keep base effects and aggregate ingredients', () => {
+  const questions = resolveQuestions(definitions,catalog);
+  assert.deepEqual(stateFromAnswers(questions,basics).ingredients,[]);
+  const answers = new Map([...basics,['vegetables',['daikon','carrot_flower']],['finish',['mitsuba','yuzu']]]);
+  const state = stateFromAnswers(questions,answers);
+  assert.deepEqual(state.ingredients,['daikon','carrot_flower','mitsuba']);
+  assert.deepEqual(state.effects,[...DEFAULT_STATE.effects,'yuzu']);
+  assert.throws(() => stateFromAnswers(questions,new Map([...basics,['meat',['daikon']]])));
+});
+
+test('tuned foreground and background ordering, scale, rotation and manual overrides', () => {
+  const state = {...DEFAULT_STATE,ingredients:['salmon','carrot_flower','mitsuba'],count:2};
+  const items = makeLayout(catalog,state,{'salmon:0':{x:600},'mitsuba:0':{immersion:0}});
+  const item = id => items.find(i => i.assetId === id);
+  const salmon = item('salmon'), carrot = item('carrot_flower'), leaf = item('mitsuba');
+  assert.equal(salmon.x,600);
+  assert.equal(leaf.immersion,0);
+  assert.ok(salmon.width*salmon.scale > carrot.width*carrot.scale);
+  assert.ok(salmon.z < carrot.z && carrot.z < leaf.z && leaf.z < item('bowl_aka_front').z);
+  for(const image of [salmon,carrot,leaf]){
+    const asset=catalog.assets.find(a=>a.id===image.assetId);
+    assert.ok(image.rotation>=asset.rotation+asset.placement.rotation[0]);
+    assert.ok(image.rotation<=asset.rotation+asset.placement.rotation[1]);
+    assert.ok(image.shadow.opacity>0);
+  }
+  assert.throws(() => validateCatalog({...catalog,assets:catalog.assets.map(a=>a.id==='salmon'?{...a,placement:{...a.placement,rotation:[20,-20]}}:a)}));
+});
+
+test('legacy catalogs without placement metadata still use the legacy settings', () => {
+  const original=structuredClone(catalog);
+  for(const asset of original.assets)delete asset.placement;
+  validateCatalog(original);
+  const item=makeLayout(original,{...DEFAULT_STATE,ingredients:['salmon']}).find(i=>i.assetId==='salmon');
+  assert.equal(item.scale,1);
+  assert.equal(item.shadow,undefined);
+});

@@ -1,109 +1,169 @@
 import {DEFAULT_STATE} from './layout.js';
 
 export function resolveQuestions(definitions, catalog) {
-  return definitions.questions.map(question => {
-    const options = question.source
-      ? catalog.assets
-        .filter(asset => asset.category === question.source.category && !asset.parent && !asset.variantOf)
-        .map(asset => ({value: asset.id, label: asset.name}))
-      : question.options;
-    if (!options?.length) throw Error(`「${question.title}」の回答候補がありません`);
-    return {...question, options};
-  });
+  const option = asset => ({value: asset.id, label: asset.name, asset});
+  const basic = definitions.questions.map(question => ({
+    ...question,
+    options: question.source
+      ? catalog.assets.filter(a => a.category === question.source.category && !a.parent && !a.variantOf).map(option)
+      : question.options
+  }));
+  if (basic.some(q => !q.options?.length)) throw Error('基本設定の回答候補がありません');
+  const groups = definitions.groups.map(group => ({
+    ...group, multiple: true,
+    options: catalog.assets.filter(a => a.foodGroup === group.id).map(a => ({
+      ...option(a), field: a.category === 'garnish' ? 'effects' : 'ingredients'
+    }))
+  })).filter(group => group.options.length);
+  return [...basic, ...groups];
 }
 
 export function stateFromAnswers(questions, answers) {
   const state = structuredClone(DEFAULT_STATE);
+  state.ingredients = [];
   for (const question of questions) {
-    const values = answers.get(question.id);
-    if (!Array.isArray(values) || (!question.multiple && values.length !== 1) ||
+    const values = answers.get(question.id) ?? [];
+    if ((!question.multiple && values.length !== 1) ||
         values.some(value => !question.options.some(option => option.value === value))) {
       throw Error(`「${question.title}」の回答を確認してください`);
     }
-    state[question.field] = question.multiple ? [...values] : values[0];
+    if (!question.multiple) state[question.field] = values[0];
+    else for (const option of question.options) {
+      if (values.includes(option.value)) state[option.field].push(option.value);
+    }
   }
   return state;
 }
 
 export function setupQuestions(questions, generate) {
-  const byId = id => document.getElementById(id);
-  const title = byId('title-screen');
-  const form = byId('question-screen');
-  const workspace = byId('workspace');
-  const options = byId('answer-options');
-  const next = byId('question-next');
-  const back = byId('question-back');
+  const $ = id => document.getElementById(id);
+  const title = $('title-screen');
+  const form = $('question-screen');
+  const workspace = $('workspace');
+  const options = $('answer-options');
+  const next = $('question-next');
+  const back = $('question-back');
+  const skip = $('question-skip');
+  const finish = $('question-finish');
+  const returnResult = $('question-cancel');
+  const navigation = $('question-navigation');
   const answers = new Map();
+  const firstGroup = questions.findIndex(q => q.multiple);
   let index = 0;
+  let resultAnswers;
+  let busy = false;
 
   function show(screen, heading) {
     for (const panel of [title, form, workspace]) panel.hidden = panel !== screen;
-    byId(heading).focus();
+    $(heading).focus({preventScroll: true});
     window.scrollTo(0, 0);
+  }
+
+  function preview(asset) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = asset.thumbnail ?? asset.path;
+    img.addEventListener('error', () => { img.hidden = true; });
+    return img;
   }
 
   function showQuestion() {
     const question = questions[index];
-    if (question.multiple && !answers.has(question.id)) answers.set(question.id, []);
-    byId('question-progress').textContent = `${index + 1} / ${questions.length}`;
-    byId('question-title').textContent = question.title;
-    byId('question-hint').textContent = question.hint ?? '';
+    const selected = answers.get(question.id) ?? [];
+    $('question-progress').textContent = `${index + 1} / ${questions.length}`;
+    $('question-title').textContent = question.title;
+    $('question-hint').textContent = question.multiple ? 'いくつでも選べます。' : '';
     back.textContent = index === 0 ? 'タイトルに戻る' : '前の質問';
     next.textContent = index === questions.length - 1 ? 'お雑煮を作る' : '次の質問';
-    next.disabled = !answers.has(question.id);
-    byId('question-status').textContent = '';
+    next.disabled = !question.multiple && !selected.length;
+    skip.hidden = !question.multiple;
+    finish.hidden = !question.multiple || index === questions.length - 1;
+    returnResult.hidden = !resultAnswers;
+    $('question-status').textContent = '';
+    navigation.replaceChildren(...questions.flatMap((q, target) => {
+      if (!q.multiple || target === index || !answers.has(q.id)) return [];
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.textContent = q.title;
+      link.onclick = () => { index = target; showQuestion(); };
+      return [link];
+    }));
     options.replaceChildren(...question.options.map(option => {
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = question.multiple ? 'checkbox' : 'radio';
       input.name = 'answer';
-      input.checked = answers.get(question.id)?.includes(option.value) ?? false;
+      input.checked = selected.includes(option.value);
       input.addEventListener('change', () => {
         answers.set(question.id, question.multiple
           ? question.options.filter((_, i) => options.elements[i].checked).map(choice => choice.value)
           : [option.value]);
         next.disabled = false;
       });
-      label.append(input, document.createTextNode(option.label));
+      label.append(input);
+      if (option.asset) label.append(preview(option.asset));
+      label.append(document.createTextNode(option.label));
       return label;
     }));
     show(form, 'question-title');
   }
 
-  byId('begin').addEventListener('click', () => {
-    index = 0;
+  function openQuestion(target) {
+    index = target;
     showQuestion();
-  });
-  byId('edit-answers').addEventListener('click', () => {
-    index = 0;
-    showQuestion();
-  });
-  back.addEventListener('click', () => {
-    if (index === 0) show(title, 'title-heading');
-    else {
-      index--;
-      showQuestion();
-    }
-  });
-  byId('question-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (next.disabled) return;
-    if (index < questions.length - 1) {
-      index++;
-      showQuestion();
-      return;
-    }
+  }
 
-    next.disabled = back.disabled = options.disabled = true;
-    const status = byId('question-status');
+  $('begin').onclick = () => openQuestion(0);
+  $('edit-answers').onclick = () => openQuestion(0);
+  $('add-ingredients').hidden = firstGroup < 0;
+  $('add-ingredients').onclick = () => {
+    const unanswered = questions.findIndex(q => q.multiple && !answers.has(q.id));
+    openQuestion(unanswered < 0 ? firstGroup : unanswered);
+  };
+  returnResult.onclick = () => {
+    answers.clear();
+    for (const [id, values] of resultAnswers) answers.set(id, values);
+    show(workspace, 'result-title');
+  };
+  back.onclick = () => index === 0 ? show(title, 'title-heading') : openQuestion(index - 1);
+
+  async function complete() {
+    if (busy) return;
+    busy = true;
+    const buttons = [next, back, skip, finish, returnResult, ...navigation.children];
+    for (const button of buttons) button.disabled = true;
+    options.disabled = true;
+    const status = $('question-status');
     status.textContent = '素材を読み込み、お雑煮を作っています…';
     try {
       await generate(stateFromAnswers(questions, answers));
+      resultAnswers = new Map(answers);
       show(workspace, 'result-title');
     } catch (error) {
       status.textContent = `お雑煮を作れませんでした。 ${error.message}`;
     } finally {
-      next.disabled = back.disabled = options.disabled = false;
+      for (const button of buttons) button.disabled = false;
+      options.disabled = busy = false;
     }
-  });
+  }
+
+  function advance() {
+    if (index === questions.length - 1) void complete();
+    else openQuestion(index + 1);
+  }
+
+  skip.onclick = () => {
+    answers.set(questions[index].id, []);
+    advance();
+  };
+  finish.onclick = complete;
+  $('question-form').onsubmit = event => {
+    event.preventDefault();
+    if (next.disabled) return;
+    const q = questions[index];
+    if (q.multiple && !answers.has(q.id)) answers.set(q.id, []);
+    advance();
+  };
 }

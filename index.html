@@ -13,9 +13,13 @@
     <h1 id="question-title" tabindex="-1"></h1>
     <p id="question-hint"></p>
     <fieldset id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
+    <div id="question-navigation" class="flow-actions" aria-label="回答済みのジャンル"></div>
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
       <button id="question-next" class="primary" type="submit">次の質問</button>
+      <button id="question-skip" type="button" hidden>このジャンルをスキップ</button>
+      <button id="question-finish" type="button" hidden>ここまでで完成</button>
+      <button id="question-cancel" type="button" hidden>完成画面に戻る</button>
     </div>
     <p id="question-status" role="status"></p>
   </form>
@@ -29,6 +33,7 @@
       <button id="png" class="primary" type="button">PNGで保存</button>
     </div>
     <div class="flow-actions">
+      <button id="add-ingredients" type="button">具材を追加</button>
       <button id="edit-answers" type="button">回答を修正</button>
       <button id="edit-plating" type="button" aria-controls="editor" aria-expanded="false">盛り付けを編集</button>
     </div>

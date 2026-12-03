@@ -54,12 +54,26 @@ export class Renderer{
      lc.fillStyle=gradient;lc.fillRect(-item.width/2,item.height*.14,item.width,item.height*.36);
     }
    }
-   lc.restore();ctx.save();ctx.globalAlpha=item.opacity;ctx.drawImage(this.layer,0,0);ctx.restore();
+   lc.restore();ctx.save();ctx.globalAlpha=item.opacity;
+   if(state.soup&&item.shadow?.opacity)this.foodShadow(ctx,item,catalog.regions.soup);
+   ctx.drawImage(this.layer,0,0);ctx.restore();
    if(a.category==='bowl'){
     const bc=this.bowlSnapshot.getContext('2d');bc.clearRect(0,0,1024,1024);bc.drawImage(this.canvas,0,0);hasBowl=true;
    }
   }
   this.guides(catalog,images,items,debug);
+ }
+ foodShadow(ctx,item,region){
+  ctx.save();
+  regionPath(ctx,region);ctx.clip();
+  ctx.translate(item.x,item.y+item.height*item.scale*.23);
+  ctx.rotate(item.rotation*Math.PI/180);
+  ctx.scale(item.width*item.scale*.55,item.height*item.scale*.38);
+  const shade=ctx.createRadialGradient(0,0,.1,0,0,1);
+  shade.addColorStop(0,`rgba(75,43,23,${item.shadow.opacity})`);
+  shade.addColorStop(1,'rgba(75,43,23,0)');
+  ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
  }
  soup(ctx,image,a,item,catalog){
   const s=catalog.soupStyle,r=catalog.regions.soup;

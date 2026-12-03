@@ -24,15 +24,27 @@ export function validateCatalog(c){
   if(typeof a.path!=='string'||!/^assets\/[\w\-./]+\.png$/i.test(a.path)||a.path.split('/').includes('..'))throw Error('画像はassets/内のPNGを指定してください');
   if(!Array.isArray(a.crop)||a.crop.length!==4||!a.crop.every(n=>finite(n)&&n>=0&&n<=20000)||a.crop[2]<=a.crop[0]||a.crop[3]<=a.crop[1])throw Error('有効描画領域が不正です');
   for(const k of ['opacity','immersion'])range(a[k],0,1,k);
+  if(a.foodGroup!==undefined&&(!['ingredient','garnish'].includes(a.category)||typeof a.foodGroup!=='string'||!/^[-a-z]+$/.test(a.foodGroup)))throw Error('食材ジャンルが不正です');
+  if(a.thumbnail!==undefined&&(typeof a.thumbnail!=='string'||!/^assets\/thumbs\/[\w-]+\.png$/.test(a.thumbnail)))throw Error('縮小画像のパスが不正です');
+  const p=a.placement;
+  if(p!==undefined){
+   if(!object(p)||!['mochi','ingredient','garnish'].includes(a.category)||!c.regions[p.region])throw Error('配置領域が不正です');
+   range(p.scale,.1,5,'基準縮尺');range(p.priority,25,59,'描画優先順位');
+   if(!Array.isArray(p.anchor)||p.anchor.length!==2||!Array.isArray(p.rotation)||p.rotation.length!==2||p.rotation[0]>p.rotation[1])throw Error('配置基準または回転範囲が不正です');
+   for(const n of p.anchor)range(n,-1,1,'配置基準');
+   for(const n of p.rotation)range(n,-180,180,'回転範囲');
+   if(p.shadow!==undefined)range(p.shadow?.opacity,0,1,'影の透明度');
+  }
   if(a.tint&&!/^#[\da-f]{6}$/i.test(a.tint))throw Error('色は#RRGGBBで指定してください');
  }
  for(const a of c.assets){if(a.parent&&!c.assets.some(b=>b.id===a.parent&&b.category==='bowl'&&!b.parent))throw Error('前面の親お椀が見つかりません');if(a.variantOf&&!c.assets.some(b=>b.id===a.variantOf&&b.category==='mochi'&&!b.variantOf))throw Error('餅の基本素材が見つかりません');}
  for(const category of ['bowl','soup','mochi'])if(!c.assets.some(a=>a.category===category))throw Error(`${category} が必要です`);
  return c;
 }
-export async function loadImages(catalog){
- const images=new Map(),missing=[];
- await Promise.all(catalog.assets.map(async a=>{try{const img=new Image();img.src=a.path;await img.decode();if(a.crop[2]>img.naturalWidth||a.crop[3]>img.naturalHeight)throw Error();images.set(a.id,img);}catch{missing.push(a.name);}}));
+export async function loadImages(catalog, ids, images=new Map()){
+ const missing=[];
+ const selected=catalog.assets.filter(a=>(!ids||ids.has(a.id))&&!images.has(a.id));
+ await Promise.all(selected.map(async a=>{try{const img=new Image();img.src=a.path;await img.decode();if(a.crop[2]>img.naturalWidth||a.crop[3]>img.naturalHeight)throw Error();images.set(a.id,img);}catch{missing.push(a.name);}}));
  return{images,missing};
 }
 export function validateSettings(v){

@@ -158,7 +158,8 @@
       "clip": true,
       "opacity": 0.88,
       "immersion": 0,
-      "tint": "#d4a249"
+      "tint": "#d4a249",
+      "thumbnail": "assets/thumbs/soup_sumashi.png"
     },
     {
       "id": "soup_shiromiso",
@@ -189,7 +190,8 @@
       "clip": true,
       "opacity": 0.98,
       "immersion": 0,
-      "tint": "#f2e4c8"
+      "tint": "#f2e4c8",
+      "thumbnail": "assets/thumbs/soup_shiromiso.png"
     },
     {
       "id": "mochi_square",
@@ -219,7 +221,24 @@
       "role": "hero",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.946,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/mochi_square.png"
     },
     {
       "id": "mochi_square_small",
@@ -250,7 +269,24 @@
       "clip": true,
       "opacity": 1,
       "immersion": 0.06,
-      "variantOf": "mochi_square"
+      "variantOf": "mochi_square",
+      "placement": {
+        "scale": 0.942,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/mochi_square_small.png"
     },
     {
       "id": "mochi_round",
@@ -280,7 +316,24 @@
       "role": "hero",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.974,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/mochi_round.png"
     },
     {
       "id": "mochi_round_small",
@@ -311,7 +364,24 @@
       "clip": true,
       "opacity": 1,
       "immersion": 0.06,
-      "variantOf": "mochi_round"
+      "variantOf": "mochi_round",
+      "placement": {
+        "scale": 0.952,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/mochi_round_small.png"
     },
     {
       "id": "chicken",
@@ -341,7 +411,25 @@
       "role": "protein",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "meat",
+      "placement": {
+        "scale": 0.897,
+        "priority": 38,
+        "region": "food",
+        "anchor": [
+          -0.5,
+          -0.02
+        ],
+        "rotation": [
+          -12,
+          12
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/chicken.png"
     },
     {
       "id": "daikon",
@@ -371,7 +459,25 @@
       "role": "root",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 0.845,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.38,
+          0.18
+        ],
+        "rotation": [
+          -13,
+          13
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/daikon.png"
     },
     {
       "id": "carrot_flower",
@@ -401,7 +507,25 @@
       "role": "root",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 0.699,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.33,
+          0.35
+        ],
+        "rotation": [
+          -22,
+          22
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/carrot_flower.png"
     },
     {
       "id": "carrot_round",
@@ -431,7 +555,25 @@
       "role": "root",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 0.733,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.48,
+          0.33
+        ],
+        "rotation": [
+          -15,
+          15
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/carrot_round.png"
     },
     {
       "id": "shiitake_decorated",
@@ -461,7 +603,25 @@
       "role": "mushroom",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 0.897,
+        "priority": 41,
+        "region": "food",
+        "anchor": [
+          0.5,
+          -0.27
+        ],
+        "rotation": [
+          -16,
+          16
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/shiitake_decorated.png"
     },
     {
       "id": "shiitake_normal",
@@ -491,7 +651,25 @@
       "role": "mushroom",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 0.881,
+        "priority": 41,
+        "region": "food",
+        "anchor": [
+          0.4,
+          -0.32
+        ],
+        "rotation": [
+          -16,
+          16
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/shiitake_normal.png"
     },
     {
       "id": "shiitake_sliced",
@@ -521,7 +699,25 @@
       "role": "mushroom",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 0.732,
+        "priority": 43,
+        "region": "food",
+        "anchor": [
+          0.25,
+          0.18
+        ],
+        "rotation": [
+          -15,
+          15
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/shiitake_sliced.png"
     },
     {
       "id": "mitsuba",
@@ -544,14 +740,32 @@
         "height": 120.033
       },
       "rotation": 0,
-      "order": 52,
+      "order": 40,
       "region": "food",
       "defaultCount": 1,
       "priority": 10,
       "role": "leaf",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 0.779,
+        "priority": 54,
+        "region": "food",
+        "anchor": [
+          0.09,
+          -0.06
+        ],
+        "rotation": [
+          -20,
+          20
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/mitsuba.png"
     },
     {
       "id": "kamaboko",
@@ -581,7 +795,25 @@
       "role": "root",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 0.743,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.56,
+          0.2
+        ],
+        "rotation": [
+          -10,
+          10
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/kamaboko.png"
     },
     {
       "id": "satoimo",
@@ -611,7 +843,25 @@
       "role": "root",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 0.753,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          -0.39,
+          -0.24
+        ],
+        "rotation": [
+          -10,
+          10
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/satoimo.png"
     },
     {
       "id": "salmon",
@@ -641,7 +891,25 @@
       "role": "protein",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 0.911,
+        "priority": 36,
+        "region": "food",
+        "anchor": [
+          0.41,
+          -0.13
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/salmon.png"
     },
     {
       "id": "salmon_small",
@@ -671,7 +939,25 @@
       "role": "protein",
       "clip": true,
       "opacity": 1,
-      "immersion": 0.06
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 0.826,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          0.49,
+          0.24
+        ],
+        "rotation": [
+          -10,
+          10
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/salmon_small.png"
     },
     {
       "id": "yuzu",
@@ -694,14 +980,32 @@
         "height": 35.476
       },
       "rotation": 0,
-      "order": 65,
+      "order": 40,
       "region": "food",
       "defaultCount": 1,
       "priority": 10,
       "role": "top",
       "clip": true,
       "opacity": 1,
-      "immersion": 0
+      "immersion": 0,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 0.677,
+        "priority": 55,
+        "region": "food",
+        "anchor": [
+          -0.1,
+          -0.14
+        ],
+        "rotation": [
+          -18,
+          18
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/yuzu.png"
     },
     {
       "id": "shichimi",
@@ -724,14 +1028,32 @@
         "height": 39.377
       },
       "rotation": 0,
-      "order": 65,
+      "order": 40,
       "region": "food",
       "defaultCount": 1,
       "priority": 10,
       "role": "top",
       "clip": true,
       "opacity": 1,
-      "immersion": 0
+      "immersion": 0,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 0.758,
+        "priority": 55,
+        "region": "food",
+        "anchor": [
+          0.19,
+          0.18
+        ],
+        "rotation": [
+          -16,
+          16
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/shichimi.png"
     },
     {
       "id": "steam",
