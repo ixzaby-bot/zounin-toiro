@@ -91,3 +91,16 @@ dialog { width: min(calc(100% - 2rem), 36rem); max-height: 85dvh; padding: 1.25r
 dialog::backdrop { background: rgb(32 24 18 / .55); }
 dialog button { font-size: 1rem; min-height: 44px; }
 dialog p { font-size: 1rem; }
+
+.pages-test-version {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: 4px;
+  inset-inline-end: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #fff6e6;
+  color: #664d39;
+  font-size: .7rem;
+  pointer-events: none;
+}

@@ -1,1 +1,1 @@
-{"name":"zounin-toiro","version":"0.3.0","private":true,"type":"module","scripts":{"start":"node tests/server.mjs","test":"node --test tests/*.test.mjs","thumbnails":"node scripts/build-thumbnails.mjs"}}
+{"name":"zounin-toiro","version":"0.3.0","private":true,"type":"module","scripts":{"start":"node tests/server.mjs","test":"node --test tests/*.test.mjs","thumbnails":"node scripts/build-thumbnails.mjs","build:pages":"node scripts/build-pages.mjs"}}

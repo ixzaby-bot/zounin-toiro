@@ -116,3 +116,11 @@ Python + Pillow環境では `python tests/inspect_assets.py` で元素材の再�
 - お椀の背面素材と、背面の素材IDを `parent` に指定した前面素材を登録します。画像・基準位置・描画順は各素材で設定し、前面の位置と拡大率は背面に追従します。
 - お椀ごとの差は背面素材の `bowlGeometry` に設定します。`regions` は汁面と具材領域、`soupPosition` は汁テクスチャの中心、`layout` は配置基準、`frontMask` は前面境界です。省略時はカタログ共通値を使います。透過済み前面画像を直接重ねるには前面素材に `frontMode: "image"` を指定します。
 - PNG素材を登録した後にWindows PowerShellで `npm.cmd run thumbnails` を実行すると、縮小画像を作ってカタログに登録します。crop変更時など、既存分も更新するときは `npm.cmd run thumbnails -- --force` を指定します。既存の小さなSVGは画像本体を選択肢に表示します。
+
+## GitHub Pages テスト版
+
+初回だけ、管理権限のあるアカウントでリポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にします。利用できる公開範囲はリポジトリ設定とGitHubプランによって異なります。テスト版の noindex は検索結果への掲載を抑制する指定で、アクセス制限ではありません。
+
+- 安定版を `main` にpushすると、Actionsがテスト、配信用ファイルの作成、デプロイを行います。初回設定後は **Actions → Deploy test site to GitHub Pages → Run workflow** からも `main` を選んで実行できます。
+- 配信先は成功したデプロイの `github-pages` 環境、または Settings → Pages に表示されます。画面右上の短いコミットIDで版を確認できます。
+- Windowsでローカル確認する場合は `npm.cmd test`、`npm.cmd run build:pages`、`npm.cmd start` を実行し、`http://127.0.0.1:4173/pages-preview/index.html` を開きます。生成した `pages-preview/` はGit管理外です。
