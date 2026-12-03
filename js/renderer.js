@@ -1,3 +1,5 @@
+import {bowlScene} from './bowls.js';
+
 // All rendering uses a 1024px scene. PNG source dimensions are independent.
 export function regionPath(ctx,r){
  ctx.beginPath();
@@ -25,6 +27,7 @@ export class Renderer{
   ctx.scale(item.width/image.naturalWidth,item.height/image.naturalHeight);frontPath(ctx,mask,image.naturalWidth,image.naturalHeight);ctx.restore();
  }
  draw(catalog,images,items,state,debug={}){
+  catalog=bowlScene(catalog,state.bowl);
   const ctx=this.ctx;ctx.clearRect(0,0,1024,1024);ctx.fillStyle='#f7f2e7';ctx.fillRect(0,0,1024,1024);
   let hasBowl=false;
   for(const item of items){
@@ -33,6 +36,9 @@ export class Renderer{
    if(!img)continue; // Missing originals are not replaced with invented artwork.
    if(a.parent){
     const source=images.get(a.parent);if(!source)continue;
+    if(a.frontMode==='image'){
+     ctx.save();ctx.globalAlpha=item.opacity;this.transform(ctx,item);this.image(ctx,img,a,item);ctx.restore();continue;
+    }
     ctx.save();this.frontClip(ctx,item,source,catalog.frontMask);ctx.clip();
     ctx.globalAlpha=item.opacity;
     // Restore the original bowl-on-paper pixels rather than double-blending its alpha.
@@ -92,8 +98,14 @@ export class Renderer{
   const selected=items.find(i=>i.key===debug.selected);if(selected){ctx.save();this.transform(ctx,selected);ctx.strokeStyle='#973f30';ctx.lineWidth=2/selected.scale;ctx.setLineDash([8,6]);ctx.strokeRect(-selected.width/2,-selected.height/2,selected.width,selected.height);ctx.restore();}
  }
  hitTest(items,x,y){return[...items].reverse().find(i=>{if(!i.visible||!i.opacity)return false;const r=-i.rotation*Math.PI/180,dx=x-i.x,dy=y-i.y;return Math.abs(dx*Math.cos(r)-dy*Math.sin(r))<=i.width*i.scale/2&&Math.abs(dx*Math.sin(r)+dy*Math.cos(r))<=i.height*i.scale/2;});}
- exportFront(catalog,images){
-  const a=catalog.assets.find(a=>a.category==='bowl'&&!a.parent),img=images.get(a.id);if(!img)throw Error('お椀画像が未読込です');
-  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');frontPath(ctx,catalog.frontMask,c.width,c.height);ctx.clip();ctx.drawImage(img,0,0);return c;
+ exportFront(catalog,images,bowlId=catalog.defaultBowl??catalog.assets.find(a=>a.category==='bowl'&&!a.parent).id){
+  const front=catalog.assets.find(a=>a.parent===bowlId);
+  const ownImage=front?.frontMode==='image';
+  const img=images.get(ownImage?front.id:bowlId);
+  if(!img)throw Error('お椀画像が未読込です');
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  const ctx=c.getContext('2d');
+  if(!ownImage){frontPath(ctx,bowlScene(catalog,bowlId).frontMask,c.width,c.height);ctx.clip();}
+  ctx.drawImage(img,0,0);return c;
  }
 }

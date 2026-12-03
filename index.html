@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなの雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなの雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"></head>
 <body><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなの雑煮ジェネレーター！</p></header>
-<main id="title-screen" class="flow-screen">
-  <h1 id="title-heading" tabindex="-1">十の家に、十の雑煮。</h1>
-  <p>汁やお餅、具材を選んで、わが家のお雑煮を作りましょう。</p>
-  <button id="begin" class="primary" type="button" disabled>はじめる</button>
-  <p id="title-status" role="status">質問を読み込んでいます…</p>
+<main id="title-screen">
+  <div class="title-background" aria-hidden="true"></div>
+  <div class="title-decoration" aria-hidden="true"></div>
+  <div class="title-content">
+    <h1 id="title-heading" tabindex="-1">雑煮ン十色</h1>
+    <div class="title-knot" aria-hidden="true"><span></span><span></span></div>
+    <p class="title-catchphrase">うちのお雑煮、こんな一椀。</p>
+    <figure class="title-hero">
+      <img src="assets/title/ozoni.webp" width="760" height="690" alt="花柄の赤いお椀に盛った、焼き餅と彩り豊かな具材のお雑煮" fetchpriority="high">
+    </figure>
+    <div class="title-actions">
+      <button id="begin" type="button" disabled>お雑煮を作る</button>
+      <p id="title-status" role="status">質問を読み込んでいます…</p>
+    </div>
+  </div>
 </main>
 <main id="question-screen" class="flow-screen" hidden>
   <form id="question-form">
     <p id="question-progress"></p>
     <h1 id="question-title" tabindex="-1"></h1>
     <p id="question-hint"></p>
-    <fieldset id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
+    <fieldset class="picture-options" id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
     <div id="question-navigation" class="flow-actions" aria-label="回答済みのジャンル"></div>
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
@@ -28,15 +38,40 @@
   <section class="preview">
     <h1 id="result-title" tabindex="-1">お雑煮のできあがり</h1>
     <div class="canvas-wrap"><canvas id="canvas" width="1024" height="1024" aria-label="選んだ素材を合成したお雑煮"></canvas></div>
-    <div class="preview-footer">
+    <div id="preview-footer" class="preview-footer">
       <span id="summary"></span>
       <button id="png" class="primary" type="button">PNGで保存</button>
     </div>
-    <div class="flow-actions">
+    <div id="result-actions" class="flow-actions">
       <button id="add-ingredients" type="button">具材を追加</button>
       <button id="edit-answers" type="button">回答を修正</button>
-      <button id="edit-plating" type="button" aria-controls="editor" aria-expanded="false">盛り付けを編集</button>
+      <button id="edit-plating" type="button" aria-controls="plating-tools">盛り付けを編集</button>
+      <button id="change-bowl" type="button" aria-haspopup="dialog">お椀を変更</button>
+      <button id="more-bowl" type="button" aria-haspopup="dialog">もう一杯！</button>
+      <button id="advanced-editor" type="button" aria-controls="editor" aria-expanded="false">詳細設定</button>
     </div>
+    <section id="plating-tools" class="panel" hidden>
+      <h2 id="plating-heading" tabindex="-1">盛り付けを編集</h2>
+      <p id="plating-help">食材をタップして選び、画像の上で移動・拡大縮小・回転できます。</p>
+      <label>選択した食材<select id="plating-item" aria-describedby="plating-help"></select></label>
+      <div class="flow-actions">
+        <button type="button" data-adjust="grow">拡大</button>
+        <button type="button" data-adjust="shrink">縮小</button>
+        <button type="button" data-adjust="left">左へ回転</button>
+        <button type="button" data-adjust="right">右へ回転</button>
+        <button type="button" data-adjust="forward">手前へ</button>
+        <button type="button" data-adjust="backward">奥へ</button>
+      </div>
+      <div class="flow-actions">
+        <button id="plating-clear" type="button">選択解除</button>
+        <button id="plating-undo" type="button">取り消し</button>
+        <button id="plating-reset" type="button">自動盛り付けに戻す</button>
+      </div>
+      <div class="flow-actions">
+        <button id="plating-cancel" type="button">編集をキャンセル</button>
+        <button id="plating-done" class="primary" type="button">編集完了</button>
+      </div>
+    </section>
     <p id="status" role="status"></p>
   </section>
   <aside id="editor" hidden><section class="panel"><h2><small>01</small> お雑煮を組み立てる</h2><label>検証プリセット<select id="preset"><option value="empty">空のお椀</option><option value="base">基本：すまし汁＋角餅1個</option><option value="A">A：鶏肉と三つ葉</option><option value="B">B：野菜中心</option><option value="C" selected>C：標準</option><option value="miso">比較：白味噌＋丸餅＋4種類</option><option value="D">D：具材全部入り</option><option value="custom" disabled>カスタム</option></select></label><div class="row"><label>お椀<select id="bowl"></select></label><label>汁<select id="soup"></select></label></div><h3>お餅</h3><div class="row"><label>形<select id="mochi"></select></label><label>大きさ<select id="size"><option value="small">小（専用素材）</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>個数<select id="count"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div><h3>具材 <span>1単位＝画像内のまとまり</span></h3><div id="ingredients"></div><h3>薬味・演出 <span>個別にON / OFF</span></h3><div id="effects" class="effect-options"></div><label class="seed">配置シード<input id="seed" type="number" min="0" max="4294967295" value="42" step="1"></label></section>
@@ -48,4 +83,20 @@
 <details class="subpanel"><summary>全体の自動配置</summary><div id="layoutFields" class="field-grid"></div></details>
 <div class="actions"><button id="export">設定JSONを書き出す</button><label class="file-button">設定JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label><button id="reset">個体配置を初期化</button><button id="resetScene">素材・マスク・配置基準を初期化</button></div><p class="hint">JSONに素材定義・マスク・全体配置・選択状態・個体上書きを保存します。自動保存はありません。</p></details>
 <details class="panel"><summary>03　素材の透明度検査</summary><p class="hint">元画像24点のアルファ分布・四隅・余白を検査。汁は不透明テクスチャとして使用します。数値だけで輪郭品質を保証するものではありません。</p><div id="audit"></div></details>
-</aside></main><footer>雑煮ン十色 ─ ひと椀に、わが家の風景。<span>Canvas 2D / 水彩素材合成</span></footer><script type="module" src="js/main.js"></script></body></html>
+</aside></main>
+<dialog id="restart-dialog" aria-labelledby="restart-title">
+  <form method="dialog">
+    <h2 id="restart-title">もう一杯作りますか？</h2>
+    <p>今の回答と盛り付けを破棄します。保存済みのPNGはそのまま残ります。</p>
+    <div class="flow-actions"><button value="cancel" autofocus>戻る</button><button value="restart" class="primary">新しい一杯を作る</button></div>
+  </form>
+</dialog>
+<dialog id="bowl-dialog" aria-labelledby="bowl-title">
+  <form id="bowl-form">
+    <h2 id="bowl-title">お椀を変更</h2>
+    <fieldset id="bowl-options" aria-labelledby="bowl-title" class="picture-options"></fieldset>
+    <p id="bowl-status" role="status"></p>
+    <div class="flow-actions"><button id="bowl-cancel" type="button">閉じる</button><button id="bowl-apply" class="primary" type="submit">このお椀にする</button></div>
+  </form>
+</dialog>
+<footer>雑煮ン十色 ─ ひと椀に、わが家の風景。<span>Canvas 2D / 水彩素材合成</span></footer><script type="module" src="js/main.js"></script></body></html>

@@ -69,5 +69,10 @@
       "id": "unusual",
       "title": "変わり種"
     }
-  ]
+  ],
+  "bowl": {
+    "id": "bowl",
+    "title": "どのお椀に盛り付けますか？",
+    "field": "bowl"
+  }
 }

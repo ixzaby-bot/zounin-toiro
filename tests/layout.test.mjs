@@ -8,8 +8,8 @@ const ingredients=catalog.assets.filter(a=>a.category==='ingredient');
 const settings=()=>({format:'zounin-toiro/0.3',catalog:structuredClone(catalog),state:structuredClone(DEFAULT_STATE),overrides:{}});
 
 test('all 24 originals are registered and PNG files exist',async()=>{
- validateCatalog(catalog);assert.equal(catalog.assets.filter(a=>!a.parent).length,24);
- for(const a of catalog.assets){const data=await readFile(new URL('../'+a.path,import.meta.url));assert.equal(data.subarray(1,4).toString(),'PNG');}
+ validateCatalog(catalog);assert.equal(catalog.assets.filter(a=>!a.parent&&a.path.endsWith('.png')).length,24);
+ for(const a of catalog.assets){const data=await readFile(new URL('../'+a.path,import.meta.url));if(a.path.endsWith('.svg'))assert.match(data.toString(),/<svg/);else assert.equal(data.subarray(1,4).toString(),'PNG');}
 });
 test('deterministic layout and seed variation',()=>{
  assert.deepEqual(makeLayout(catalog,DEFAULT_STATE),makeLayout(catalog,DEFAULT_STATE));

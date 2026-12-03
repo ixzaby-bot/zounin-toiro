@@ -40,5 +40,21 @@ try {
   const curved=structuredClone(catalog);curved.regions.soup.type='bezier';curved.regions.soup.top=.9;curved.regions.soup.rotation=3;curved.frontMask.curves[0][3]-=8;
   renderer.draw(curved,images,makeLayout(curved,presetState('D',curved)),presetState('D',curved),{mask:true,front:true,points:true});
   results.push('PASS：全12具材×2汁、餅18パターン、全演出、ベジェマスクをCanvas描画');
+  const switched={...presetState('A',catalog),bowl:'bowl_shu'};
+  const edited=canvas(),editedRenderer=new Renderer(edited);
+  const baseline=makeLayout(catalog,switched);
+  editedRenderer.draw(catalog,images,baseline,switched);
+  const original=edited.getContext('2d').getImageData(0,0,1024,1024).data;
+  const changes={'chicken:0':{x:580,y:475,rotation:50,scale:1.25}};
+  editedRenderer.draw(catalog,images,makeLayout(catalog,switched,changes),switched);
+  const png=await new Promise(resolve=>edited.toBlob(resolve,'image/png'));
+  const decoded=await createImageBitmap(png);
+  const outputCanvas=canvas(),outputCtx=outputCanvas.getContext('2d');
+  outputCtx.drawImage(decoded,0,0);decoded.close();
+  const changed=outputCtx.getImageData(0,0,1024,1024).data;
+  if(!changed.some((value,i)=>value!==original[i]))throw Error('Edited SVG bowl PNG matches the unedited image');
+  const svgFront=editedRenderer.exportFront(catalog,images,'bowl_shu');
+  if(svgFront.width!==400||svgFront.height!==300)throw Error('SVG front dimensions');
+  results.push('PASS：朱色のお椀の前後合成と、手動編集のPNG反映');
   output.textContent=results.join('\n');
 } catch(error){output.textContent='FAIL: '+error.message;}

@@ -1,4 +1,5 @@
 import {DEFAULT_STATE} from './layout.js';
+import {bowlOptions} from './bowls.js';
 
 export function resolveQuestions(definitions, catalog) {
   const option = asset => ({value: asset.id, label: asset.name, asset});
@@ -15,14 +16,16 @@ export function resolveQuestions(definitions, catalog) {
       ...option(a), field: a.category === 'garnish' ? 'effects' : 'ingredients'
     }))
   })).filter(group => group.options.length);
-  return [...basic, ...groups];
+  const bowls = bowlOptions(catalog).map(option);
+  const defaultValue = catalog.defaultBowl ?? bowls.find(o => o.value === DEFAULT_STATE.bowl)?.value ?? bowls[0]?.value;
+  return [...basic, ...groups, {...definitions.bowl, options: bowls, defaultValue}];
 }
 
 export function stateFromAnswers(questions, answers) {
   const state = structuredClone(DEFAULT_STATE);
   state.ingredients = [];
   for (const question of questions) {
-    const values = answers.get(question.id) ?? [];
+    const values = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
     if ((!question.multiple && values.length !== 1) ||
         values.some(value => !question.options.some(option => option.value === value))) {
       throw Error(`「${question.title}」の回答を確認してください`);
@@ -35,7 +38,7 @@ export function stateFromAnswers(questions, answers) {
   return state;
 }
 
-export function setupQuestions(questions, generate) {
+export function setupQuestions(questions, generate, reset) {
   const $ = id => document.getElementById(id);
   const title = $('title-screen');
   const form = $('question-screen');
@@ -71,7 +74,7 @@ export function setupQuestions(questions, generate) {
 
   function showQuestion() {
     const question = questions[index];
-    const selected = answers.get(question.id) ?? [];
+    const selected = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
     $('question-progress').textContent = `${index + 1} / ${questions.length}`;
     $('question-title').textContent = question.title;
     $('question-hint').textContent = question.multiple ? 'いくつでも選べます。' : '';
@@ -114,6 +117,19 @@ export function setupQuestions(questions, generate) {
     index = target;
     showQuestion();
   }
+
+  const confirm = $('restart-dialog');
+  $('more-bowl').onclick = () => {
+    confirm.returnValue = '';
+    confirm.showModal();
+  };
+  confirm.addEventListener('close', () => {
+    if (confirm.returnValue !== 'restart') return;
+    reset();
+    answers.clear();
+    resultAnswers = undefined;
+    openQuestion(0);
+  });
 
   $('begin').onclick = () => openQuestion(0);
   $('edit-answers').onclick = () => openQuestion(0);
@@ -165,5 +181,12 @@ export function setupQuestions(questions, generate) {
     const q = questions[index];
     if (q.multiple && !answers.has(q.id)) answers.set(q.id, []);
     advance();
+  };
+  return {
+    setBowl(id) {
+      if (!questions.at(-1).options.some(option => option.value === id)) return;
+      answers.set('bowl', [id]);
+      resultAnswers?.set('bowl', [id]);
+    }
   };
 }

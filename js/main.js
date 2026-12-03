@@ -1,6 +1,8 @@
 import {validateCatalog,loadImages,validateSettings} from './assets.js';
 import {DEFAULT_STATE,makeLayout,presetState} from './layout.js';
 import {Renderer} from './renderer.js';
+import {bowlOptions,preserveBowlArrangement} from './bowls.js';
+import {setupPlatingEditor} from './plating-editor.js';
 import {setupDebug} from './debug.js';
 import {resolveQuestions,setupQuestions} from './questions.js';
 const $=id=>document.getElementById(id);
@@ -13,7 +15,11 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   return catalog.assets.filter(asset=>visibleIds.has(asset.id)&&
     (!images.has(asset.id)||(asset.parent&&!images.has(asset.parent)))).map(asset=>asset.name);
  },
- draw(){this.renderer.draw(this.catalog,this.images,this.items,this.state,this.debugOptions?.());},
+ draw(){
+  this.renderer.draw(this.catalog,this.images,this.items,this.state,
+    plating.active()?{selected:plating.selection()}:this.debugOptions?.());
+ },
+ previewPlating(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.draw();},
  async refresh(message){
   const {catalog,images}=this;
   const items=this.items=makeLayout(catalog,this.state,this.overrides);
@@ -35,7 +41,7 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   this.draw();
   if(message!==undefined)this.status(message);
  },
- restoreCatalog(){sceneRevision++;this.catalog=structuredClone(this.initialCatalog);this.images=initialImages;this.overrides={};this.state=structuredClone(DEFAULT_STATE);controls();$('preset').value='C';this.buildSceneControls();void this.refresh('起動時の素材定義・配置・選択状態へ戻しました。');}
+ restoreCatalog(){sceneRevision++;this.catalog=structuredClone(this.initialCatalog);this.images=initialImages;this.overrides={};this.state=presetState('C',this.catalog);controls();$('preset').value='C';this.buildSceneControls();void this.refresh('起動時の素材定義・配置・選択状態へ戻しました。');}
 };
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 function custom(){ $('preset').value='custom'; }
@@ -55,7 +61,7 @@ function controls(){
  $('effects').replaceChildren();
  for(const a of app.catalog.assets.filter(a=>['effect','garnish'].includes(a.category))){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=app.state.effects.includes(a.id);input.onchange=()=>{app.state.effects=input.checked?[...app.state.effects,a.id]:app.state.effects.filter(id=>id!==a.id);if(app.overrides[`${a.id}:0`])delete app.overrides[`${a.id}:0`].visible;custom();app.refresh();};label.append(input,document.createTextNode(' '+a.name));$('effects').append(label);}
 }
-for(const id of ['bowl','soup','mochi','size','count','seed'])$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=value;custom();app.buildSceneControls();app.refresh();};
+for(const id of ['soup','mochi','size','count','seed'])$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=value;custom();app.buildSceneControls();app.refresh();};
 $('preset').onchange=()=>{app.state=presetState($('preset').value,app.catalog);app.overrides={};controls();app.buildSceneControls();void app.refresh('プリセットを適用しました。個体上書きはリセットし、素材・マスクの基準値を維持しています。');};
 $('export').onclick=()=>download(new Blob([JSON.stringify({format:'zounin-toiro/0.3',catalog:app.catalog,state:app.state,overrides:app.overrides},null,2)],{type:'application/json'}),'zounin-toiro-v03-settings.json');
 function requiredImages(items,catalog){
@@ -65,15 +71,15 @@ function requiredImages(items,catalog){
 }
 let sceneRevision=0;
 let importBusy=false;
-$('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;if(file.size>2_000_000)throw Error('設定ファイルは2MB以下にしてください');importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
+$('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
 function saveCanvas(canvas,name){canvas.toBlob(blob=>{if(blob){download(blob,name);app.status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else app.status('PNGの作成に失敗しました。');},'image/png');}
 $('png').onclick=()=>{if(app.missingAssets().length)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state);saveCanvas(canvas,'zounin-toiro.png');};
-$('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images),'bowl_aka_front.png');}catch(e){app.status(e.message);}};
+$('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images,app.state.bowl),`${app.state.bowl}_front.png`);}catch(e){app.status(e.message);}};
 async function showAudit(){try{const r=await fetch('data/asset-inspection.json');if(!r.ok)throw Error();const rows=await r.json();$('audit').replaceChildren();for(const row of rows){const div=document.createElement('div');div.className='audit-row';const title=document.createElement('strong');title.textContent=row.path;const total=row.size[0]*row.size[1],corners=row.corners.map(v=>v[3]);const stats=document.createElement('span');stats.textContent=`${row.mode} / ${row.size.join(' × ')} / 透明 ${(row.alpha.zero/total*100).toFixed(1)}% ・ 半透明 ${(row.alpha.partial/total*100).toFixed(1)}% ・ 不透明 ${(row.alpha.opaque/total*100).toFixed(1)}% / α ${row.alpha.min}〜${row.alpha.max} / 四隅α ${corners.join(', ')} / 外側余白 ${(row.marginFraction*100).toFixed(1)}%`;div.append(title,stats);const note=document.createElement('p');note.className=row.warnings.length?'audit-warning':'hint';note.textContent=row.texture?'不透明の水彩テクスチャとして登録。':row.warnings.length?row.warnings.join(' / '):'透明領域あり。輪郭品質は合成画像で確認。';div.append(note);$('audit').append(div);}}catch{$('audit').textContent='検査レポートを取得できませんでした。';}}
 function setEditor(open){
   $('editor').hidden=!open;
-  $('edit-plating').setAttribute('aria-expanded',open);
-  $('edit-plating').textContent=open?'盛り付け編集を閉じる':'盛り付けを編集';
+  $('advanced-editor').setAttribute('aria-expanded',open);
+  $('advanced-editor').textContent=open?'詳細設定を閉じる':'詳細設定';
   $('workspace').classList.toggle('editing',open);
   if(!open) {
     $('debug').open=false;
@@ -81,7 +87,89 @@ function setEditor(open){
   }
 }
 
-$('edit-plating').onclick=()=>setEditor($('editor').hidden);
+const plating=setupPlatingEditor(app);
+let questionFlow;
+$('advanced-editor').onclick=()=>setEditor($('editor').hidden);
+$('edit-plating').onclick=()=>{
+  sceneRevision++;
+  setEditor(false);
+  plating.open();
+};
+
+function resetBowl(){
+  sceneRevision++;
+  setEditor(false);
+  app.items=[];
+  app.overrides={};
+  app.state=structuredClone(DEFAULT_STATE);
+  app.waitingForImages=false;
+  for(const id of ['showMask','showFront','showPoints','touch-drag'])$(id).checked=false;
+  app.renderer.ctx.clearRect(0,0,1024,1024);
+  app.status('');
+}
+
+async function changeBowl(id){
+  if(id===app.state.bowl)return;
+  const revision=++sceneRevision;
+  const {catalog,images}=app;
+  if(!bowlOptions(catalog).some(asset=>asset.id===id))throw Error('お椀が見つかりません。');
+  const needed=new Set(catalog.assets.filter(asset=>asset.id===id||asset.parent===id).map(a=>a.id));
+  const {missing}=await loadImages(catalog,needed,images);
+  if(revision!==sceneRevision)return;
+  if(missing.length)throw Error(`読み込めない素材があります（${missing.join('、')}）。`);
+  const overrides=preserveBowlArrangement(catalog,app.state.bowl,id,app.items,app.overrides);
+  app.state={...app.state,bowl:id};
+  app.overrides=overrides;
+  questionFlow.setBowl(id);
+  $('bowl').value=id;
+  custom();
+  app.buildSceneControls();
+  await app.refresh('お椀を変更しました。');
+}
+
+$('bowl').onchange=async()=>{
+  try{await changeBowl($('bowl').value);}
+  catch(error){$('bowl').value=app.state.bowl;app.status(error.message);}
+};
+
+const bowlDialog=$('bowl-dialog');
+const bowlFieldset=$('bowl-options');
+const bowlApply=$('bowl-apply');
+const bowlCancel=$('bowl-cancel');
+$('change-bowl').onclick=()=>{
+  $('bowl-status').textContent='';
+  const choices=bowlOptions(app.catalog);
+  bowlFieldset.replaceChildren(...choices.map(asset=>{
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    Object.assign(input,{type:'radio',name:'bowl-choice',value:asset.id,checked:asset.id===app.state.bowl});
+    const img=document.createElement('img');
+    Object.assign(img,{alt:'',src:asset.thumbnail??asset.path,loading:'lazy',decoding:'async'});
+    label.append(input,img,document.createTextNode(asset.name));
+    return label;
+  }));
+  bowlApply.disabled=true;
+  if(choices.length===1)$('bowl-status').textContent='現在選べるお椀は1種類です。';
+  bowlDialog.showModal();
+};
+bowlFieldset.onchange=()=>{bowlApply.disabled=bowlFieldset.querySelector(':checked')?.value===app.state.bowl;};
+bowlCancel.onclick=()=>bowlDialog.close();
+bowlDialog.addEventListener('cancel',event=>{if(bowlFieldset.disabled)event.preventDefault();});
+$('bowl-form').onsubmit=async event=>{
+  event.preventDefault();
+  const id=bowlFieldset.querySelector(':checked')?.value;
+  if(!id||bowlApply.disabled)return;
+  bowlFieldset.disabled=bowlApply.disabled=bowlCancel.disabled=true;
+  $('bowl-status').textContent='お椀の素材を読み込んでいます…';
+  try{
+    await changeBowl(id);
+    bowlDialog.close();
+  }catch(error){
+    $('bowl-status').textContent=error.message;
+  }finally{
+    bowlFieldset.disabled=bowlApply.disabled=bowlCancel.disabled=false;
+  }
+};
 
 async function readData(path){
   const response=await fetch(path);
@@ -127,7 +215,7 @@ async function start(){
       readData('data/questions.json')
     ]);
     app.initialCatalog=validateCatalog(catalog);
-    setupQuestions(resolveQuestions(definitions,app.initialCatalog),generate);
+    questionFlow=setupQuestions(resolveQuestions(definitions,app.initialCatalog),generate,resetBowl);
     for(const id of ['edit-answers','add-ingredients'])$(id).addEventListener('click',()=>setEditor(false));
     $('begin').disabled=false;
     $('title-status').textContent='';

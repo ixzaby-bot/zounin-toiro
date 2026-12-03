@@ -14,7 +14,7 @@
 .flow-screen p, #status { font-size: 1rem; }
 .flow-screen h1, #result-title { margin-top: 0; }
 
-#answer-options {
+.picture-options {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: .6rem;
@@ -24,7 +24,7 @@
   min-inline-size: 0;
 }
 
-#answer-options label {
+.picture-options label {
   display: flex;
   align-items: center;
   gap: .65rem;
@@ -37,7 +37,7 @@
   cursor: pointer;
 }
 
-#answer-options label:has(input:checked) {
+.picture-options label:has(input:checked) {
   border-color: var(--green);
   background: #e8eddf;
 }
@@ -69,16 +69,25 @@ button:disabled { opacity: .55; cursor: default; }
 @media (max-width: 800px) {
   #editor :is(input[type=number], select) { font-size: 1rem; }
 }
-#answer-options img {
+.picture-options img {
   width: 3.75rem;
   height: 3rem;
   flex: 0 0 auto;
   object-fit: contain;
 }
-#answer-options input { flex: 0 0 auto; }
-#answer-options label:has(input:checked) {
+.picture-options input { flex: 0 0 auto; }
+.picture-options label:has(input:checked) {
   box-shadow: inset 0 0 0 1px var(--green);
   font-weight: 700;
 }
 #question-navigation:empty { display: none; }
 #question-navigation button { font-size: .875rem; min-height: 44px; }
+#workspace.direct-editing canvas { touch-action: none; cursor: grab; }
+#workspace.direct-editing canvas:active { cursor: grabbing; }
+#plating-tools { margin-block: .75rem; }
+#plating-tools h2 { margin-bottom: .5rem; }
+#plating-tools p, #plating-tools label, #plating-tools select { font-size: 1rem; }
+dialog { width: min(calc(100% - 2rem), 36rem); max-height: 85dvh; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: rgb(32 24 18 / .55); }
+dialog button { font-size: 1rem; min-height: 44px; }
+dialog p { font-size: 1rem; }

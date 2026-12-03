@@ -8,7 +8,7 @@
 node tests/server.mjs
 ```
 
-http://127.0.0.1:4173 を開きます。終了はCtrl+C。npmがある場合は `npm start` も使用できます。`file://` ではES ModulesとJSON取得が制限されるため、HTTP経由で開いてください。
+http://127.0.0.1:4173 を開きます。終了はCtrl+C。npmがある場合は `npm.cmd start` も使用できます。`file://` ではES ModulesとJSON取得が制限されるため、HTTP経由で開いてください。
 
 GitHub Pagesではこのフォルダをリポジトリへ追加し、公開ブランチのルートを指定できます。ローカルHTTPサーバーは開発専用であり、公開時にNodeは不要です。今回GitHubへの公開は実施していません。
 
@@ -27,7 +27,7 @@ GitHub Pagesではこのフォルダをリポジトリへ追加し、公開ブ�
 
 ## 正式素材と検査
 
-正式素材24点をすべて登録しました。元画像は変更していません。仮SVGは以前の作業の記録として残していますが、v0.3では参照していません。欠落画像は描画せず、警告します。代替イラストは生成しません。
+正式素材24点をすべて登録しました。元画像は変更していません。Phase 3Aでは既存の仮SVGの組を「朱色のお椀」として再利用しています。欠落画像は描画せず、警告します。代替イラストは生成しません。
 
 - 汁の `soup_sumashi.png.png` / `soup_shiromiso.png.png` は、assets/processed/へ正規名でコピー。
 - `siitake_normal.png` / `siitake_sliced.png` は、同フォルダへ `shiitake_normal.png` / `shiitake_sliced.png` としてコピー。
@@ -110,3 +110,9 @@ Python + Pillow環境では `python tests/inspect_assets.py` で元素材の再�
 - 実機スマートフォンのタッチ操作、Safari/Firefox、GitHub Pages上の実配信は未検証です。
 
 実装報告と4種のスクリーンショットは [v0.3実装報告](tests/v03/REPORT.md) にまとめています。
+
+## Phase 3Aの素材追加
+
+- お椀の背面素材と、背面の素材IDを `parent` に指定した前面素材を登録します。画像・基準位置・描画順は各素材で設定し、前面の位置と拡大率は背面に追従します。
+- お椀ごとの差は背面素材の `bowlGeometry` に設定します。`regions` は汁面と具材領域、`soupPosition` は汁テクスチャの中心、`layout` は配置基準、`frontMask` は前面境界です。省略時はカタログ共通値を使います。透過済み前面画像を直接重ねるには前面素材に `frontMode: "image"` を指定します。
+- PNG素材を登録した後にWindows PowerShellで `npm.cmd run thumbnails` を実行すると、縮小画像を作ってカタログに登録します。crop変更時など、既存分も更新するときは `npm.cmd run thumbnails -- --force` を指定します。既存の小さなSVGは画像本体を選択肢に表示します。

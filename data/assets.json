@@ -96,7 +96,8 @@
       "role": "bowl",
       "clip": false,
       "opacity": 1,
-      "immersion": 0
+      "immersion": 0,
+      "thumbnail": "assets/thumbs/bowl_aka.png"
     },
     {
       "id": "bowl_aka_front",
@@ -1144,6 +1145,101 @@
       "clip": true,
       "opacity": 0.06,
       "immersion": 0
+    },
+    {
+      "id": "bowl_shu",
+      "name": "朱色のお椀",
+      "category": "bowl",
+      "path": "assets/bowls/back.svg",
+      "sourcePath": "assets/bowls/bowl_aka.png",
+      "crop": [
+        0,
+        0,
+        400,
+        300
+      ],
+      "position": {
+        "x": 512,
+        "y": 565
+      },
+      "size": {
+        "width": 760,
+        "height": 570
+      },
+      "rotation": 0,
+      "order": 10,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "bowl",
+      "clip": false,
+      "opacity": 1,
+      "immersion": 0,
+      "bowlGeometry": {
+        "regions": {
+          "soup": {
+            "type": "ellipse",
+            "cx": 512,
+            "cy": 455,
+            "rx": 335,
+            "ry": 125,
+            "rotation": 0,
+            "top": 1,
+            "bottom": 1
+          },
+          "food": {
+            "type": "ellipse",
+            "cx": 512,
+            "cy": 454,
+            "rx": 328,
+            "ry": 125,
+            "rotation": 0,
+            "top": 1,
+            "bottom": 1
+          }
+        },
+        "layout": {
+          "centerX": 512,
+          "centerY": 457
+        },
+        "soupPosition": {
+          "x": 512,
+          "y": 455
+        }
+      }
+    },
+    {
+      "id": "bowl_shu_front",
+      "name": "朱色のお椀の前面",
+      "category": "bowl",
+      "path": "assets/bowls/front.svg",
+      "sourcePath": "assets/bowls/bowl_aka.png",
+      "crop": [
+        0,
+        0,
+        400,
+        300
+      ],
+      "position": {
+        "x": 512,
+        "y": 565
+      },
+      "size": {
+        "width": 760,
+        "height": 570
+      },
+      "rotation": 0,
+      "order": 60,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "front",
+      "clip": false,
+      "opacity": 1,
+      "immersion": 0,
+      "parent": "bowl_shu",
+      "frontMode": "image"
     }
-  ]
+  ],
+  "defaultBowl": "bowl_aka"
 }
