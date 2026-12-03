@@ -1,9 +1,41 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなの雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなの雑煮ジェネレーター！</p><span class="tag">素材合成 PoC v0.3</span></header>
-<main><section class="preview"><div class="intro"><span class="eyebrow">わが家の一椀を、ここから。</span><h1>十の家に、十の雑煮。</h1><p>お餅と具材を選んで、あなたのお雑煮をつくりましょう。</p></div><div class="canvas-wrap"><canvas id="canvas" width="1024" height="1024" aria-label="選択した素材を合成したお雑煮"></canvas><span class="stamp">水彩素材で仕立てる一椀</span></div><div class="preview-footer"><span id="summary"></span><button id="png" class="primary">PNGで保存 ↓</button></div><p id="status" role="status">素材を読み込んでいます…</p></section>
-<aside><section class="panel"><h2><small>01</small> お雑煮を組み立てる</h2><label>検証プリセット<select id="preset"><option value="empty">空のお椀</option><option value="base">基本：すまし汁＋角餅1個</option><option value="A">A：鶏肉と三つ葉</option><option value="B">B：野菜中心</option><option value="C" selected>C：標準</option><option value="miso">比較：白味噌＋丸餅＋4種類</option><option value="D">D：具材全部入り</option><option value="custom" disabled>カスタム</option></select></label><div class="row"><label>お椀<select id="bowl"></select></label><label>汁<select id="soup"></select></label></div><h3>お餅</h3><div class="row"><label>形<select id="mochi"></select></label><label>大きさ<select id="size"><option value="small">小（専用素材）</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>個数<select id="count"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div><h3>具材 <span>1単位＝画像内のまとまり</span></h3><div id="ingredients"></div><h3>薬味・演出 <span>個別にON / OFF</span></h3><div id="effects" class="effect-options"></div><label class="seed">配置シード<input id="seed" type="number" min="0" max="4294967295" value="42" step="1"></label></section>
-<details id="debug" class="panel"><summary>02　素材・配置の調整</summary><p class="hint">1024 × 1024基準。選択した個体をドラッグして移動できます。お椀前面の位置・大きさは背面に連動します。</p><div class="checks"><label><input id="showMask" type="checkbox">汁面・配置領域</label><label><input id="showFront" type="checkbox">前面マスク</label><label><input id="showPoints" type="checkbox">配置点</label></div><label>調整する個体<select id="instance"></select></label><label class="check"><input id="visible" type="checkbox">表示する</label><div class="row"><label>X<input id="x" type="number" step="1"></label><label>Y<input id="y" type="number" step="1"></label></div><div class="row"><label>倍率<input id="scale" type="number" min="0.1" max="5" step="0.05"></label><label>角度 °<input id="rotation" type="number" step="1"></label><label>描画順<input id="z" type="number" step="1"></label></div><div class="row"><label>透明度<input id="opacity" type="number" min="0" max="1" step="0.05"></label><label>沈み込み<input id="immersion" type="number" min="0" max="1" step="0.02"></label></div>
+<body><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなの雑煮ジェネレーター！</p></header>
+<main id="title-screen" class="flow-screen">
+  <h1 id="title-heading" tabindex="-1">十の家に、十の雑煮。</h1>
+  <p>汁やお餅、具材を選んで、わが家のお雑煮を作りましょう。</p>
+  <button id="begin" class="primary" type="button" disabled>はじめる</button>
+  <p id="title-status" role="status">質問を読み込んでいます…</p>
+</main>
+<main id="question-screen" class="flow-screen" hidden>
+  <form id="question-form">
+    <p id="question-progress"></p>
+    <h1 id="question-title" tabindex="-1"></h1>
+    <p id="question-hint"></p>
+    <fieldset id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
+    <div class="flow-actions">
+      <button id="question-back" type="button">前の質問</button>
+      <button id="question-next" class="primary" type="submit">次の質問</button>
+    </div>
+    <p id="question-status" role="status"></p>
+  </form>
+</main>
+<main id="workspace" hidden>
+  <section class="preview">
+    <h1 id="result-title" tabindex="-1">お雑煮のできあがり</h1>
+    <div class="canvas-wrap"><canvas id="canvas" width="1024" height="1024" aria-label="選んだ素材を合成したお雑煮"></canvas></div>
+    <div class="preview-footer">
+      <span id="summary"></span>
+      <button id="png" class="primary" type="button">PNGで保存</button>
+    </div>
+    <div class="flow-actions">
+      <button id="edit-answers" type="button">回答を修正</button>
+      <button id="edit-plating" type="button" aria-controls="editor" aria-expanded="false">盛り付けを編集</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <aside id="editor" hidden><section class="panel"><h2><small>01</small> お雑煮を組み立てる</h2><label>検証プリセット<select id="preset"><option value="empty">空のお椀</option><option value="base">基本：すまし汁＋角餅1個</option><option value="A">A：鶏肉と三つ葉</option><option value="B">B：野菜中心</option><option value="C" selected>C：標準</option><option value="miso">比較：白味噌＋丸餅＋4種類</option><option value="D">D：具材全部入り</option><option value="custom" disabled>カスタム</option></select></label><div class="row"><label>お椀<select id="bowl"></select></label><label>汁<select id="soup"></select></label></div><h3>お餅</h3><div class="row"><label>形<select id="mochi"></select></label><label>大きさ<select id="size"><option value="small">小（専用素材）</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>個数<select id="count"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div><h3>具材 <span>1単位＝画像内のまとまり</span></h3><div id="ingredients"></div><h3>薬味・演出 <span>個別にON / OFF</span></h3><div id="effects" class="effect-options"></div><label class="seed">配置シード<input id="seed" type="number" min="0" max="4294967295" value="42" step="1"></label></section>
+<details id="debug" class="panel"><summary>02　素材・配置の調整</summary><p class="hint">1024 × 1024基準。選択した個体をドラッグして移動できます。お椀前面の位置・大きさは背面に連動します。</p><label class="check"><input id="touch-drag" type="checkbox">画像上のタッチ操作で具材を移動する</label><div class="checks"><label><input id="showMask" type="checkbox">汁面・配置領域</label><label><input id="showFront" type="checkbox">前面マスク</label><label><input id="showPoints" type="checkbox">配置点</label></div><label>調整する個体<select id="instance"></select></label><label class="check"><input id="visible" type="checkbox">表示する</label><div class="row"><label>X<input id="x" type="number" step="1"></label><label>Y<input id="y" type="number" step="1"></label></div><div class="row"><label>倍率<input id="scale" type="number" min="0.1" max="5" step="0.05"></label><label>角度 °<input id="rotation" type="number" step="1"></label><label>描画順<input id="z" type="number" step="1"></label></div><div class="row"><label>透明度<input id="opacity" type="number" min="0" max="1" step="0.05"></label><label>沈み込み<input id="immersion" type="number" min="0" max="1" step="0.02"></label></div>
 <details class="subpanel"><summary>素材の基準値（同素材の全個体）</summary><p class="hint">個体への上書きとは別に保存します。基準位置は自動配置へのオフセットです。個体上書きがある項目は上書き値が優先されます。</p><div id="assetFields" class="field-grid"></div></details>
 <details class="subpanel"><summary>汁面・具材領域の形状</summary><div id="maskFields"></div></details>
 <details class="subpanel"><summary>お椀前面の曲線境界</summary><p class="hint">元画像1536 × 1024座標。2本のベジェ曲線をつなぎます。ピンクのマスクで確認してください。</p><div id="frontFields" class="field-grid"></div><button id="frontPng">調整済み前面PNGを保存</button></details>

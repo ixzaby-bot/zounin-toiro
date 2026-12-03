@@ -1,0 +1,53 @@
+{
+  "questions": [
+    {
+      "id": "soup",
+      "title": "汁はどれにしますか？",
+      "field": "soup",
+      "source": {
+        "category": "soup"
+      }
+    },
+    {
+      "id": "mochi",
+      "title": "お餅はどんな形ですか？",
+      "field": "mochi",
+      "source": {
+        "category": "mochi"
+      }
+    },
+    {
+      "id": "count",
+      "title": "お餅はいくつ入れますか？",
+      "field": "count",
+      "options": [
+        {
+          "value": 1,
+          "label": "1個"
+        },
+        {
+          "value": 2,
+          "label": "2個"
+        },
+        {
+          "value": 3,
+          "label": "3個"
+        },
+        {
+          "value": 0,
+          "label": "入れない"
+        }
+      ]
+    },
+    {
+      "id": "ingredients",
+      "title": "どの具材を入れますか？",
+      "hint": "いくつでも選べます。具材なしでも作れます。",
+      "field": "ingredients",
+      "multiple": true,
+      "source": {
+        "category": "ingredient"
+      }
+    }
+  ]
+}

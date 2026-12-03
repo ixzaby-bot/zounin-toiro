@@ -2,3 +2,70 @@
 /* v0.3: keep the preview visible while adjusting a long ingredient list. */
 @media(min-width:801px){.preview{position:sticky;top:12px;align-self:start}.canvas-wrap{margin-top:-40px;margin-bottom:-55px}}
 .checks{flex-wrap:wrap}.effect-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subpanel{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.subpanel>summary{font-size:12px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.field-grid input{padding:7px}input[type=color]{display:block;width:100%;height:35px;border:1px solid var(--line);margin-top:7px;background:none}.audit-row{font-size:11px;border-top:1px solid var(--line);padding:12px 0;line-height:1.8;overflow-wrap:anywhere}.audit-row strong{display:block}.audit-warning{color:#963e2d}.ingredient:has(input:disabled){opacity:.55}.panel summary{line-height:1.6}.hint code{overflow-wrap:anywhere}.preview-footer{background:var(--paper)}
+
+[hidden] { display: none !important; }
+
+.flow-screen {
+  display: block;
+  max-width: 40rem;
+  min-height: 55vh;
+}
+
+.flow-screen p, #status { font-size: 1rem; }
+.flow-screen h1, #result-title { margin-top: 0; }
+
+#answer-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .6rem;
+  padding: 0;
+  margin: 1rem 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+#answer-options label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 3rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffcf5;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#answer-options label:has(input:checked) {
+  border-color: var(--green);
+  background: #e8eddf;
+}
+
+.flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+
+.flow-screen button, .preview button {
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+button:disabled { opacity: .55; cursor: default; }
+
+#workspace:not(.editing) {
+  display: block;
+  max-width: 46rem;
+}
+
+#workspace:not(.editing) .preview { position: static; }
+#workspace .canvas-wrap { margin: 0 auto; max-width: 32rem; }
+#workspace canvas { touch-action: auto; }
+#workspace:has(#debug[open] #touch-drag:checked) canvas { touch-action: none; }
+
+@media (max-width: 800px) {
+  #editor :is(input[type=number], select) { font-size: 1rem; }
+}
