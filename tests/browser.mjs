@@ -56,5 +56,16 @@ try {
   const svgFront=editedRenderer.exportFront(catalog,images,'bowl_shu');
   if(svgFront.width!==400||svgFront.height!==300)throw Error('SVG front dimensions');
   results.push('PASS：朱色のお椀の前後合成と、手動編集のPNG反映');
+  const baseState=presetState('A',catalog);
+  const edgeItems=makeLayout(catalog,baseState,{'chicken:0':{x:90,y:735}});
+  const edgeCanvas=canvas(),edgeRenderer=new Renderer(edgeCanvas);
+  edgeRenderer.draw(catalog,images,edgeItems,baseState,{editing:true,selected:'chicken:0'});
+  const edge=edgeCanvas.getContext('2d').getImageData(36,660,108,150).data;
+  const differs=edge.some((v,i)=>i%4===0&&v!==247);
+  if(!differs)throw Error('Food outside the bowl is hidden while editing');
+  edgeRenderer.draw(catalog,images,edgeItems,baseState);
+  const final=edgeCanvas.getContext('2d').getImageData(36,660,108,150).data;
+  if(!final.some((v,i)=>i%4===0&&v!==247))throw Error('Bowl front erases food outside the silhouette');
+  results.push('PASS：お椀外の具材表示と前面の遮蔽範囲');
   output.textContent=results.join('\n');
 } catch(error){output.textContent='FAIL: '+error.message;}

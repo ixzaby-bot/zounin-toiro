@@ -51,6 +51,8 @@ export function validateCatalog(c){
    }
    if(geometry.frontMask!==undefined)validateFrontMask(geometry.frontMask);
   }
+  if(a.cooking!==undefined&&(a.category!=='mochi'||!['grilled','plain'].includes(a.cooking)))throw Error('餅の調理方法が不正です');
+  if(a.mochiSize!==undefined&&(a.category!=='mochi'||!['small','medium'].includes(a.mochiSize)))throw Error('餅の素材サイズが不正です');
   const p=a.placement;
   if(p!==undefined){
    if(!object(p)||!['mochi','ingredient','garnish'].includes(a.category)||!c.regions[p.region])throw Error('配置領域が不正です');
@@ -89,6 +91,7 @@ export function validateSettings(v){
  if(v?.format!=='zounin-toiro/0.3')throw Error('v0.3の設定JSONを選んでください（v0.2は素材ID・座標が異なります）');validateCatalog(v.catalog);
  const s=v.state,assets=new Map(v.catalog.assets.map(a=>[a.id,a]));
  if(!object(s)||!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295||![0,1,2,3].includes(s.count)||!['small','medium','large'].includes(s.size))throw Error('選択状態が不正です');
+ if(s.mochiCooking!==undefined&&!['grilled','plain'].includes(s.mochiCooking))throw Error('餅の調理方法が不正です');
  for(const[k,category]of [['bowl','bowl'],['soup','soup'],['mochi','mochi']]){if(k==='soup'&&s[k]==='')continue;if(!(assets.get(s[k])?.category===category&&!assets.get(s[k]).parent&&!assets.get(s[k]).variantOf))throw Error('選択素材が見つかりません');}
  for(const[k,categories]of [['ingredients',['ingredient']],['effects',['effect','garnish']]])if(!Array.isArray(s[k])||new Set(s[k]).size!==s[k].length||s[k].some(id=>!categories.includes(assets.get(id)?.category)))throw Error('具材/演出の選択が不正です');
  if(!object(s.counts)||Object.entries(s.counts).some(([id,n])=>assets.get(id)?.category!=='ingredient'||!Number.isInteger(n)||n<1||n>12))throw Error('表示個数が不正です');

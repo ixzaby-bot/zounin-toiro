@@ -1,7 +1,7 @@
 import {bowlScene} from './bowls.js';
 import {placeFood} from './plating.js';
 
-export const DEFAULT_STATE = {bowl:'bowl_aka',soup:'soup_sumashi',mochi:'mochi_square',size:'medium',count:1,ingredients:['chicken','daikon','carrot_flower','shiitake_decorated','mitsuba'],effects:['steam','soup_highlight'],counts:{},seed:42};
+export const DEFAULT_STATE = {bowl:'bowl_aka',soup:'soup_sumashi',mochi:'mochi_square',size:'medium',mochiCooking:'grilled',count:1,ingredients:['chicken','daikon','carrot_flower','shiitake_decorated','mitsuba'],effects:['steam','soup_highlight'],counts:{},seed:42};
 export function random(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 export function presetState(key,catalog){
  const presets={empty:{soup:'',count:0,ingredients:[],effects:[]},base:{ingredients:[],effects:[]},A:{ingredients:['chicken','mitsuba']},B:{mochi:'mochi_round',count:2,ingredients:['daikon','carrot_flower']},C:{},miso:{soup:'soup_shiromiso',mochi:'mochi_round',ingredients:['chicken','daikon','carrot_flower','shiitake_decorated']},D:{count:2,ingredients:catalog.assets.filter(a=>a.category==='ingredient').map(a=>a.id)}};
@@ -9,6 +9,17 @@ export function presetState(key,catalog){
 }
 // Each illustration may contain several pieces; its whole group is one unit.
 const ROLE_SLOTS={protein:[[-128,27],[135,32],[-215,12]],root:[[116,-51],[-124,-47],[177,72],[-167,75]],mushroom:[[-64,79],[73,84],[207,-28]],leaf:[[42,-82]]};
+export function resolveMochi(catalog,state){
+ const base=catalog.assets.find(a=>a.id===state.mochi);
+ const variants=catalog.assets.filter(a=>a.variantOf===state.mochi);
+ const cooking=state.mochiCooking??'grilled';
+ const size=state.size==='small'?'small':'medium';
+ return variants.find(a=>(a.cooking??'grilled')===cooking&&(a.mochiSize??'small')===size)
+  ?? (base?.cooking===cooking&&size==='medium'?base:undefined)
+  ?? variants.find(a=>a.cooking===cooking&&a.mochiSize==='medium')
+  ?? (size==='small'?variants.find(a=>(a.cooking??'grilled')==='grilled'&&(a.mochiSize??'small')==='small'):undefined)
+  ?? base;
+}
 export function makeLayout(catalog,state,overrides={}){
  catalog=bowlScene(catalog,state.bowl);
  const rng=random(state.seed),items=[],layout=catalog.layout,food=[];
@@ -24,8 +35,7 @@ export function makeLayout(catalog,state,overrides={}){
    else add(a,0,{visible:state.effects.includes(a.id)});
   }
  }
- const base=catalog.assets.find(a=>a.id===state.mochi);
- const mochi=state.size==='small'?catalog.assets.find(a=>a.variantOf===state.mochi)||base:base;
+ const mochi=resolveMochi(catalog,state);
  if(mochi?.placement)food.push({asset:mochi,count:state.count,size:(state.size==='large'?1.16:1)*(state.count===3?.92:1)});
  else if(mochi)for(let i=0;i<state.count;i++)add(mochi,i,{x:layout.centerX+mochi.position.x-512+(i-(state.count-1)/2)*layout.mochiSpacing,y:layout.centerY+mochi.position.y-525+(i%2)*25,scale:(state.size==='large'?1.16:1)*(state.count===3?.92:1),rotation:mochi.rotation+(i-(state.count-1)/2)*8,z:mochi.order+i});
  const used={};

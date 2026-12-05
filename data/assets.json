@@ -239,7 +239,9 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/mochi_square.png"
+      "thumbnail": "assets/thumbs/mochi_square.png",
+      "cooking": "grilled",
+      "mochiSize": "medium"
     },
     {
       "id": "mochi_square_small",
@@ -287,7 +289,9 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/mochi_square_small.png"
+      "thumbnail": "assets/thumbs/mochi_square_small.png",
+      "cooking": "grilled",
+      "mochiSize": "small"
     },
     {
       "id": "mochi_round",
@@ -334,7 +338,9 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/mochi_round.png"
+      "thumbnail": "assets/thumbs/mochi_round.png",
+      "cooking": "grilled",
+      "mochiSize": "medium"
     },
     {
       "id": "mochi_round_small",
@@ -382,7 +388,9 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/mochi_round_small.png"
+      "thumbnail": "assets/thumbs/mochi_round_small.png",
+      "cooking": "grilled",
+      "mochiSize": "small"
     },
     {
       "id": "chicken",

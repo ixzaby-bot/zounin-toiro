@@ -17,7 +17,7 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
  },
  draw(){
   this.renderer.draw(this.catalog,this.images,this.items,this.state,
-    plating.active()?{selected:plating.selection()}:this.debugOptions?.());
+    plating.active()?{selected:plating.selection(),editing:true}:this.debugOptions?.());
  },
  previewPlating(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.draw();},
  async refresh(message){

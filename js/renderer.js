@@ -18,6 +18,8 @@ export function frontPath(ctx,mask,w,h){
  ctx.lineTo(w,mask.curves.at(-1)[5]);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.lineTo(0,mask.start[1]);ctx.closePath();
 }
 const surface=()=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;return canvas;};
+export const isFood = asset => ['mochi','ingredient','garnish'].includes(asset.category);
+
 export class Renderer{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.layer=surface();this.bowlSnapshot=surface();}
  transform(ctx,item){ctx.translate(item.x,item.y);ctx.rotate(item.rotation*Math.PI/180);ctx.scale(item.scale,item.scale);}
@@ -30,9 +32,15 @@ export class Renderer{
   catalog=bowlScene(catalog,state.bowl);
   const ctx=this.ctx;ctx.clearRect(0,0,1024,1024);ctx.fillStyle='#f7f2e7';ctx.fillRect(0,0,1024,1024);
   let hasBowl=false;
-  for(const item of items){
+  const assets=new Map(catalog.assets.map(asset=>[asset.id,asset]));
+  const foreground=[];
+  const drawing=debug.editing?items.filter(item=>{
+   if(!isFood(assets.get(item.assetId)))return true;
+   foreground.push(item);return false;
+  }):items;
+  for(const item of drawing){
    if(!item.visible||item.opacity===0)continue;
-   const a=catalog.assets.find(a=>a.id===item.assetId),img=images.get(a.id);
+   const a=assets.get(item.assetId),img=images.get(a.id);
    if(!img)continue; // Missing originals are not replaced with invented artwork.
    if(a.parent){
     const source=images.get(a.parent);if(!source)continue;
@@ -43,12 +51,19 @@ export class Renderer{
     ctx.globalAlpha=item.opacity;
     // Restore the original bowl-on-paper pixels rather than double-blending its alpha.
     // With an empty bowl this is an identity, including flowers and the antialiased edge.
-    if(hasBowl)ctx.drawImage(this.bowlSnapshot,0,0);
+    if(hasBowl){
+     const front=this.layer.getContext('2d');
+     front.clearRect(0,0,1024,1024);front.save();
+     front.drawImage(this.bowlSnapshot,0,0);
+     front.globalCompositeOperation='destination-in';
+     this.transform(front,item);this.image(front,source,a,item);front.restore();
+     ctx.drawImage(this.layer,0,0);
+    }
     else{this.transform(ctx,item);this.image(ctx,source,a,item);}
     ctx.restore();continue;
    }
    const lc=this.layer.getContext('2d');lc.clearRect(0,0,1024,1024);lc.save();
-   if(a.clip){regionPath(lc,catalog.regions[a.region]);lc.clip();}
+   if(a.clip&&!isFood(a)){regionPath(lc,catalog.regions[a.region]);lc.clip();}
    if(a.category==='soup')this.soup(lc,img,a,item,catalog);
    else{
     this.transform(lc,item);this.image(lc,img,a,item);
@@ -66,6 +81,12 @@ export class Renderer{
    if(a.category==='bowl'){
     const bc=this.bowlSnapshot.getContext('2d');bc.clearRect(0,0,1024,1024);bc.drawImage(this.canvas,0,0);hasBowl=true;
    }
+  }
+  for(const item of foreground.sort((a,b)=>Number(a.key===debug.selected)-Number(b.key===debug.selected))){
+   const img=images.get(item.assetId);
+   if(!item.visible||!item.opacity||!img)continue;
+   ctx.save();ctx.globalAlpha=item.opacity;this.transform(ctx,item);
+   this.image(ctx,img,assets.get(item.assetId),item);ctx.restore();
   }
   this.guides(catalog,images,items,debug);
  }
@@ -97,7 +118,7 @@ export class Renderer{
   if(debug.points){ctx.save();ctx.font='16px sans-serif';for(const i of items.filter(i=>i.visible)){ctx.strokeStyle='#387068';ctx.beginPath();ctx.moveTo(i.x-8,i.y);ctx.lineTo(i.x+8,i.y);ctx.moveTo(i.x,i.y-8);ctx.lineTo(i.x,i.y+8);ctx.stroke();ctx.fillStyle='#387068';ctx.fillText(i.key,i.x+10,i.y-8);}ctx.restore();}
   const selected=items.find(i=>i.key===debug.selected);if(selected){ctx.save();this.transform(ctx,selected);ctx.strokeStyle='#973f30';ctx.lineWidth=2/selected.scale;ctx.setLineDash([8,6]);ctx.strokeRect(-selected.width/2,-selected.height/2,selected.width,selected.height);ctx.restore();}
  }
- hitTest(items,x,y){return[...items].reverse().find(i=>{if(!i.visible||!i.opacity)return false;const r=-i.rotation*Math.PI/180,dx=x-i.x,dy=y-i.y;return Math.abs(dx*Math.cos(r)-dy*Math.sin(r))<=i.width*i.scale/2&&Math.abs(dx*Math.sin(r)+dy*Math.cos(r))<=i.height*i.scale/2;});}
+ hitTest(items,x,y,padding=0){return[...items].reverse().find(i=>{if(!i.visible||!i.opacity)return false;const r=-i.rotation*Math.PI/180,dx=x-i.x,dy=y-i.y;return Math.abs(dx*Math.cos(r)-dy*Math.sin(r))<=i.width*i.scale/2+padding&&Math.abs(dx*Math.sin(r)+dy*Math.cos(r))<=i.height*i.scale/2+padding;});}
  exportFront(catalog,images,bowlId=catalog.defaultBowl??catalog.assets.find(a=>a.category==='bowl'&&!a.parent).id){
   const front=catalog.assets.find(a=>a.parent===bowlId);
   const ownImage=front?.frontMode==='image';

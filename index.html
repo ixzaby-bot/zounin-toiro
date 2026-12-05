@@ -27,6 +27,7 @@
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
       <button id="question-next" class="primary" type="submit">次の質問</button>
+      <button id="question-no-mochi" type="button" hidden>餅を入れない</button>
       <button id="question-skip" type="button" hidden>このジャンルをスキップ</button>
       <button id="question-finish" type="button" hidden>ここまでで完成</button>
       <button id="question-cancel" type="button" hidden>完成画面に戻る</button>
@@ -52,7 +53,11 @@
     </div>
     <section id="plating-tools" class="panel" hidden>
       <h2 id="plating-heading" tabindex="-1">盛り付けを編集</h2>
-      <p id="plating-help">食材をタップして選び、画像の上で移動・拡大縮小・回転できます。</p>
+      <div class="plating-view-actions" aria-label="作業画面の表示">
+        <button type="button" id="view-zoom-in">表示＋</button><button type="button" id="view-zoom-out">表示−</button>
+        <button type="button" id="view-pan" aria-pressed="false">表示を移動</button><button type="button" id="view-fit">全体表示</button>
+      </div>
+      <p id="plating-help">食材はタップで選択、ドラッグで移動、二本指で拡縮・回転。「表示を移動」で作業画面を動かせます。</p>
       <label>選択した食材<select id="plating-item" aria-describedby="plating-help"></select></label>
       <div class="flow-actions">
         <button type="button" data-adjust="grow">拡大</button>

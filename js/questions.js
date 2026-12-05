@@ -25,6 +25,10 @@ export function stateFromAnswers(questions, answers) {
   const state = structuredClone(DEFAULT_STATE);
   state.ingredients = [];
   for (const question of questions) {
+    if (answers.has('without-mochi') && ['mochi','mochiCooking','count'].includes(question.id)) {
+      state.count = 0;
+      continue;
+    }
     const values = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
     if ((!question.multiple && values.length !== 1) ||
         values.some(value => !question.options.some(option => option.value === value))) {
@@ -46,6 +50,9 @@ export function setupQuestions(questions, generate, reset) {
   const options = $('answer-options');
   const next = $('question-next');
   const back = $('question-back');
+  const noMochi = $('question-no-mochi');
+  const shapeIndex = questions.findIndex(q => q.id === 'mochi');
+  const afterMochi = questions.findIndex(q => q.id === 'count') + 1;
   const skip = $('question-skip');
   const finish = $('question-finish');
   const returnResult = $('question-cancel');
@@ -77,7 +84,8 @@ export function setupQuestions(questions, generate, reset) {
     const selected = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
     $('question-progress').textContent = `${index + 1} / ${questions.length}`;
     $('question-title').textContent = question.title;
-    $('question-hint').textContent = question.multiple ? 'いくつでも選べます。' : '';
+    $('question-hint').textContent = question.hint ?? (question.multiple ? 'いくつでも選べます。' : '');
+    noMochi.hidden = index !== shapeIndex;
     back.textContent = index === 0 ? 'タイトルに戻る' : '前の質問';
     next.textContent = index === questions.length - 1 ? 'お雑煮を作る' : '次の質問';
     next.disabled = !question.multiple && !selected.length;
@@ -143,12 +151,15 @@ export function setupQuestions(questions, generate, reset) {
     for (const [id, values] of resultAnswers) answers.set(id, values);
     show(workspace, 'result-title');
   };
-  back.onclick = () => index === 0 ? show(title, 'title-heading') : openQuestion(index - 1);
+  back.onclick = () => index === 0 ? show(title, 'title-heading') : openQuestion(
+    index === afterMochi && answers.has('without-mochi') ? shapeIndex : index - 1
+  );
+  noMochi.onclick = () => { answers.set('without-mochi', []); openQuestion(afterMochi); };
 
   async function complete() {
     if (busy) return;
     busy = true;
-    const buttons = [next, back, skip, finish, returnResult, ...navigation.children];
+    const buttons = [next, back, skip, finish, returnResult, noMochi, ...navigation.children];
     for (const button of buttons) button.disabled = true;
     options.disabled = true;
     const status = $('question-status');
@@ -179,6 +190,7 @@ export function setupQuestions(questions, generate, reset) {
     event.preventDefault();
     if (next.disabled) return;
     const q = questions[index];
+    if (q.id === 'mochi') answers.delete('without-mochi');
     if (q.multiple && !answers.has(q.id)) answers.set(q.id, []);
     advance();
   };

@@ -124,3 +124,10 @@ Python + Pillow環境では `python tests/inspect_assets.py` で元素材の再�
 - 安定版を `main` にpushすると、Actionsがテスト、配信用ファイルの作成、デプロイを行います。初回設定後は **Actions → Deploy test site to GitHub Pages → Run workflow** からも `main` を選んで実行できます。
 - 配信先は成功したデプロイの `github-pages` 環境、または Settings → Pages に表示されます。画面右上の短いコミットIDで版を確認できます。
 - Windowsでローカル確認する場合は `npm.cmd test`、`npm.cmd run build:pages`、`npm.cmd start` を実行し、`http://127.0.0.1:4173/pages-preview/index.html` を開きます。生成した `pages-preview/` はGit管理外です。
+
+## Phase 3A.2の追加素材
+
+- 焼かない丸餅・角餅は、それぞれ `mochi_round_plain` と `mochi_square_plain` を推奨IDとし、対応する基本形のIDを `variantOf` に設定します。`cooking: "plain"` と `mochiSize: "medium"` を指定します。小サイズを用意する場合は別IDに `mochiSize: "small"` を指定します。焼く素材は `cooking: "grilled"` です。既存の焼き素材は登録済みです。
+- 水菜は `mizuna` を推奨IDとし、`category: "ingredient"`、`foodGroup: "vegetables"` で登録します。配置値は既存の葉物素材を参考に、画像の実寸と余白に合わせて調整します。
+- 新しい朱漆のお椀は、たとえば背面 `bowl_shu_urushi`、前面 `bowl_shu_urushi_front` として登録します。前面の `parent` に背面IDを指定し、背面の `bowlGeometry` に汁面と具材領域を登録します。
+- 画像ファイルの追加後、`npm.cmd run thumbnails` で縮小画像を生成し、`npm.cmd test` と `npm.cmd run build:pages` で確認します。

@@ -104,3 +104,45 @@ dialog p { font-size: 1rem; }
   font-size: .7rem;
   pointer-events: none;
 }
+
+body:has(#workspace.direct-editing) { overflow: hidden; }
+#workspace.direct-editing .preview {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--paper);
+}
+.direct-editing #result-title, .direct-editing #status { display: none; }
+#workspace.direct-editing .canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+#workspace.direct-editing canvas {
+  position: absolute;
+  width: 1024px;
+  height: 1024px;
+  max-width: none;
+  transform-origin: 0 0;
+}
+#workspace.direct-editing .panning canvas { cursor: move; }
+.direct-editing #plating-tools {
+  margin: 0;
+  padding: 9px 12px max(9px, env(safe-area-inset-bottom));
+  max-height: 51dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px 10px 0 0;
+}
+#plating-tools h2 { margin: 0; }
+#plating-tools #plating-help { font-size: .78rem; margin: 3px 0; }
+#plating-tools .flow-actions, .plating-view-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+#plating-tools button, #plating-item { min-height: 44px; font-size: .82rem; padding: 5px 8px; }
+#plating-tools button[aria-pressed="true"] { color: white; background: var(--green); }
