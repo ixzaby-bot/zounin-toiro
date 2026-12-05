@@ -82,7 +82,8 @@ export class Renderer{
     const bc=this.bowlSnapshot.getContext('2d');bc.clearRect(0,0,1024,1024);bc.drawImage(this.canvas,0,0);hasBowl=true;
    }
   }
-  for(const item of foreground.sort((a,b)=>Number(a.key===debug.selected)-Number(b.key===debug.selected))){
+  if(debug.liftSelection!==false)foreground.sort((a,b)=>Number(a.key===debug.selected)-Number(b.key===debug.selected));
+  for(const item of foreground){
    const img=images.get(item.assetId);
    if(!item.visible||!item.opacity||!img)continue;
    ctx.save();ctx.globalAlpha=item.opacity;this.transform(ctx,item);

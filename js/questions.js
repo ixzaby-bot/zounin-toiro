@@ -18,7 +18,9 @@ export function resolveQuestions(definitions, catalog) {
   })).filter(group => group.options.length);
   const bowls = bowlOptions(catalog).map(option);
   const defaultValue = catalog.defaultBowl ?? bowls.find(o => o.value === DEFAULT_STATE.bowl)?.value ?? bowls[0]?.value;
-  return [...basic, ...groups, {...definitions.bowl, options: bowls, defaultValue}];
+  const mochiFields = ['mochi','mochiCooking','count'];
+  return [...basic.filter(q=>!mochiFields.includes(q.id)), ...groups,
+    {...definitions.bowl, options: bowls, defaultValue}, ...basic.filter(q=>mochiFields.includes(q.id))];
 }
 
 export function stateFromAnswers(questions, answers) {
@@ -29,7 +31,8 @@ export function stateFromAnswers(questions, answers) {
       state.count = 0;
       continue;
     }
-    const values = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
+    const fallback = question.defaultValue ?? (['mochi','count'].includes(question.id) ? DEFAULT_STATE[question.field] : undefined);
+    const values = answers.get(question.id) ?? (fallback === undefined ? [] : [fallback]);
     if ((!question.multiple && values.length !== 1) ||
         values.some(value => !question.options.some(option => option.value === value))) {
       throw Error(`「${question.title}」の回答を確認してください`);
@@ -90,7 +93,8 @@ export function setupQuestions(questions, generate, reset) {
     next.textContent = index === questions.length - 1 ? 'お雑煮を作る' : '次の質問';
     next.disabled = !question.multiple && !selected.length;
     skip.hidden = !question.multiple;
-    finish.hidden = !question.multiple || index === questions.length - 1;
+    finish.hidden = !question.multiple;
+    finish.textContent = answers.has('mochi') || answers.has('without-mochi') ? 'ここまでで完成' : '角餅1個で途中完成';
     returnResult.hidden = !resultAnswers;
     $('question-status').textContent = '';
     navigation.replaceChildren(...questions.flatMap((q, target) => {
@@ -154,7 +158,7 @@ export function setupQuestions(questions, generate, reset) {
   back.onclick = () => index === 0 ? show(title, 'title-heading') : openQuestion(
     index === afterMochi && answers.has('without-mochi') ? shapeIndex : index - 1
   );
-  noMochi.onclick = () => { answers.set('without-mochi', []); openQuestion(afterMochi); };
+  noMochi.onclick = () => { answers.set('without-mochi', []); advance(afterMochi); };
 
   async function complete() {
     if (busy) return;
@@ -176,9 +180,9 @@ export function setupQuestions(questions, generate, reset) {
     }
   }
 
-  function advance() {
-    if (index === questions.length - 1) void complete();
-    else openQuestion(index + 1);
+  function advance(target = index + 1) {
+    if (target >= questions.length) void complete();
+    else openQuestion(target);
   }
 
   skip.onclick = () => {
@@ -196,7 +200,7 @@ export function setupQuestions(questions, generate, reset) {
   };
   return {
     setBowl(id) {
-      if (!questions.at(-1).options.some(option => option.value === id)) return;
+      if (!questions.find(q=>q.id==='bowl').options.some(option => option.value === id)) return;
       answers.set('bowl', [id]);
       resultAnswers?.set('bowl', [id]);
     }

@@ -57,6 +57,11 @@
         <button type="button" id="view-zoom-in">表示＋</button><button type="button" id="view-zoom-out">表示−</button>
         <button type="button" id="view-pan" aria-pressed="false">表示を移動</button><button type="button" id="view-fit">全体表示</button>
       </div>
+      <section class="plating-depth" aria-labelledby="plating-depth-title">
+        <h3 id="plating-depth-title">重なり順</h3>
+        <p>上が手前、下が奥</p>
+        <ol id="plating-order"></ol>
+      </section>
       <p id="plating-help">食材はタップで選択、ドラッグで移動、二本指で拡縮・回転。「表示を移動」で作業画面を動かせます。</p>
       <label>選択した食材<select id="plating-item" aria-describedby="plating-help"></select></label>
       <div class="flow-actions">

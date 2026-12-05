@@ -41,6 +41,8 @@ export function setupPlatingEditor(app) {
   let view, pan, panning = false;
   const panel = $('plating-tools');
   const select = $('plating-item');
+  const order = $('plating-order');
+  let lift = true;
   const undo = $('plating-undo');
   const pointers = new Map();
   let original, selected, gesture;
@@ -62,9 +64,11 @@ export function setupPlatingEditor(app) {
     for (const button of panel.querySelectorAll('[data-adjust]')) button.disabled = !selected;
     undo.disabled = !history.length;
     select.value = selected ?? '';
+    for(const button of order.querySelectorAll('[data-food]'))button.setAttribute('aria-pressed',String(button.dataset.food===selected));
   }
   function choose(key) {
     selected = key || null;
+    lift = true;
     updateButtons();
     app.draw();
   }
@@ -72,7 +76,30 @@ export function setupPlatingEditor(app) {
     const names = new Map(app.catalog.assets.map(a => [a.id, a.name]));
     select.replaceChildren(new Option('選択なし', ''), ...food().map(item =>
       new Option(`${names.get(item.assetId)} #${Number(item.key.split(':')[1])+1}`,item.key)));
-    if (selected && !food().some(item => item.key === selected)) selected = null;
+    const layers = food().reverse();
+    order.replaceChildren(...layers.map((item,index)=>{
+      const name = names.get(item.assetId) + " #" + (Number(item.key.split(":")[1])+1);
+      const row=document.createElement('li');
+      const label=document.createElement('button');
+      label.type='button';label.dataset.food=item.key;label.textContent=name;
+      label.onclick=()=>focusFood(item.key);
+      row.append(label);
+      for(const [direction,text,disabled] of [[1,'↑',index===0],[-1,'↓',index===layers.length-1]]){
+        const move=document.createElement('button');
+        move.type='button';move.textContent=text;move.disabled=disabled;move.dataset.direction=direction;
+        move.setAttribute('aria-label',name+(direction>0?'を手前へ':'を奥へ'));
+        move.onclick=()=>{
+          moveLayer(item.key,direction);
+          const buttons=[...order.querySelectorAll('[data-food]')];
+          const next=buttons.find(button=>button.dataset.food===item.key);
+          const control=next.parentElement.querySelector('[data-direction="'+direction+'"]');
+          (control.disabled?next:control).focus({preventScroll:true});
+        };
+        row.append(move);
+      }
+      return row;
+    }));
+    if (selected && !layers.some(item => item.key === selected)) selected = null;
     updateButtons();
   }
   function finishPointerSequence(cancel = false) {
@@ -211,16 +238,17 @@ export function setupPlatingEditor(app) {
   panButton.onclick=()=>{finishPointerSequence();setPan(!panning);};
   window.addEventListener('resize',()=>{if(active()){finishPointerSequence(true);drawView();}});
 
-  select.onchange = () => {
+  select.onchange = () => focusFood(select.value);
+  function focusFood(key) {
     finishPointerSequence();
-    choose(select.value);
+    choose(key);
     const item=current();
     if(item){
       const rect=stage.getBoundingClientRect(), scene=canvas.getBoundingClientRect();
       const x=scene.left+item.x*view.scale,y=scene.top+item.y*view.scale;
       if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom){view.x=item.x;view.y=item.y;drawView();}
     }
-  };
+  }
   $('plating-clear').onclick = () => { finishPointerSequence(); choose(null); };
   $('plating-done').onclick = () => close(false);
   $('plating-cancel').onclick = () => close(true);
@@ -242,6 +270,26 @@ export function setupPlatingEditor(app) {
     void app.refresh();
     refreshOptions();
   };
+  function moveLayer(key,direction){
+    finishPointerSequence();
+    const items=food();
+    const index=items.findIndex(item=>item.key===key);
+    const neighbor=items[index+direction];
+    if(index<0||!neighbor)return;
+    remember(snapshot());
+    selected=key;
+    lift=false;
+    const levels=items.map(item=>item.z);
+    const step=direction>0?1:-1;
+    [items[index],items[index+step]]=[items[index+step],items[index]];
+    for(let i=0;i<items.length;i++){
+      const z=i===0?levels[i]:Math.max(levels[i],levels[i-1]+.00001);
+      levels[i]=z;
+      if(z!==items[i].z)app.overrides[items[i].key]={...app.overrides[items[i].key],z};
+    }
+    app.previewPlating();
+    refreshOptions();
+  }
   panel.addEventListener('click', event => {
     const action = event.target.closest('[data-adjust]')?.dataset.adjust;
     if (!action || !selected) return;
@@ -249,10 +297,8 @@ export function setupPlatingEditor(app) {
     const item = current();
     const before = snapshot();
     if (action === 'forward' || action === 'backward') {
-      const items = food();
-      const neighbor = items[items.findIndex(i => i.key === selected) + (action === 'forward' ? 1 : -1)];
-      if (!neighbor) return;
-      apply({z: neighbor.z + (action === 'forward' ? .0001 : -.0001)});
+      moveLayer(selected,action === 'forward' ? 1 : -1);
+      return;
     } else if (action === 'grow' || action === 'shrink') {
       apply({scale: clamp(item.scale * (action === 'grow' ? 1.1 : 1 / 1.1), .1, 5)});
     } else apply({rotation: (item.rotation + (action === 'right' ? 10 : -10)) % 360});
@@ -263,6 +309,7 @@ export function setupPlatingEditor(app) {
   return {
     active,
     selection: () => active() ? selected : null,
+    liftSelection: () => lift,
     open() {
       original = snapshot();
       selected = null;

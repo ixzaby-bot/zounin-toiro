@@ -11,10 +11,10 @@ const json = async path => JSON.parse(await readFile(new URL(path,import.meta.ur
 const catalog = await json('../data/assets.json');
 const definitions = await json('../data/questions.json');
 
-test('bowl question is last, supports both existing bowls, and defaults on partial completion', () => {
+test('mochi questions are last, and both existing bowls remain available', () => {
  const questions = resolveQuestions(definitions,catalog);
- assert.equal(questions.at(-1).id,'bowl');
- assert.deepEqual(questions.at(-1).options.map(o=>o.value),['bowl_aka','bowl_shu']);
+ assert.deepEqual(questions.slice(-4).map(q=>q.id),['bowl','mochi','mochiCooking','count']);
+ assert.deepEqual(questions.find(q=>q.id==='bowl').options.map(o=>o.value),['bowl_aka','bowl_shu']);
  const answers=new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['count',[1]]]);
  assert.equal(stateFromAnswers(questions,answers).bowl,'bowl_aka');
  answers.set('bowl',['bowl_shu']);

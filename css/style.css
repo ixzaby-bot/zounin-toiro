@@ -148,3 +148,10 @@ body:has(#workspace.direct-editing) { overflow: hidden; }
 #plating-tools .flow-actions, .plating-view-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 #plating-tools button, #plating-item { min-height: 44px; font-size: .82rem; padding: 5px 8px; }
 #plating-tools button[aria-pressed="true"] { color: white; background: var(--green); }
+
+.plating-depth h3, .plating-depth p { margin: 4px 0; }
+.plating-depth p { font-size: .75rem; }
+#plating-order { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+#plating-order li { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; gap: 4px; }
+#plating-order [data-food] { text-align: start; overflow-wrap: anywhere; }
+#plating-order { max-height: 138px; overflow-y: auto; overscroll-behavior: contain; }
