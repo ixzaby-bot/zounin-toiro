@@ -99,6 +99,7 @@ export function setupPlatingEditor(app) {
       }
       return row;
     }));
+    $('plating-empty').hidden=layers.length>0;
     if (selected && !layers.some(item => item.key === selected)) selected = null;
     updateButtons();
   }
@@ -145,13 +146,7 @@ export function setupPlatingEditor(app) {
   }
 
   stage.addEventListener('pointerdown', event => {
-    if (!active() || event.button !== 0 || pointers.size >= 2) return;
-    if(panning){
-      if(pan)return;
-      pan={id:event.pointerId,x:event.clientX,y:event.clientY};
-      stage.setPointerCapture(event.pointerId);
-      return;
-    }
+    if (!active() || (event.pointerType==='mouse' && event.button!==0) || pan || pointers.size >= 2) return;
     const position = point(event);
     if (!pointers.size) {
       const item = current();
@@ -161,6 +156,12 @@ export function setupPlatingEditor(app) {
       const hit = app.renderer.hitTest(candidates,position.x,position.y)
         ?? app.renderer.hitTest(items,position.x,position.y)
         ?? app.renderer.hitTest(items,position.x,position.y,padding);
+      if(!hit&&panning){
+        pan={id:event.pointerId,x:event.clientX,y:event.clientY};
+        stage.setPointerCapture(event.pointerId);
+        return;
+      }
+      setPan(false);
       choose(hit?.key);
       if (!selected) return;
       gesture = {before: snapshot(), changed: false};
@@ -191,7 +192,7 @@ export function setupPlatingEditor(app) {
     apply(transformGesture(gesture.item, gesture.from, positions));
   });
   stage.addEventListener('pointerup', event => {
-    if(pan?.id===event.pointerId)pan=null;
+    if(pan?.id===event.pointerId){pan=null;setPan(false);}
     if (!pointers.delete(event.pointerId)) return;
     if (pointers.size) rebase();
     else {
@@ -201,7 +202,7 @@ export function setupPlatingEditor(app) {
   });
   for (const name of ['pointercancel', 'lostpointercapture']) {
     stage.addEventListener(name, event => {
-      if(pan?.id===event.pointerId)pan=null;
+      if(pan?.id===event.pointerId){pan=null;setPan(false);}
       if (pointers.has(event.pointerId)) finishPointerSequence(true);
     });
   }
@@ -241,6 +242,7 @@ export function setupPlatingEditor(app) {
   select.onchange = () => focusFood(select.value);
   function focusFood(key) {
     finishPointerSequence();
+    setPan(false);
     choose(key);
     const item=current();
     if(item){
@@ -315,6 +317,7 @@ export function setupPlatingEditor(app) {
       selected = null;
       history = [];
       panel.hidden = false;
+      panel.scrollTop = 0;
       $('result-actions').hidden = true;
       $('preview-footer').hidden = true;
       $('workspace').classList.add('direct-editing');

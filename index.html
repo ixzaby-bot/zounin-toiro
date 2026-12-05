@@ -19,11 +19,12 @@
 </main>
 <main id="question-screen" class="flow-screen" hidden>
   <form id="question-form">
-    <p id="question-progress"></p>
+    <p id="question-progress" aria-live="polite"></p>
+    <progress id="question-meter" aria-labelledby="question-progress"></progress>
+    <nav id="question-navigation" class="flow-actions" aria-label="具材のジャンル"></nav>
     <h1 id="question-title" tabindex="-1"></h1>
     <p id="question-hint"></p>
     <fieldset class="picture-options" id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
-    <div id="question-navigation" class="flow-actions" aria-label="回答済みのジャンル"></div>
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
       <button id="question-next" class="primary" type="submit">次の質問</button>
@@ -53,16 +54,17 @@
     </div>
     <section id="plating-tools" class="panel" hidden>
       <h2 id="plating-heading" tabindex="-1">盛り付けを編集</h2>
-      <div class="plating-view-actions" aria-label="作業画面の表示">
-        <button type="button" id="view-zoom-in">表示＋</button><button type="button" id="view-zoom-out">表示−</button>
-        <button type="button" id="view-pan" aria-pressed="false">表示を移動</button><button type="button" id="view-fit">全体表示</button>
-      </div>
       <section class="plating-depth" aria-labelledby="plating-depth-title">
         <h3 id="plating-depth-title">重なり順</h3>
         <p>上が手前、下が奥</p>
         <ol id="plating-order"></ol>
+        <p id="plating-empty" hidden>並べ替えられる食材がありません。</p>
       </section>
-      <p id="plating-help">食材はタップで選択、ドラッグで移動、二本指で拡縮・回転。「表示を移動」で作業画面を動かせます。</p>
+      <div class="plating-view-actions" aria-label="作業画面の表示">
+        <button type="button" id="view-zoom-in">表示＋</button><button type="button" id="view-zoom-out">表示−</button>
+        <button type="button" id="view-pan" aria-pressed="false">表示を移動</button><button type="button" id="view-fit">全体表示</button>
+      </div>
+      <p id="plating-help">食材はタップで選択、ドラッグで移動、二本指で拡縮・回転。「表示を移動」を押すと、空いている場所をドラッグして表示位置を動かせます。</p>
       <label>選択した食材<select id="plating-item" aria-describedby="plating-help"></select></label>
       <div class="flow-actions">
         <button type="button" data-adjust="grow">拡大</button>

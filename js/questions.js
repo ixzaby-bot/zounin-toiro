@@ -82,10 +82,19 @@ export function setupQuestions(questions, generate, reset) {
     return img;
   }
 
+  function updateProgress() {
+    const done = questions.filter(q=>answers.has(q.id) || (answers.has('without-mochi') && ['mochi','mochiCooking','count'].includes(q.id))).length;
+    const meter=$('question-meter');
+    meter.max=questions.length;
+    meter.value=done;
+    $('question-progress').textContent = `${done} / ${questions.length} 問完了 · 残り ${questions.length-done} 問`;
+    for(const tab of navigation.children)tab.classList.toggle('answered',answers.has(tab.dataset.question));
+  }
+
   function showQuestion() {
     const question = questions[index];
     const selected = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
-    $('question-progress').textContent = `${index + 1} / ${questions.length}`;
+
     $('question-title').textContent = question.title;
     $('question-hint').textContent = question.hint ?? (question.multiple ? 'いくつでも選べます。' : '');
     noMochi.hidden = index !== shapeIndex;
@@ -98,13 +107,16 @@ export function setupQuestions(questions, generate, reset) {
     returnResult.hidden = !resultAnswers;
     $('question-status').textContent = '';
     navigation.replaceChildren(...questions.flatMap((q, target) => {
-      if (!q.multiple || target === index || !answers.has(q.id)) return [];
+      if (!q.multiple) return [];
       const link = document.createElement('button');
       link.type = 'button';
       link.textContent = q.title;
+      link.dataset.question=q.id;
+      if(target===index)link.setAttribute('aria-current','step');
       link.onclick = () => { index = target; showQuestion(); };
       return [link];
     }));
+    updateProgress();
     options.replaceChildren(...question.options.map(option => {
       const label = document.createElement('label');
       const input = document.createElement('input');
@@ -115,7 +127,9 @@ export function setupQuestions(questions, generate, reset) {
         answers.set(question.id, question.multiple
           ? question.options.filter((_, i) => options.elements[i].checked).map(choice => choice.value)
           : [option.value]);
+        if(question.id==='mochi')answers.delete('without-mochi');
         next.disabled = false;
+        updateProgress();
       });
       label.append(input);
       if (option.asset) label.append(preview(option.asset));
@@ -162,6 +176,13 @@ export function setupQuestions(questions, generate, reset) {
 
   async function complete() {
     if (busy) return;
+    const soup = questions.findIndex(q=>q.id==='soup');
+    if(!answers.has('soup')){
+      openQuestion(soup);
+      $('question-status').textContent='完成する前に汁を選んでください。';
+      return;
+    }
+    updateProgress();
     busy = true;
     const buttons = [next, back, skip, finish, returnResult, noMochi, ...navigation.children];
     for (const button of buttons) button.disabled = true;
@@ -194,6 +215,7 @@ export function setupQuestions(questions, generate, reset) {
     event.preventDefault();
     if (next.disabled) return;
     const q = questions[index];
+    if (!q.multiple && !answers.has(q.id) && q.defaultValue!==undefined) answers.set(q.id,[q.defaultValue]);
     if (q.id === 'mochi') answers.delete('without-mochi');
     if (q.multiple && !answers.has(q.id)) answers.set(q.id, []);
     advance();
