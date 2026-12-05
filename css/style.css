@@ -109,6 +109,8 @@ body:has(#workspace.direct-editing) { overflow: hidden; }
 #workspace.direct-editing .preview {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 5;
   margin: 0;
   display: grid;
