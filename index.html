@@ -20,7 +20,7 @@
 <main id="question-screen" class="flow-screen" hidden>
   <form id="question-form">
     <p id="question-progress" aria-live="polite"></p>
-    <progress id="question-meter" aria-labelledby="question-progress"></progress>
+    <div id="question-meter" role="progressbar" aria-label="質問の進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="question-progress"><span aria-hidden="true"></span></div>
     <nav id="question-navigation" class="flow-actions" aria-label="具材のジャンル"></nav>
     <h1 id="question-title" tabindex="-1"></h1>
     <p id="question-hint"></p>

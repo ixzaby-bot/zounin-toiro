@@ -85,8 +85,9 @@ export function setupQuestions(questions, generate, reset) {
   function updateProgress() {
     const done = questions.filter(q=>answers.has(q.id) || (answers.has('without-mochi') && ['mochi','mochiCooking','count'].includes(q.id))).length;
     const meter=$('question-meter');
-    meter.max=questions.length;
-    meter.value=done;
+    meter.setAttribute('aria-valuemax',questions.length);
+    meter.setAttribute('aria-valuenow',done);
+    meter.firstElementChild.style.width=`${done / questions.length * 100}%`;
     $('question-progress').textContent = `${done} / ${questions.length} 問完了 · 残り ${questions.length-done} 問`;
     for(const tab of navigation.children)tab.classList.toggle('answered',answers.has(tab.dataset.question));
   }
