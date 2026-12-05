@@ -8,7 +8,8 @@ const catalog=JSON.parse(await readFile(path.join(root,'data/assets.json'),'utf8
 const sha=process.env.GITHUB_SHA;
 if(sha&&!/^[a-f0-9]{40}$/i.test(sha))throw Error('Invalid GITHUB_SHA');
 
-const queue=['index.html','data/assets.json','data/questions.json','data/asset-inspection.json',
+// Keep the SVG pair available for older exported settings that embed its catalog.
+const queue=['assets/bowls/back.svg','assets/bowls/front.svg','index.html','data/assets.json','data/questions.json','data/asset-inspection.json',
   ...catalog.assets.flatMap(asset=>[asset.path,asset.thumbnail].filter(Boolean))];
 const visited=new Set();
 const pending=await mkdtemp(path.join(root,'.pages-build-'));

@@ -159,12 +159,7 @@ export function setupQuestions(questions, generate, reset) {
   });
 
   $('begin').onclick = () => openQuestion(0);
-  $('edit-answers').onclick = () => openQuestion(0);
-  $('add-ingredients').hidden = firstGroup < 0;
-  $('add-ingredients').onclick = () => {
-    const unanswered = questions.findIndex(q => q.multiple && !answers.has(q.id));
-    openQuestion(unanswered < 0 ? firstGroup : unanswered);
-  };
+  $('adjust-ingredients').onclick = () => openQuestion(Math.max(0,firstGroup));
   returnResult.onclick = () => {
     answers.clear();
     for (const [id, values] of resultAnswers) answers.set(id, values);

@@ -14,18 +14,18 @@ const definitions = await json('../data/questions.json');
 test('mochi questions are last, and both existing bowls remain available', () => {
  const questions = resolveQuestions(definitions,catalog);
  assert.deepEqual(questions.slice(-4).map(q=>q.id),['bowl','mochi','mochiCooking','count']);
- assert.deepEqual(questions.find(q=>q.id==='bowl').options.map(o=>o.value),['bowl_aka','bowl_shu']);
+ assert.deepEqual(questions.find(q=>q.id==='bowl').options.map(o=>o.value),['bowl_aka','bowl_shu_urushi']);
  const answers=new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['count',[1]]]);
  assert.equal(stateFromAnswers(questions,answers).bowl,'bowl_aka');
- answers.set('bowl',['bowl_shu']);
- assert.equal(stateFromAnswers(questions,answers).bowl,'bowl_shu');
+ answers.set('bowl',['bowl_shu_urushi']);
+ assert.equal(stateFromAnswers(questions,answers).bowl,'bowl_shu_urushi');
 });
 
 test('bowl switching remaps food coordinates and preserves edits and draw order', () => {
  const overrides={'chicken:0':{x:550,y:540,rotation:21,scale:1.2,z:48},'steam:0':{visible:false},'bowl_aka:0':{x:600}};
  const items=makeLayout(catalog,DEFAULT_STATE,overrides);
- const remapped=preserveBowlArrangement(catalog,'bowl_aka','bowl_shu',items,overrides);
- const from=bowlScene(catalog,'bowl_aka').regions.food, to=bowlScene(catalog,'bowl_shu').regions.food;
+ const remapped=preserveBowlArrangement(catalog,'bowl_aka','bowl_shu_urushi',items,overrides);
+ const from=bowlScene(catalog,'bowl_aka').regions.food, to=bowlScene(catalog,'bowl_shu_urushi').regions.food;
  const result=remapped['chicken:0'];
  assert.ok(Math.abs((result.x-to.cx)/to.rx-(550-from.cx)/from.rx)<1e-12);
  assert.ok(Math.abs((result.y-to.cy)/to.ry-(540-from.cy)/from.ry)<1e-12);
@@ -34,10 +34,10 @@ test('bowl switching remaps food coordinates and preserves edits and draw order'
  assert.equal(result.z,48);
  assert.deepEqual(remapped['steam:0'],{visible:false});
  assert.equal(remapped['bowl_aka:0'],undefined);
- const state={...DEFAULT_STATE,bowl:'bowl_shu'};
+ const state={...DEFAULT_STATE,bowl:'bowl_shu_urushi'};
  const next=makeLayout(catalog,state,remapped);
- assert.equal(next.find(i=>i.assetId==='soup_sumashi').y,455);
- assert.ok(next.some(i=>i.assetId==='bowl_shu_front'));
+ assert.equal(next.find(i=>i.assetId==='soup_sumashi').y,catalog.assets.find(a=>a.id===state.bowl).bowlGeometry.soupPosition.y);
+ assert.ok(next.some(i=>i.assetId==='bowl_shu_urushi_front'));
  assert.doesNotThrow(()=>validateSettings({format:'zounin-toiro/0.3',catalog,state,overrides:remapped}));
 });
 
@@ -57,6 +57,6 @@ test('catalogs larger than 150 entries validate while malformed bowl geometry fa
  const extra=Array.from({length:200},(_,i)=>({...catalog.assets.find(a=>a.id==='chicken'),id:`chicken_${i}`}));
  assert.doesNotThrow(()=>validateCatalog({...catalog,assets:[...catalog.assets,...extra]}));
  const invalid=structuredClone(catalog);
- invalid.assets.find(a=>a.id==='bowl_shu').bowlGeometry.regions.soup.rx=0;
+ invalid.assets.find(a=>a.id==='bowl_shu_urushi').bowlGeometry.regions.soup.rx=0;
  assert.throws(()=>validateCatalog(invalid));
 });

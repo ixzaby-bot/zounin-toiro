@@ -216,7 +216,7 @@ async function start(){
     ]);
     app.initialCatalog=validateCatalog(catalog);
     questionFlow=setupQuestions(resolveQuestions(definitions,app.initialCatalog),generate,resetBowl);
-    for(const id of ['edit-answers','add-ingredients'])$(id).addEventListener('click',()=>setEditor(false));
+    $('adjust-ingredients').addEventListener('click',()=>setEditor(false));
     $('begin').disabled=false;
     $('title-status').textContent='';
   }catch(error){

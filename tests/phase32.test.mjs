@@ -21,9 +21,11 @@ test('mochi cooking defaults, restores, and can be skipped for no mochi',()=>{
  const answers=new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['mochiCooking',['plain']],['count',[2]]]);
  const state=stateFromAnswers(questions,answers);
  assert.equal(state.mochiCooking,'plain');
- assert.equal(resolveMochi(catalog,state).id,'mochi_round');
+ assert.equal(resolveMochi(catalog,state).id,'mochi_round_plain');
+ const legacy={...catalog,assets:catalog.assets.filter(a=>a.id!=='mochi_round_plain')};
+ assert.equal(resolveMochi(legacy,state).id,'mochi_round');
  const base=catalog.assets.find(a=>a.id==='mochi_round');
- const extended={...catalog,assets:[...catalog.assets,{...base,id:'mochi_round_plain',variantOf:base.id,cooking:'plain'}]};
+ const extended={...catalog,assets:[...legacy.assets,{...base,id:'mochi_round_plain',variantOf:base.id,cooking:'plain'}]};
  assert.equal(resolveMochi(extended,state).id,'mochi_round_plain');
  answers.set('without-mochi',[]);
  assert.equal(stateFromAnswers(questions,answers).count,0);

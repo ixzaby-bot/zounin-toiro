@@ -1155,24 +1155,295 @@
       "immersion": 0
     },
     {
-      "id": "bowl_shu",
-      "name": "朱色のお椀",
-      "category": "bowl",
-      "path": "assets/bowls/back.svg",
-      "sourcePath": "assets/bowls/bowl_aka.png",
+      "id": "mizuna",
+      "name": "水菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/mizuna_watercolor.png",
+      "sourcePath": "assets/incoming_assets/水菜の素朴な水彩イラスト.png",
       "crop": [
         0,
         0,
-        400,
-        300
+        1006,
+        912
       ],
       "position": {
         "x": 512,
-        "y": 565
+        "y": 525
       },
       "size": {
-        "width": 760,
-        "height": 570
+        "width": 132,
+        "height": 119.666
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 53,
+        "region": "food",
+        "anchor": [
+          -0.42,
+          -0.27
+        ],
+        "rotation": [
+          -20,
+          20
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/mizuna_watercolor.png"
+    },
+    {
+      "id": "mochi_round_plain",
+      "name": "丸餅（焼かない）",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_round_plain.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
+      "crop": [
+        9,
+        13,
+        245,
+        221
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 190,
+        "height": 167.45762711864407
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.974,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "cooking": "plain",
+      "mochiSize": "medium",
+      "sourceRect": [
+        334,
+        181,
+        253,
+        232
+      ],
+      "variantOf": "mochi_round",
+      "thumbnail": "assets/thumbs/mochi_round_plain.png"
+    },
+    {
+      "id": "mochi_square_plain",
+      "name": "角餅（焼かない）",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_square_plain.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
+      "crop": [
+        8,
+        10,
+        290,
+        230
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 205,
+        "height": 159.9290780141844
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.946,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "cooking": "plain",
+      "mochiSize": "medium",
+      "sourceRect": [
+        589,
+        172,
+        298,
+        240
+      ],
+      "variantOf": "mochi_square",
+      "thumbnail": "assets/thumbs/mochi_square_plain.png"
+    },
+    {
+      "id": "mochi_sheep",
+      "name": "羊もち",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_sheep.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
+      "crop": [
+        7,
+        10,
+        305,
+        269
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 206,
+        "height": 179.04026845637583
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.974,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "cooking": "grilled",
+      "mochiSize": "medium",
+      "sourceRect": [
+        1205,
+        148,
+        312,
+        279
+      ],
+      "thumbnail": "assets/thumbs/mochi_sheep.png"
+    },
+    {
+      "id": "mochi_sheep_plain",
+      "name": "羊もち（焼かない）",
+      "category": "mochi",
+      "path": "assets/mochi/mochi_sheep_plain.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
+      "crop": [
+        7,
+        11,
+        300,
+        272
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 206,
+        "height": 183.50170648464163
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "hero",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "placement": {
+        "scale": 0.974,
+        "priority": 35,
+        "region": "food",
+        "anchor": [
+          0,
+          -0.23
+        ],
+        "rotation": [
+          -8,
+          8
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "cooking": "plain",
+      "mochiSize": "medium",
+      "sourceRect": [
+        895,
+        148,
+        306,
+        279
+      ],
+      "variantOf": "mochi_sheep",
+      "thumbnail": "assets/thumbs/mochi_sheep_plain.png"
+    },
+    {
+      "id": "bowl_shu_urushi",
+      "name": "花と青海波の朱漆椀",
+      "category": "bowl",
+      "path": "assets/processed/bowl_shu_urushi_back.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
+      "crop": [
+        0,
+        0,
+        502,
+        451
+      ],
+      "position": {
+        "x": 512,
+        "y": 550
+      },
+      "size": {
+        "width": 810,
+        "height": 727.7091633466135
       },
       "rotation": 0,
       "order": 10,
@@ -1183,24 +1454,30 @@
       "clip": false,
       "opacity": 1,
       "immersion": 0,
+      "sourceRect": [
+        30,
+        481,
+        502,
+        451
+      ],
       "bowlGeometry": {
         "regions": {
           "soup": {
-            "type": "ellipse",
+            "type": "bezier",
             "cx": 512,
-            "cy": 455,
-            "rx": 335,
-            "ry": 125,
+            "cy": 505,
+            "rx": 334,
+            "ry": 126,
             "rotation": 0,
-            "top": 1,
-            "bottom": 1
+            "top": 1.23,
+            "bottom": 0.78
           },
           "food": {
             "type": "ellipse",
             "cx": 512,
-            "cy": 454,
-            "rx": 328,
-            "ry": 125,
+            "cy": 507,
+            "rx": 330,
+            "ry": 132,
             "rotation": 0,
             "top": 1,
             "bottom": 1
@@ -1208,33 +1485,58 @@
         },
         "layout": {
           "centerX": 512,
-          "centerY": 457
+          "centerY": 510
         },
         "soupPosition": {
           "x": 512,
-          "y": 455
+          "y": 505
+        },
+        "frontMask": {
+          "start": [
+            17,
+            160
+          ],
+          "curves": [
+            [
+              14,
+              223,
+              134,
+              281,
+              251,
+              280
+            ],
+            [
+              369,
+              280,
+              490,
+              223,
+              486,
+              162
+            ]
+          ]
         }
-      }
+      },
+      "thumbnail": "assets/thumbs/bowl_shu_urushi.png"
     },
     {
-      "id": "bowl_shu_front",
-      "name": "朱色のお椀の前面",
+      "id": "bowl_shu_urushi_front",
+      "name": "花と青海波の朱漆椀の前面",
       "category": "bowl",
-      "path": "assets/bowls/front.svg",
-      "sourcePath": "assets/bowls/bowl_aka.png",
+      "path": "assets/processed/bowl_shu_urushi_front.png",
+      "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
       "crop": [
         0,
         0,
-        400,
-        300
+        502,
+        451
       ],
       "position": {
         "x": 512,
-        "y": 565
+        "y": 550
       },
       "size": {
-        "width": 760,
-        "height": 570
+        "width": 810,
+        "height": 727.7091633466135
       },
       "rotation": 0,
       "order": 60,
@@ -1245,8 +1547,13 @@
       "clip": false,
       "opacity": 1,
       "immersion": 0,
-      "parent": "bowl_shu",
-      "frontMode": "image"
+      "parent": "bowl_shu_urushi",
+      "sourceRect": [
+        30,
+        481,
+        502,
+        451
+      ]
     }
   ],
   "defaultBowl": "bowl_aka"

@@ -39,8 +39,8 @@ try {
   for(const mochi of ['mochi_square','mochi_round'])for(const size of ['small','medium','large'])for(const count of [1,2,3]){const state={...presetState('base',catalog),mochi,size,count};renderer.draw(catalog,images,makeLayout(catalog,state),state);}
   const curved=structuredClone(catalog);curved.regions.soup.type='bezier';curved.regions.soup.top=.9;curved.regions.soup.rotation=3;curved.frontMask.curves[0][3]-=8;
   renderer.draw(curved,images,makeLayout(curved,presetState('D',curved)),presetState('D',curved),{mask:true,front:true,points:true});
-  results.push('PASS：全12具材×2汁、餅18パターン、全演出、ベジェマスクをCanvas描画');
-  const switched={...presetState('A',catalog),bowl:'bowl_shu'};
+  results.push('PASS：全登録具材×2汁、餅18パターン、全演出、ベジェマスクをCanvas描画');
+  const switched={...presetState('A',catalog),bowl:'bowl_shu_urushi'};
   const edited=canvas(),editedRenderer=new Renderer(edited);
   const baseline=makeLayout(catalog,switched);
   editedRenderer.draw(catalog,images,baseline,switched);
@@ -52,9 +52,9 @@ try {
   const outputCanvas=canvas(),outputCtx=outputCanvas.getContext('2d');
   outputCtx.drawImage(decoded,0,0);decoded.close();
   const changed=outputCtx.getImageData(0,0,1024,1024).data;
-  if(!changed.some((value,i)=>value!==original[i]))throw Error('Edited SVG bowl PNG matches the unedited image');
-  const svgFront=editedRenderer.exportFront(catalog,images,'bowl_shu');
-  if(svgFront.width!==400||svgFront.height!==300)throw Error('SVG front dimensions');
+  if(!changed.some((value,i)=>value!==original[i]))throw Error('Edited lacquer bowl PNG matches the unedited image');
+  const redFront=editedRenderer.exportFront(catalog,images,'bowl_shu_urushi');
+  if(redFront.width!==502||redFront.height!==451)throw Error('Lacquer bowl front dimensions');
   results.push('PASS：朱色のお椀の前後合成と、手動編集のPNG反映');
   const baseState=presetState('A',catalog);
   const edgeItems=makeLayout(catalog,baseState,{'chicken:0':{x:90,y:735}});

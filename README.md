@@ -27,7 +27,7 @@ GitHub Pagesではこのフォルダをリポジトリへ追加し、公開ブ�
 
 ## 正式素材と検査
 
-正式素材24点をすべて登録しました。元画像は変更していません。Phase 3Aでは既存の仮SVGの組を「朱色のお椀」として再利用しています。欠落画像は描画せず、警告します。代替イラストは生成しません。
+正式素材24点をすべて登録しました。元画像は変更していません。お椀の候補は「花柄の漆椀」と「花と青海波の朱漆椀」です。旧設定JSONとの互換性のため、仮SVGはリポジトリに保管しています。欠落画像は描画せず、警告します。代替イラストは生成しません。
 
 - 汁の `soup_sumashi.png.png` / `soup_shiromiso.png.png` は、assets/processed/へ正規名でコピー。
 - `siitake_normal.png` / `siitake_sliced.png` は、同フォルダへ `shiitake_normal.png` / `shiitake_sliced.png` としてコピー。

@@ -21,7 +21,6 @@
       "field": "mochiCooking",
       "title": "お餅は焼く？",
       "defaultValue": "grilled",
-      "hint": "焼かない餅の画像は準備中です。画像がない場合は、同じ形の既存素材で表示します。",
       "options": [
         {
           "value": "grilled",
