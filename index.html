@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"><link rel="stylesheet" href="css/postcard.css"></head>
 <body><!-- pages-test-version --><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなのお雑煮ジェネレーター！</p></header>
 <main id="title-screen">
   <div class="title-background" aria-hidden="true"></div>
@@ -56,6 +56,7 @@
       <button id="png" class="primary" type="button">PNGで保存</button>
     </div>
     <div id="result-actions" class="flow-actions">
+      <button id="open-postcard" type="button">年賀状を作る</button>
       <button id="adjust-ingredients" type="button">具材を調整</button>
       <button id="edit-plating" type="button" aria-controls="plating-tools">盛り付けを編集</button>
       <button id="change-bowl" type="button" aria-haspopup="dialog">お椀を変更</button>
@@ -106,6 +107,27 @@
 <div class="actions"><button id="export">設定JSONを書き出す</button><label class="file-button">設定JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label><button id="reset">個体配置を初期化</button><button id="resetScene">素材・マスク・配置基準を初期化</button></div><p class="hint">JSONに素材定義・マスク・全体配置・選択状態・個体上書きを保存します。自動保存はありません。</p></details>
 <details class="panel"><summary>03　素材の透明度検査</summary><p class="hint">元画像24点のアルファ分布・四隅・余白を検査。汁は不透明テクスチャとして使用します。数値だけで輪郭品質を保証するものではありません。</p><div id="audit"></div></details>
 </aside></main>
+<main id="postcard-screen" hidden>
+  <div class="postcard-preview">
+    <h1 id="postcard-title" tabindex="-1">年賀状を作る</h1>
+    <canvas id="postcard-canvas" width="1200" height="1776" aria-label="作成中の年賀状"></canvas>
+  </div>
+  <form id="postcard-form" class="postcard-form">
+    <label>背景<select name="template"></select></label>
+    <label>見出し<select name="heading"><option>謹賀新年</option><option>あけましておめでとうございます</option><option value="">表示しない</option><option value="custom">自由入力</option></select></label>
+    <label hidden>見出しの自由入力<input name="headingText" type="text" maxlength="60"></label>
+    <label>メッセージ<select name="message"><option>本年もどうぞよろしくお願いいたします</option><option>温かく、笑顔いっぱいの一年になりますように。</option><option value="">表示しない</option><option value="custom">自由入力</option></select></label>
+    <label hidden>メッセージの自由入力<textarea name="messageText" rows="3" maxlength="180"></textarea></label>
+    <label>年号<select name="year"></select></label>
+    <label hidden>年号の自由入力<input name="yearText" type="text" maxlength="30" placeholder="令和九年 元旦"></label>
+    <label>お雑煮の大きさ <output for="postcard-scale">100%</output><input type="range" id="postcard-scale" name="scale" min="60" max="125" value="100"></label>
+    <div class="flow-actions">
+      <button id="postcard-back" type="button">完成画面に戻る</button>
+      <button id="postcard-save" type="button" class="primary">年賀状をPNGで保存</button>
+    </div>
+    <p id="postcard-status" role="status"></p>
+  </form>
+</main>
 <dialog id="restart-dialog" aria-labelledby="restart-title">
   <form method="dialog">
     <h2 id="restart-title">もう一杯作りますか？</h2>

@@ -52,6 +52,7 @@ try{
   }else{
    if(file.endsWith('.css'))queueRefs(file,await readFile(input,'utf8'),/url\(["']?([^"'()]+)["']?\)/g);
    if(file.endsWith('.js'))queueRefs(file,await readFile(input,'utf8'),/(?:from|import)\s+['"](\.[^'"]+)['"]/g);
+   if(file==='js/postcard-templates.js')queueRefs(file,await readFile(input,'utf8'),/new URL\(['"]([^'"]+)['"],\s*import\.meta\.url\)/g);
    await copyFile(input,target);
   }
  }

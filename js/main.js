@@ -5,6 +5,7 @@ import {bowlOptions,preserveBowlArrangement} from './bowls.js';
 import {setupPlatingEditor} from './plating-editor.js';
 import {setupDebug} from './debug.js';
 import {resolveQuestions,setupQuestions} from './questions.js';
+import {setupPostcard} from './postcard.js';
 const $=id=>document.getElementById(id);
 const startupControls=[...$('workspace').querySelectorAll('button,input,select')];
 for(const el of startupControls)el.disabled=true;
@@ -72,8 +73,15 @@ function requiredImages(items,catalog){
 let sceneRevision=0;
 let importBusy=false;
 $('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
-function saveCanvas(canvas,name){canvas.toBlob(blob=>{if(blob){download(blob,name);app.status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else app.status('PNGの作成に失敗しました。');},'image/png');}
+function saveCanvas(canvas,name,status=message=>app.status(message)){canvas.toBlob(blob=>{if(blob){download(blob,name);status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else status('PNGの作成に失敗しました。');},'image/png');}
 $('png').onclick=()=>{if(app.missingAssets().length)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state);saveCanvas(canvas,'zounin-toiro.png');};
+setupPostcard(() => {
+ if(app.missingAssets().length)throw Error('素材が読み込まれてからお試しください。');
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=1024;
+ new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state,{transparentBackground:true});
+ return canvas;
+},saveCanvas);
 $('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images,app.state.bowl),`${app.state.bowl}_front.png`);}catch(e){app.status(e.message);}};
 async function showAudit(){try{const r=await fetch('data/asset-inspection.json');if(!r.ok)throw Error();const rows=await r.json();$('audit').replaceChildren();for(const row of rows){const div=document.createElement('div');div.className='audit-row';const title=document.createElement('strong');title.textContent=row.path;const total=row.size[0]*row.size[1],corners=row.corners.map(v=>v[3]);const stats=document.createElement('span');stats.textContent=`${row.mode} / ${row.size.join(' × ')} / 透明 ${(row.alpha.zero/total*100).toFixed(1)}% ・ 半透明 ${(row.alpha.partial/total*100).toFixed(1)}% ・ 不透明 ${(row.alpha.opaque/total*100).toFixed(1)}% / α ${row.alpha.min}〜${row.alpha.max} / 四隅α ${corners.join(', ')} / 外側余白 ${(row.marginFraction*100).toFixed(1)}%`;div.append(title,stats);const note=document.createElement('p');note.className=row.warnings.length?'audit-warning':'hint';note.textContent=row.texture?'不透明の水彩テクスチャとして登録。':row.warnings.length?row.warnings.join(' / '):'透明領域あり。輪郭品質は合成画像で確認。';div.append(note);$('audit').append(div);}}catch{$('audit').textContent='検査レポートを取得できませんでした。';}}
 function setEditor(open){
@@ -101,6 +109,7 @@ function resetBowl(){
   sceneRevision++;
   setEditor(false);
   app.items=[];
+  $('postcard-form').reset();
   app.overrides={};
   app.state=structuredClone(DEFAULT_STATE);
   app.waitingForImages=false;

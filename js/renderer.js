@@ -30,7 +30,8 @@ export class Renderer{
  }
  draw(catalog,images,items,state,debug={}){
   catalog=bowlScene(catalog,state.bowl);
-  const ctx=this.ctx;ctx.clearRect(0,0,1024,1024);ctx.fillStyle='#f7f2e7';ctx.fillRect(0,0,1024,1024);
+  const ctx=this.ctx;ctx.clearRect(0,0,1024,1024);
+  if(!debug.transparentBackground){ctx.fillStyle='#f7f2e7';ctx.fillRect(0,0,1024,1024);}
   let hasBowl=false;
   const assets=new Map(catalog.assets.map(asset=>[asset.id,asset]));
   const foreground=[];
