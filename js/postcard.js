@@ -101,9 +101,9 @@ export function drawPostcard(ctx, bowl, bounds, design, template, image) {
   ctx.textBaseline = 'middle';
   const serif = '"Yu Mincho", "Hiragino Mincho ProN", serif';
   const caption = '"Yu Gothic", "Hiragino Sans", sans-serif';
-  const heading = ink(ctx, design.heading, {y: 333, width: 930, rows: 2, maxSize: 96, minSize: 45, face: serif});
-  const message = ink(ctx, design.message, {y: 1375, width: 890, rows: 5, maxSize: 49, minSize: 31, face: caption});
-  const year = ink(ctx, design.year, {y: 1606, width: 760, rows: 1, maxSize: 46, minSize: 30, face: serif});
+  const heading = ink(ctx, design.heading, {y: 333, width: 930, rows: design.heading === 'Happy New Year！' ? 1 : 2, maxSize: 116, minSize: 45, face: serif, ...template.text?.heading});
+  const message = ink(ctx, design.message, {y: 1375, width: 890, rows: 5, maxSize: 56, minSize: 31, face: caption, ...template.text?.message});
+  const year = ink(ctx, design.year, {y: 1606, width: 760, rows: 1, maxSize: 60, minSize: 30, face: serif, ...template.text?.year});
   return heading || message || year;
 }
 
