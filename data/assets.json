@@ -195,6 +195,234 @@
       "thumbnail": "assets/thumbs/soup_shiromiso.png"
     },
     {
+      "id": "soup_shio",
+      "name": "塩",
+      "category": "soup",
+      "path": "assets/soups/soup_shio.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#fce4b6",
+      "thumbnail": "assets/thumbs/soup_shio.png",
+      "sourceRect": [
+        21,
+        21,
+        480,
+        480
+      ]
+    },
+    {
+      "id": "soup_shoyu",
+      "name": "醤油",
+      "category": "soup",
+      "path": "assets/soups/soup_shoyu.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#f1a12b",
+      "thumbnail": "assets/thumbs/soup_shoyu.png",
+      "sourceRect": [
+        528,
+        21,
+        480,
+        480
+      ]
+    },
+    {
+      "id": "soup_chicken",
+      "name": "鶏だし",
+      "category": "soup",
+      "path": "assets/soups/soup_chicken.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#fce490",
+      "thumbnail": "assets/thumbs/soup_chicken.png",
+      "sourceRect": [
+        1036,
+        21,
+        480,
+        480
+      ]
+    },
+    {
+      "id": "soup_awase_miso",
+      "name": "合わせ味噌",
+      "category": "soup",
+      "path": "assets/soups/soup_awase_miso.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#e3a44f",
+      "thumbnail": "assets/thumbs/soup_awase_miso.png",
+      "sourceRect": [
+        21,
+        524,
+        480,
+        480
+      ]
+    },
+    {
+      "id": "soup_akamiso",
+      "name": "赤味噌",
+      "category": "soup",
+      "path": "assets/soups/soup_akamiso.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#a93f15",
+      "thumbnail": "assets/thumbs/soup_akamiso.png",
+      "sourceRect": [
+        528,
+        524,
+        480,
+        480
+      ]
+    },
+    {
+      "id": "soup_azuki",
+      "name": "小豆汁",
+      "category": "soup",
+      "path": "assets/soups/soup_azuki.png",
+      "sourcePath": "assets/incoming_assets/soup_sheet_01.png",
+      "crop": [
+        0,
+        0,
+        480,
+        480
+      ],
+      "position": {
+        "x": 512,
+        "y": 535
+      },
+      "size": {
+        "width": 800,
+        "height": 800
+      },
+      "rotation": 0,
+      "order": 20,
+      "region": "soup",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "soup",
+      "clip": true,
+      "opacity": 0.96,
+      "immersion": 0,
+      "tint": "#a54c4a",
+      "thumbnail": "assets/thumbs/soup_azuki.png",
+      "sourceRect": [
+        1036,
+        524,
+        480,
+        480
+      ]
+    },
+    {
       "id": "mochi_square",
       "name": "角餅",
       "category": "mochi",
@@ -826,23 +1054,29 @@
     },
     {
       "id": "satoimo",
-      "name": "里芋",
+      "name": "里芋（丸切り）",
       "category": "ingredient",
-      "path": "assets/ingredients/satoimo.png",
-      "sourcePath": "assets/ingredients/satoimo.png",
+      "path": "assets/ingredients/satoimo_rounded.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        31,
+        68,
+        356,
+        333
+      ],
       "crop": [
-        72,
-        17,
-        1477,
-        1001
+        0,
+        0,
+        356,
+        333
       ],
       "position": {
         "x": 512,
         "y": 525
       },
       "size": {
-        "width": 150,
-        "height": 105.053
+        "width": 154,
+        "height": 144.051
       },
       "rotation": 0,
       "order": 40,
@@ -855,22 +1089,22 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 1.07,
+        "scale": 1,
         "priority": 44,
         "region": "food",
         "anchor": [
-          -0.39,
-          -0.24
+          -0.4,
+          -0.23
         ],
         "rotation": [
-          -10,
-          10
+          -14,
+          14
         ],
         "shadow": {
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/satoimo.png"
+      "thumbnail": "assets/thumbs/satoimo_rounded.png"
     },
     {
       "id": "salmon",
@@ -1554,6 +1788,438 @@
         502,
         451
       ]
+    },
+    {
+      "id": "turnip",
+      "name": "かぶ",
+      "category": "ingredient",
+      "path": "assets/ingredients/turnip.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        432,
+        70,
+        385,
+        328
+      ],
+      "crop": [
+        0,
+        0,
+        385,
+        328
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 161,
+        "height": 137.164
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          0.37,
+          0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/turnip.png"
+    },
+    {
+      "id": "burdock",
+      "name": "ごぼう",
+      "category": "ingredient",
+      "path": "assets/ingredients/burdock.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        861,
+        53,
+        373,
+        353
+      ],
+      "crop": [
+        0,
+        0,
+        373,
+        353
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 161,
+        "height": 152.367
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.21,
+          0.22
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/burdock.png"
+    },
+    {
+      "id": "lotus_root",
+      "name": "れんこん",
+      "category": "ingredient",
+      "path": "assets/ingredients/lotus_root.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        17,
+        465,
+        385,
+        349
+      ],
+      "crop": [
+        0,
+        0,
+        385,
+        349
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 159,
+        "height": 144.132
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.36,
+          0.22
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/lotus_root.png"
+    },
+    {
+      "id": "napa_cabbage",
+      "name": "白菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/napa_cabbage.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        428,
+        461,
+        388,
+        355
+      ],
+      "crop": [
+        0,
+        0,
+        388,
+        355
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 168,
+        "height": 153.711
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 48,
+        "region": "food",
+        "anchor": [
+          -0.28,
+          0.05
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/napa_cabbage.png"
+    },
+    {
+      "id": "komatsuna",
+      "name": "小松菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/komatsuna.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        855,
+        485,
+        384,
+        298
+      ],
+      "crop": [
+        0,
+        0,
+        384,
+        298
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 165,
+        "height": 128.047
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          0.31,
+          -0.14
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/komatsuna.png"
+    },
+    {
+      "id": "long_onion",
+      "name": "長ねぎ",
+      "category": "ingredient",
+      "path": "assets/ingredients/long_onion.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        20,
+        860,
+        381,
+        366
+      ],
+      "crop": [
+        0,
+        0,
+        381,
+        366
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 158,
+        "height": 151.78
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.32,
+          0.24
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/long_onion.png"
+    },
+    {
+      "id": "shimeji",
+      "name": "しめじ",
+      "category": "ingredient",
+      "path": "assets/ingredients/shimeji.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        434,
+        866,
+        381,
+        354
+      ],
+      "crop": [
+        0,
+        0,
+        381,
+        354
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 166,
+        "height": 154.236
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          0.36,
+          -0.23
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/shimeji.png"
+    },
+    {
+      "id": "maitake",
+      "name": "まいたけ",
+      "category": "ingredient",
+      "path": "assets/ingredients/maitake.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_01_v02.png",
+      "sourceRect": [
+        846,
+        862,
+        393,
+        351
+      ],
+      "crop": [
+        0,
+        0,
+        393,
+        351
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 172,
+        "height": 153.618
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          -0.34,
+          -0.24
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/maitake.png"
     }
   ],
   "defaultBowl": "bowl_aka"

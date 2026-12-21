@@ -78,9 +78,17 @@ export function placeFood(catalog, food, add, random) {
       }
       const [min, max] = p.rotation;
       const rotation = asset.rotation + min + random() * (max - min);
+      // Placement priority controls how space is allocated. Drawing depth keeps
+      // mochi above the other ingredients and finishing touches above mochi.
+      const depth = .009 * (best.y - region.cy) + i * .001;
+      const finishing = garnish || asset.foodGroup === 'finish';
+      const layer = finishing ? 58 : asset.category === 'mochi' ? 55.5 : null;
+      const z = layer === null
+        ? Math.min(54.5, asset.order + p.priority - 40 + depth)
+        : layer + Math.max(-.9, Math.min(.9, depth));
       add(asset, i, {
         x: best.x, y: best.y, scale, rotation,
-        z: asset.order + p.priority - 40 + .009 * (best.y - region.cy) + i * .001,
+        z,
         shadow: p.shadow
       });
       placed.push({...best, width, height, priority: p.priority});

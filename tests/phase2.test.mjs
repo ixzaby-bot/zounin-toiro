@@ -70,3 +70,20 @@ test('right-leaning ingredient choices spread across both sides of either bowl',
     assert.ok(Math.abs(center) < region.rx * .18);
   }
 });
+
+test('automatic mochi layers are above vegetables and below finishing touches', () => {
+  for (const bowl of ['bowl_aka','bowl_shu_urushi']) {
+    const state = {...DEFAULT_STATE,bowl,mochi:'mochi_sheep',mochiCooking:'plain',count:3,
+      ingredients:['salmon','kamaboko','mizuna','mitsuba'],effects:['yuzu','shichimi']};
+    const items = makeLayout(catalog,state);
+    const depth = id => items.find(item => item.assetId===id).z;
+    const bottom = Math.max(...['salmon','kamaboko','mizuna'].map(depth));
+    const top = Math.min(...['mitsuba','yuzu','shichimi'].map(depth));
+    const mochi = items.filter(item=>item.assetId==='mochi_sheep_plain');
+    assert.equal(mochi.length,3);
+    for (const item of mochi) assert.ok(bottom < item.z && item.z < top);
+    assert.ok(items.find(item=>item.key===bowl+'_front:0').z > depth('mitsuba'));
+    const edited = makeLayout(catalog,state,{[mochi[0].key]:{z:30}});
+    assert.equal(edited.find(item=>item.key===mochi[0].key).z,30);
+  }
+});

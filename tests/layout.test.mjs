@@ -15,10 +15,19 @@ test('deterministic layout and seed variation',()=>{
  assert.deepEqual(makeLayout(catalog,DEFAULT_STATE),makeLayout(catalog,DEFAULT_STATE));
  assert.notDeepEqual(makeLayout(catalog,DEFAULT_STATE),makeLayout(catalog,{...DEFAULT_STATE,seed:43}));
 });
-test('all ingredient subsets × 2 soups × 2 shapes × 3 sizes × 3 counts',()=>{
+test('ingredient selections × 2 soups × 2 shapes × 3 sizes × 3 counts',()=>{
+ // Keep exhaustive coverage of the original combinations and sample interactions
+ // for catalog additions so test time does not double for every new ingredient.
+ const originalIds = ['chicken','daikon','carrot_flower','carrot_round','shiitake_decorated',
+  'shiitake_normal','shiitake_sliced','mitsuba','kamaboko','satoimo','salmon','salmon_small','mizuna'];
+ const ids = ingredients.map(a=>a.id);
+ const added = ids.filter(id=>!originalIds.includes(id));
+ const selections = Array.from({length:2**originalIds.length},(_,bits)=>
+  originalIds.filter((_,i)=>bits&(1<<i)));
+ for(const id of added)selections.push([id],[id,...DEFAULT_STATE.ingredients]);
+ selections.push(added,ids);
  let count=0;
- for(let bits=0;bits<(1<<ingredients.length);bits++){
-  const selected=ingredients.filter((_,i)=>bits&(1<<i)).map(a=>a.id);
+ for(const selected of selections){
   for(const soup of ['soup_sumashi','soup_shiromiso'])for(const mochi of ['mochi_square','mochi_round'])for(const size of ['small','medium','large'])for(const n of [1,2,3]){
    const items=makeLayout(catalog,{...DEFAULT_STATE,ingredients:selected,soup,mochi,size,count:n});count++;
    const wanted=size==='small'?mochi+'_small':mochi;
@@ -27,7 +36,7 @@ test('all ingredient subsets × 2 soups × 2 shapes × 3 sizes × 3 counts',()=>
    for(const i of items){assert.ok([i.x,i.y,i.scale,i.z,i.opacity].every(Number.isFinite));assert.ok(i.scale>=.5);if(selected.includes(i.assetId)){const r=catalog.regions.food;assert.ok(Math.hypot((i.x-r.cx)/r.rx,(i.y-r.cy)/r.ry)<=.840001);}}
   }
  }
- assert.equal(count,2**ingredients.length * 36);
+ assert.equal(count,selections.length * 36);
 });
 test('all 32 effect toggle combinations and grouped unit counts',()=>{
  const effects=catalog.assets.filter(a=>['effect','garnish'].includes(a.category)).map(a=>a.id);
