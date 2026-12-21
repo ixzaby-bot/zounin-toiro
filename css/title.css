@@ -86,7 +86,14 @@ body:has(#title-screen:not([hidden])) > :is(header, footer) { display: none; }
   margin: 12px auto 15px;
   width: min(100%, 52svh, 455px);
 }
-.title-hero img { display: block; width: 100%; height: auto; filter: drop-shadow(0 9px 8px #79421626); }
+.title-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent),
+    linear-gradient(to bottom, transparent, black 17% 87%, transparent);
+  mask-composite: intersect;
+}
 .title-actions { position: relative; }
 #begin {
   width: min(100%, 345px);
