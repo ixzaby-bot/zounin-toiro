@@ -13,8 +13,13 @@ const definitions = await json('../data/questions.json');
 
 test('mochi questions are last, and both existing bowls remain available', () => {
  const questions = resolveQuestions(definitions,catalog);
- assert.deepEqual(questions.slice(-4).map(q=>q.id),['bowl','mochi','mochiCooking','count']);
+ assert.deepEqual(questions.slice(-4).map(q=>q.id),['bowl','mochi','count','mochiCooking']);
  assert.deepEqual(questions.find(q=>q.id==='bowl').options.map(o=>o.value),['bowl_aka','bowl_shu_urushi']);
+ const shapes=questions.find(q=>q.id==='mochi').options;
+ assert.deepEqual(shapes.map(o=>[o.value,o.previewAsset.id]),[
+  ['mochi_square','mochi_square_plain'],['mochi_round','mochi_round_plain'],['mochi_sheep','mochi_sheep_plain']
+ ]);
+ assert.deepEqual(questions.find(q=>q.id==='count').options.map(o=>o.value),[1,2,3]);
  const answers=new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['count',[1]]]);
  assert.equal(stateFromAnswers(questions,answers).bowl,'bowl_aka');
  answers.set('bowl',['bowl_shu_urushi']);

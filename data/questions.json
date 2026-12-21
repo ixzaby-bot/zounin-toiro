@@ -2,7 +2,7 @@
   "questions": [
     {
       "id": "soup",
-      "title": "汁はどれにしますか？",
+      "title": "出汁はどうしますか？",
       "field": "soup",
       "source": {
         "category": "soup"
@@ -48,10 +48,6 @@
         {
           "value": 3,
           "label": "3個"
-        },
-        {
-          "value": 0,
-          "label": "入れない"
         }
       ]
     }

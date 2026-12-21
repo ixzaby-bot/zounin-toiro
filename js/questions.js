@@ -1,12 +1,19 @@
-import {DEFAULT_STATE} from './layout.js';
+import {DEFAULT_STATE,resolveMochi} from './layout.js';
 import {bowlOptions} from './bowls.js';
+
+const MOCHI_QUESTIONS = ['mochi','count','mochiCooking'];
 
 export function resolveQuestions(definitions, catalog) {
   const option = asset => ({value: asset.id, label: asset.name, asset});
   const basic = definitions.questions.map(question => ({
     ...question,
     options: question.source
-      ? catalog.assets.filter(a => a.category === question.source.category && !a.parent && !a.variantOf).map(option)
+      ? catalog.assets.filter(a => a.category === question.source.category && !a.parent && !a.variantOf).map(asset => ({
+          ...option(asset),
+          previewAsset: question.id === 'mochi'
+            ? resolveMochi(catalog, {...DEFAULT_STATE, mochi:asset.id, mochiCooking:'plain'})
+            : asset
+        }))
       : question.options
   }));
   if (basic.some(q => !q.options?.length)) throw Error('基本設定の回答候補がありません');
@@ -18,16 +25,15 @@ export function resolveQuestions(definitions, catalog) {
   })).filter(group => group.options.length);
   const bowls = bowlOptions(catalog).map(option);
   const defaultValue = catalog.defaultBowl ?? bowls.find(o => o.value === DEFAULT_STATE.bowl)?.value ?? bowls[0]?.value;
-  const mochiFields = ['mochi','mochiCooking','count'];
-  return [...basic.filter(q=>!mochiFields.includes(q.id)), ...groups,
-    {...definitions.bowl, options: bowls, defaultValue}, ...basic.filter(q=>mochiFields.includes(q.id))];
+  return [...basic.filter(q=>!MOCHI_QUESTIONS.includes(q.id)), ...groups,
+    {...definitions.bowl, options: bowls, defaultValue}, ...MOCHI_QUESTIONS.flatMap(id=>basic.filter(q=>q.id===id))];
 }
 
 export function stateFromAnswers(questions, answers) {
   const state = structuredClone(DEFAULT_STATE);
   state.ingredients = [];
   for (const question of questions) {
-    if (answers.has('without-mochi') && ['mochi','mochiCooking','count'].includes(question.id)) {
+    if (answers.has('without-mochi') && MOCHI_QUESTIONS.includes(question.id)) {
       state.count = 0;
       continue;
     }
@@ -58,7 +64,7 @@ export function setupQuestions(questions, generate, reset) {
   const back = $('question-back');
   const noMochi = $('question-no-mochi');
   const shapeIndex = questions.findIndex(q => q.id === 'mochi');
-  const afterMochi = questions.findIndex(q => q.id === 'count') + 1;
+  const afterMochi = questions.findIndex(q => q.id === MOCHI_QUESTIONS.at(-1)) + 1;
   const skip = $('question-skip');
   const finish = $('question-finish');
   const returnResult = $('question-cancel');
@@ -96,7 +102,7 @@ export function setupQuestions(questions, generate, reset) {
   }
 
   function updateProgress() {
-    const done = questions.filter(q=>answers.has(q.id) || (answers.has('without-mochi') && ['mochi','mochiCooking','count'].includes(q.id))).length;
+    const done = questions.filter(q=>answers.has(q.id) || (answers.has('without-mochi') && MOCHI_QUESTIONS.includes(q.id))).length;
     const meter=$('question-meter');
     meter.setAttribute('aria-valuemax',questions.length);
     meter.setAttribute('aria-valuenow',done);
@@ -146,7 +152,7 @@ export function setupQuestions(questions, generate, reset) {
         updateProgress();
       });
       label.append(input);
-      if (option.asset) label.append(preview(option.asset));
+      if (option.asset) label.append(preview(option.previewAsset ?? option.asset));
       label.append(document.createTextNode(option.label));
       return label;
     }));

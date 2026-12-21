@@ -423,7 +423,7 @@
       "immersion": 0.06,
       "foodGroup": "meat",
       "placement": {
-        "scale": 0.897,
+        "scale": 1.06,
         "priority": 38,
         "region": "food",
         "anchor": [
@@ -471,7 +471,7 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 0.845,
+        "scale": 1.12,
         "priority": 45,
         "region": "food",
         "anchor": [
@@ -519,7 +519,7 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 0.699,
+        "scale": 1.19,
         "priority": 46,
         "region": "food",
         "anchor": [
@@ -567,7 +567,7 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 0.733,
+        "scale": 1.22,
         "priority": 46,
         "region": "food",
         "anchor": [
@@ -615,7 +615,7 @@
       "immersion": 0.06,
       "foodGroup": "mushrooms",
       "placement": {
-        "scale": 0.897,
+        "scale": 1.24,
         "priority": 41,
         "region": "food",
         "anchor": [
@@ -663,7 +663,7 @@
       "immersion": 0.06,
       "foodGroup": "mushrooms",
       "placement": {
-        "scale": 0.881,
+        "scale": 1.24,
         "priority": 41,
         "region": "food",
         "anchor": [
@@ -711,7 +711,7 @@
       "immersion": 0.06,
       "foodGroup": "mushrooms",
       "placement": {
-        "scale": 0.732,
+        "scale": 1.13,
         "priority": 43,
         "region": "food",
         "anchor": [
@@ -759,7 +759,7 @@
       "immersion": 0.06,
       "foodGroup": "finish",
       "placement": {
-        "scale": 0.779,
+        "scale": 1.03,
         "priority": 54,
         "region": "food",
         "anchor": [
@@ -807,7 +807,7 @@
       "immersion": 0.06,
       "foodGroup": "other",
       "placement": {
-        "scale": 0.743,
+        "scale": 1.08,
         "priority": 45,
         "region": "food",
         "anchor": [
@@ -855,7 +855,7 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 0.753,
+        "scale": 1.07,
         "priority": 44,
         "region": "food",
         "anchor": [
@@ -903,7 +903,7 @@
       "immersion": 0.06,
       "foodGroup": "seafood",
       "placement": {
-        "scale": 0.911,
+        "scale": 1.02,
         "priority": 36,
         "region": "food",
         "anchor": [
@@ -951,7 +951,7 @@
       "immersion": 0.06,
       "foodGroup": "seafood",
       "placement": {
-        "scale": 0.826,
+        "scale": 1.06,
         "priority": 44,
         "region": "food",
         "anchor": [
@@ -999,7 +999,7 @@
       "immersion": 0,
       "foodGroup": "finish",
       "placement": {
-        "scale": 0.677,
+        "scale": 0.8,
         "priority": 55,
         "region": "food",
         "anchor": [
@@ -1047,7 +1047,7 @@
       "immersion": 0,
       "foodGroup": "finish",
       "placement": {
-        "scale": 0.758,
+        "scale": 0.85,
         "priority": 55,
         "region": "food",
         "anchor": [
@@ -1185,7 +1185,7 @@
       "immersion": 0.06,
       "foodGroup": "vegetables",
       "placement": {
-        "scale": 1,
+        "scale": 1.12,
         "priority": 53,
         "region": "food",
         "anchor": [

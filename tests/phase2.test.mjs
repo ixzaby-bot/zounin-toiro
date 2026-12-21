@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateCatalog} from '../js/assets.js';
+import {bowlScene} from '../js/bowls.js';
 import {DEFAULT_STATE,makeLayout} from '../js/layout.js';
 import {resolveQuestions,stateFromAnswers} from '../js/questions.js';
 
@@ -53,4 +54,19 @@ test('legacy catalogs without placement metadata still use the legacy settings',
   const item=makeLayout(original,{...DEFAULT_STATE,ingredients:['salmon']}).find(i=>i.assetId==='salmon');
   assert.equal(item.scale,1);
   assert.equal(item.shadow,undefined);
+});
+
+test('right-leaning ingredient choices spread across both sides of either bowl', () => {
+  const ingredients = ['daikon','shiitake_sliced','mitsuba','kamaboko','salmon_small'];
+  for (const bowl of ['bowl_aka','bowl_shu_urushi']) {
+    const region = bowlScene(catalog,bowl).regions.food;
+    const food = makeLayout(catalog,{...DEFAULT_STATE,bowl,ingredients,count:2})
+      .filter(item => ingredients.includes(item.assetId) || item.assetId === DEFAULT_STATE.mochi);
+    assert.ok(food.some(item => item.x < region.cx - region.rx * .12));
+    assert.ok(food.some(item => item.x > region.cx + region.rx * .12));
+    const weight = item => Math.sqrt(item.width * item.height) * item.scale;
+    const center = food.reduce((sum,item) => sum + (item.x - region.cx) * weight(item),0) /
+      food.reduce((sum,item) => sum + weight(item),0);
+    assert.ok(Math.abs(center) < region.rx * .18);
+  }
 });
