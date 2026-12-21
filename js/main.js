@@ -91,6 +91,7 @@ const plating=setupPlatingEditor(app);
 let questionFlow;
 $('advanced-editor').onclick=()=>setEditor($('editor').hidden);
 $('edit-plating').onclick=()=>{
+  $('workspace').classList.remove('result-reveal');
   sceneRevision++;
   setEditor(false);
   plating.open();
@@ -203,7 +204,7 @@ async function generate(state){
   controls();
   custom();
   app.buildSceneControls();
-  app.refresh();
+  await app.refresh();
   setEditor(false);
   app.status('');
 }

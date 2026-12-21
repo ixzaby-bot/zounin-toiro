@@ -49,6 +49,9 @@ export function setupQuestions(questions, generate, reset) {
   const $ = id => document.getElementById(id);
   const title = $('title-screen');
   const form = $('question-screen');
+  const cooking = $('cooking-screen');
+  const cookingSkip = $('cooking-skip');
+  const cookingStatus = $('cooking-status');
   const workspace = $('workspace');
   const options = $('answer-options');
   const next = $('question-next');
@@ -64,10 +67,20 @@ export function setupQuestions(questions, generate, reset) {
   const firstGroup = questions.findIndex(q => q.multiple);
   let index = 0;
   let resultAnswers;
-  let busy = false;
+  let skipCooking;
 
-  function show(screen, heading) {
-    for (const panel of [title, form, workspace]) panel.hidden = panel !== screen;
+  cooking.onclick = () => {
+    if (!skipCooking || cookingSkip.disabled) return;
+    cookingStatus.textContent = 'お雑煮の合成を待っています…';
+    cookingStatus.focus({preventScroll: true});
+    cookingSkip.disabled = true;
+    skipCooking();
+  };
+  cookingStatus.tabIndex = -1;
+
+  function show(screen, heading, reveal = false) {
+    workspace.classList.toggle('result-reveal', reveal);
+    for (const panel of [title, form, cooking, workspace]) panel.hidden = panel !== screen;
     $(heading).focus({preventScroll: true});
     window.scrollTo(0, 0);
   }
@@ -171,7 +184,7 @@ export function setupQuestions(questions, generate, reset) {
   noMochi.onclick = () => { answers.set('without-mochi', []); advance(afterMochi); };
 
   async function complete() {
-    if (busy) return;
+    if (skipCooking) return;
     const soup = questions.findIndex(q=>q.id==='soup');
     if(!answers.has('soup')){
       openQuestion(soup);
@@ -179,21 +192,27 @@ export function setupQuestions(questions, generate, reset) {
       return;
     }
     updateProgress();
-    busy = true;
-    const buttons = [next, back, skip, finish, returnResult, noMochi, ...navigation.children];
-    for (const button of buttons) button.disabled = true;
-    options.disabled = true;
-    const status = $('question-status');
-    status.textContent = '素材を読み込み、お雑煮を作っています…';
+    let timer;
+    const presentation = new Promise(resolve => {
+      skipCooking = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      timer = setTimeout(skipCooking, 2000);
+    });
+    cookingSkip.disabled = false;
+    cookingStatus.textContent = '';
+    show(cooking, 'cooking-title');
     try {
-      await generate(stateFromAnswers(questions, answers));
+      await Promise.all([presentation, generate(stateFromAnswers(questions, answers))]);
       resultAnswers = new Map(answers);
-      show(workspace, 'result-title');
+      show(workspace, 'result-title', true);
     } catch (error) {
-      status.textContent = `お雑煮を作れませんでした。 ${error.message}`;
+      showQuestion();
+      $('question-status').textContent = `お雑煮を作れませんでした。 ${error.message}`;
     } finally {
-      for (const button of buttons) button.disabled = false;
-      options.disabled = busy = false;
+      skipCooking();
+      skipCooking = undefined;
     }
   }
 
