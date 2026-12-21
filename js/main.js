@@ -5,6 +5,7 @@ import {bowlOptions,preserveBowlArrangement} from './bowls.js';
 import {setupPlatingEditor} from './plating-editor.js';
 import {setupDebug} from './debug.js';
 import {resolveQuestions,setupQuestions} from './questions.js';
+import {diagnosisAnswers,rankRecipes,renderDiagnosis} from './diagnosis.js';
 import {setupPostcard} from './postcard.js';
 const $=id=>document.getElementById(id);
 const startupControls=[...$('workspace').querySelectorAll('button,input,select')];
@@ -97,6 +98,9 @@ function setEditor(open){
 
 const plating=setupPlatingEditor(app);
 let questionFlow;
+let diagnosisData;
+let diagnosisRevision=0;
+const diagnosisPanel=$('diagnosis');
 $('advanced-editor').onclick=()=>setEditor($('editor').hidden);
 $('edit-plating').onclick=()=>{
   $('workspace').classList.remove('result-reveal');
@@ -110,6 +114,9 @@ function resetBowl(){
   setEditor(false);
   app.items=[];
   $('postcard-form').reset();
+  diagnosisRevision++;
+  diagnosisPanel.hidden=true;
+  diagnosisPanel.replaceChildren();
   app.overrides={};
   app.state=structuredClone(DEFAULT_STATE);
   app.waitingForImages=false;
@@ -189,7 +196,7 @@ async function readData(path){
 
 const initialImages=new Map();
 let editorReady=false;
-async function generate(state){
+async function generate(state,answers){
   const catalog=structuredClone(app.initialCatalog);
   validateSettings({format:'zounin-toiro/0.3',catalog,state,overrides:{}});
   const items=makeLayout(catalog,state);
@@ -216,6 +223,16 @@ async function generate(state){
   await app.refresh();
   setEditor(false);
   app.status('');
+  const revision=++diagnosisRevision;
+  diagnosisPanel.hidden=true;
+  void diagnosisData.then(data=>{
+    if(revision!==diagnosisRevision)return;
+    if(!data){renderDiagnosis(diagnosisPanel,[]);return;}
+    const {questions,survey,config}=data;
+    renderDiagnosis(diagnosisPanel,rankRecipes(diagnosisAnswers(questions,answers,config),survey,config),config);
+  }).catch(()=>{
+    if(revision===diagnosisRevision)renderDiagnosis(diagnosisPanel,[]);
+  });
 }
 
 async function start(){
@@ -225,7 +242,10 @@ async function start(){
       readData('data/questions.json')
     ]);
     app.initialCatalog=validateCatalog(catalog);
-    questionFlow=setupQuestions(resolveQuestions(definitions,app.initialCatalog),generate,resetBowl);
+    const questions=resolveQuestions(definitions,app.initialCatalog);
+    diagnosisData=Promise.all([readData('data/regional-recipes.json'),readData('data/diagnosis-config.json')])
+      .then(([survey,config])=>({survey,config,questions})).catch(()=>null);
+    questionFlow=setupQuestions(questions,generate,resetBowl);
     $('adjust-ingredients').addEventListener('click',()=>setEditor(false));
     $('begin').disabled=false;
     $('title-status').textContent='';

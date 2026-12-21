@@ -1,0 +1,122 @@
+{
+  "weights": {
+    "soup": 30,
+    "mochi": 20,
+    "mochiCooking": 10,
+    "ingredients": 40
+  },
+  "minimumWeight": 60,
+  "minimumEvidence": 3,
+  "featureLimit": 5,
+  "resultLimit": 3,
+  "foodWeights": {},
+  "assetIds": {
+    "soup": {
+      "soup_sumashi": "clear",
+      "soup_shoyu": "soy",
+      "soup_shio": "salt",
+      "soup_chicken": "chicken_stock",
+      "soup_shiromiso": "white_miso",
+      "soup_awase_miso": "mixed_miso",
+      "soup_akamiso": "red_miso",
+      "soup_azuki": "azuki"
+    },
+    "mochi": {
+      "mochi_square": "square",
+      "mochi_round": "round",
+      "mochi_sheep": "sheep"
+    },
+    "ingredients": {
+      "chicken": "F-75e3347309",
+      "daikon": "F-412941f154",
+      "carrot_flower": "F-1df7aad047",
+      "carrot_round": "F-1df7aad047",
+      "shiitake_normal": "F-0665472537",
+      "shiitake_decorated": "F-0665472537",
+      "shiitake_sliced": "F-0665472537",
+      "mitsuba": "F-364e5f8aac",
+      "kamaboko": "F-2d3ce16c8f",
+      "satoimo": "F-1e96fdaadf",
+      "yuzu": "F-74adb5595e",
+      "mizuna": "F-f6c363278f",
+      "turnip": "F-ad16bacfb5",
+      "burdock": "F-427a39409b",
+      "lotus_root": "F-4984231f08",
+      "napa_cabbage": "F-9b8bc1b61d",
+      "komatsuna": "F-9b12154277",
+      "long_onion": "F-2704382d54",
+      "shimeji": "F-8d0a7a65fe",
+      "maitake": "F-4fb538ea26",
+      "salmon": "game-salmon",
+      "salmon_small": "game-salmon",
+      "shichimi": "game-shichimi"
+    }
+  },
+  "partial": {
+    "soup": {
+      "clear": {
+        "soy": 0.8,
+        "salt_soy": 0.65
+      },
+      "soy": {
+        "salt_soy": 0.55
+      },
+      "salt": {
+        "salt_soy": 0.8
+      },
+      "white_miso": {
+        "white_shinshu_miso": 0.55
+      },
+      "mixed_miso": {
+        "white_shinshu_miso": 0.7
+      }
+    },
+    "mochi": {},
+    "mochiCooking": {
+      "plain": {
+        "fried": 0.65
+      }
+    }
+  },
+  "featureLabels": {
+    "soup": {
+      "clear": "すまし汁",
+      "soy": "醤油仕立て",
+      "salt": "塩仕立て",
+      "chicken_stock": "鶏だし",
+      "white_miso": "白味噌",
+      "mixed_miso": "合わせ味噌",
+      "red_miso": "赤味噌",
+      "azuki": "小豆汁"
+    },
+    "mochi": {
+      "square": "角餅",
+      "round": "丸餅",
+      "sheep": "羊もち",
+      "none": "餅なし"
+    },
+    "mochiCooking": {
+      "grilled": "焼いたお餅",
+      "plain": "焼かないお餅"
+    }
+  },
+  "messages": [
+    {
+      "min": 80,
+      "text": "{prefecture}風のお雑煮！"
+    },
+    {
+      "min": 60,
+      "text": "{prefecture}のお雑煮に近いようです！"
+    },
+    {
+      "min": 40,
+      "text": "いろいろな地域のいいとこ取り雑煮！"
+    },
+    {
+      "min": 0,
+      "text": "前代未聞のオリジナル雑煮！"
+    }
+  ],
+  "insufficientMessage": "判定材料が少ないため参考結果です"
+}

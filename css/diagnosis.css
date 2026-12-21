@@ -1,0 +1,24 @@
+#diagnosis {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fffcf5;
+}
+
+#diagnosis h2, #diagnosis p { margin: 0 0 .45rem; }
+#diagnosis .diagnosis-headline {
+  color: var(--red);
+  font-family: serif;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  font-weight: bold;
+  line-height: 1.35;
+}
+#diagnosis .diagnosis-score { font-weight: bold; }
+#diagnosis summary { padding-block: .6rem; min-height: 44px; width: fit-content; }
+#diagnosis ol { padding: 0; margin: 0 0 .6rem; list-style: none; }
+#diagnosis li { padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+#diagnosis .diagnosis-dish { display: block; }
+#diagnosis a { display: inline-flex; align-items: center; min-height: 44px; color: #683326; }
+#diagnosis .diagnosis-note { color: #655747; font-size: .8rem; margin-bottom: 0; }
+#workspace.direct-editing #diagnosis { display: none; }

@@ -210,7 +210,7 @@ export function setupQuestions(questions, generate, reset) {
     cookingStatus.textContent = '';
     show(cooking, 'cooking-title');
     try {
-      await Promise.all([presentation, generate(stateFromAnswers(questions, answers))]);
+      await Promise.all([presentation, generate(stateFromAnswers(questions, answers), new Map(answers))]);
       resultAnswers = new Map(answers);
       show(workspace, 'result-title', true);
     } catch (error) {
@@ -228,7 +228,7 @@ export function setupQuestions(questions, generate, reset) {
   }
 
   skip.onclick = () => {
-    answers.set(questions[index].id, []);
+    answers.set(questions[index].id, null);
     advance();
   };
   finish.onclick = complete;
@@ -236,7 +236,7 @@ export function setupQuestions(questions, generate, reset) {
     event.preventDefault();
     if (next.disabled) return;
     const q = questions[index];
-    if (!q.multiple && !answers.has(q.id) && q.defaultValue!==undefined) answers.set(q.id,[q.defaultValue]);
+    if (!q.multiple && answers.get(q.id) == null && q.defaultValue!==undefined) answers.set(q.id,[q.defaultValue]);
     if (q.id === 'mochi') answers.delete('without-mochi');
     if (q.multiple && !answers.has(q.id)) answers.set(q.id, []);
     advance();

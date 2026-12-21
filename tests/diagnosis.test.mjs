@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compareRecipe,diagnosisAnswers,rankRecipes} from '../js/diagnosis.js';
+import {resolveQuestions,stateFromAnswers} from '../js/questions.js';
+
+const read = name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
+const config=read('diagnosis-config'), survey=read('regional-recipes');
+const questions=resolveQuestions(read('questions'),read('assets'));
+const foodId=name=>Object.keys(survey.foods).find(id=>survey.foods[id]===name);
+const kyoto=survey.recipes.find(recipe=>recipe.prefecture==='京都府');
+const newBowl=entries=>diagnosisAnswers(questions,new Map(entries),config);
+const match=(dish,recipe=kyoto,settings=config)=>compareRecipe(dish,recipe,settings,survey.foods);
+const kyotoAnswers=[['soup',['soup_shiromiso']],['mochi',['mochi_round']],['mochiCooking',['plain']],
+ ['vegetables',['daikon','carrot_flower']]];
+
+test('source-backed recipes retain 46 prefectures, provenance and unsupported ingredients', () => {
+  assert.equal(survey.recipes.length,46);
+  assert.equal(new Set(survey.recipes.map(recipe=>recipe.prefecture)).size,46);
+  assert.deepEqual(survey.excludedPrefectures.map(entry=>entry.prefecture),['沖縄県']);
+  assert.ok(survey.recipes.every(recipe=>new URL(recipe.sourceUrl).protocol==='https:'));
+  assert.ok(kyoto.ingredients.includes(foodId('頭芋')));
+  assert.ok(!survey.recipes.find(recipe=>recipe.prefecture==='山形県').ingredients.includes(foodId('干ししいたけ')));
+  assert.equal(survey.recipes.find(recipe=>recipe.prefecture==='福井県').mochiCooking,null);
+  assert.equal(survey.aliases['雑煮大根'],foodId('大根'));
+  for(const asset of Object.values(config.assetIds.ingredients)) assert.ok(survey.foods[asset]);
+});
+
+test('complete matching, wrong soup or mochi, and scaled partial match', () => {
+  const exact=newBowl(kyotoAnswers);
+  assert.equal(match(exact).percent,100);
+  assert.equal(match(exact).coverage,100);
+  assert.equal(match({...exact,soup:'soy'}).percent,70);
+  assert.equal(match({...exact,mochi:'square'}).percent,80);
+  const soy={...kyoto,soup:'soy'};
+  assert.equal(match({...exact,soup:'clear'},soy).percent,94);
+});
+
+test('weighted Jaccard penalizes extra foods, deduplicates variants and ignores quantities', () => {
+  const exact=newBowl(kyotoAnswers);
+  const base=new Map(kyotoAnswers);
+  base.set('vegetables',['daikon','carrot_flower','carrot_round']);
+  base.set('count',[3]);
+  assert.deepEqual(newBowl(base),exact);
+  base.set('vegetables',['daikon','carrot_flower','satoimo','mizuna','turnip','burdock']);
+  base.set('seafood',['salmon','salmon_small']);
+  const extra=newBowl(base);
+  assert.equal(match(extra).percent,71);
+  const settings={...config,foodWeights:{[foodId('大根')]:3}};
+  assert.equal(match(extra,kyoto,settings).percent,78);
+});
+
+test('skipped groups, explicit empty selections, unknown cooking and no mochi differ', () => {
+  const skip=newBowl([['soup',['soup_shiromiso']],['vegetables',null]]);
+  assert.equal(match(skip).coverage,30);
+  assert.ok(match(skip).insufficient);
+  const empty=newBowl([['soup',['soup_shiromiso']],['vegetables',[]]]);
+  assert.equal(match(empty).coverage,70);
+  assert.equal(match(empty).percent,43);
+  const unknown=match(newBowl(kyotoAnswers),{...kyoto,mochiCooking:null});
+  assert.equal(unknown.coverage,90);
+  assert.ok(unknown.limitedPerfect);
+  assert.equal(newBowl([['without-mochi',[]]]).mochi,'none');
+  assert.deepEqual(stateFromAnswers(questions,new Map([['soup',['soup_shiromiso']],['vegetables',null]])).ingredients,[]);
+});
+
+test('region ranking deduplicates recipes and displays ties and weak original combinations', () => {
+  const sample=newBowl(kyotoAnswers);
+  const named=(id,prefecture,base=kyoto)=>({...base,id,prefecture});
+  const ranked=rankRecipes(sample,{...survey,recipes:[
+    named('A','京都府'),named('B','京都府',{...kyoto,soup:'soy'}),
+    named('C','大阪府'),named('D','三重県',{...kyoto,soup:'red_miso'})
+  ]},config);
+  assert.deepEqual(ranked.map(item=>[item.recipe.id,item.rank,item.tied]),[['A',1,true],['C',1,true],['D',3,false]]);
+  const unusual=newBowl([['soup',['soup_chicken']],['mochi',['mochi_sheep']],['mochiCooking',['grilled']],
+    ['vegetables',['lotus_root','napa_cabbage']],['finish',['shichimi']]]);
+  assert.ok(rankRecipes(unusual,survey,config)[0].percent<40);
+});

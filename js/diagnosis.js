@@ -1,0 +1,125 @@
+const single = (answers, id) => answers.get(id)?.[0] ?? null;
+
+export function diagnosisAnswers(questions, answers, config) {
+  const mapped = (dimension, value) => config.assetIds[dimension][value] ?? null;
+  const foodId = assetId => mapped('ingredients', assetId) ?? 'game:' + assetId;
+  const comparableFoods = new Set();
+  const ingredients = new Set();
+  for (const question of questions.filter(q => q.multiple)) {
+    const selected = answers.get(question.id);
+    if (selected == null) continue;
+    for (const option of question.options) comparableFoods.add(foodId(option.value));
+    for (const id of selected) ingredients.add(foodId(id));
+  }
+  const noMochi = answers.has('without-mochi');
+  return {
+    soup: mapped('soup', single(answers, 'soup')),
+    mochi: noMochi ? 'none' : mapped('mochi', single(answers, 'mochi')),
+    mochiCooking: noMochi ? null : single(answers, 'mochiCooking'),
+    comparableFoods, ingredients
+  };
+}
+
+export function compareRecipe(dish, recipe, config, foods) {
+  let points = 0, coverage = 0, evidence = 0;
+  const matches = [];
+  function add(key, ratio, count) {
+    const weight = config.weights[key];
+    coverage += weight;
+    points += ratio * weight;
+    evidence += count;
+  }
+  for (const key of ['soup','mochi','mochiCooking']) {
+    if (dish[key] == null || recipe[key] == null) continue;
+    const exact = dish[key] === recipe[key];
+    const partial = config.partial[key]?.[dish[key]]?.[recipe[key]] ?? 0;
+    const alternative = key === 'soup' ? recipe.soupAlternates?.[dish[key]] ?? 0 : 0;
+    const ratio = exact ? 1 : Math.max(partial, alternative);
+    add(key, ratio, 1);
+    if (ratio) matches.push({
+      text: (config.featureLabels[key]?.[dish[key]] ?? dish[key]) + (exact ? '' : 'に近い'),
+      value: config.weights[key] * ratio
+    });
+  }
+  const candidates = new Set(recipe.ingredients.filter(id=>dish.comparableFoods.has(id)));
+  // A recipe consisting entirely of unavailable or skipped foods cannot score this section.
+  if (dish.comparableFoods.size && (candidates.size || !recipe.ingredients.length)) {
+    const union = new Set([...candidates, ...dish.ingredients]);
+    let intersectionWeight = 0, unionWeight = 0;
+    for (const id of union) {
+      const weight = config.foodWeights[id] ?? 1;
+      unionWeight += weight;
+      if (!candidates.has(id) || !dish.ingredients.has(id)) continue;
+      intersectionWeight += weight;
+      matches.push({text: foods[id] ?? id, value: weight});
+    }
+    add('ingredients', unionWeight ? intersectionWeight / unionWeight : 1, Math.max(1, candidates.size));
+  }
+  if (!coverage) return null;
+  const score = 100 * points / coverage;
+  const percent = Math.round(score);
+  return {
+    recipe, score, percent, coverage,
+    insufficient: coverage < config.minimumWeight || evidence < config.minimumEvidence,
+    limitedPerfect: percent === 100 && coverage < Object.values(config.weights).reduce((total, weight)=>total+weight, 0),
+    matches: matches.sort((a,b)=>b.value-a.value).slice(0,config.featureLimit).map(match=>match.text)
+  };
+}
+
+export function rankRecipes(dish, survey, config) {
+  const compare = (a,b)=>b.score-a.score || b.coverage-a.coverage || a.recipe.id.localeCompare(b.recipe.id);
+  const results = survey.recipes.filter(recipe=>recipe.verificationStatus==='source_recorded' || recipe.verificationStatus==='verified')
+    .map(recipe=>compareRecipe(dish,recipe,config,survey.foods)).filter(Boolean).sort(compare);
+  const regional = new Map();
+  for (const result of results) {
+    if (!regional.has(result.recipe.prefecture)) regional.set(result.recipe.prefecture,result);
+  }
+  const top = [...regional.values()].sort((a,b)=>Number(a.insufficient)-Number(b.insufficient) || compare(a,b));
+  return top.slice(0,config.resultLimit).map((result,index)=>{
+    const peers=top.filter(peer=>peer.percent===result.percent && peer.insufficient===result.insufficient && peer.limitedPerfect===result.limitedPerfect);
+    return {...result,tied:peers.length>1,rank:top.indexOf(peers[0])+1};
+  });
+}
+
+export function renderDiagnosis(panel, results, config) {
+  const h = (tag, text, className) => {
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(className)node.className=className;
+    return node;
+  };
+  panel.replaceChildren(h('h2','お雑煮ふるさと診断'));
+  panel.hidden=false;
+  const [best]=results;
+  if (!best) {
+    panel.append(h('p',config?.insufficientMessage ?? '診断データを読み込めませんでした。'));
+    return;
+  }
+  const {recipe,percent,insufficient,limitedPerfect}=best;
+  const prefecture=recipe.prefecture.replace(/[都府県]$/,'');
+  const message=config.messages.find(entry=>percent>=entry.min)?.text.replace('{prefecture}',prefecture);
+  const reference=insufficient || limitedPerfect;
+  panel.append(h('p',reference ? config.insufficientMessage : message,'diagnosis-headline'));
+  if (reference) panel.append(h('p','参考候補：'+recipe.prefecture+'「'+recipe.name+'」'));
+  else panel.append(h('p',recipe.prefecture+'「'+recipe.name+'」 · 一致度 '+percent+'％','diagnosis-score'));
+  if (best.tied) panel.append(h('p','同率の地域があります。'));
+  if (best.matches.length) panel.append(h('p','一致・類似した特徴：'+best.matches.join('、')));
+  const details=h('details','');
+  details.append(h('summary','似ている地域・出典'));
+  const list=h('ol','');
+  for (const item of results) {
+    const row=h('li','');
+    const {recipe}=item;
+    const score=item.insufficient || item.limitedPerfect ? '参考' : item.percent+'％';
+    row.append(h('span',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture+' · '+score),
+      h('span',recipe.name,'diagnosis-dish'));
+    if (/^https?:\/\//i.test(recipe.sourceUrl)) {
+      const link=h('a',recipe.sourceName || '出典を確認');
+      Object.assign(link,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
+      row.append(link);
+    }
+    list.append(row);
+  }
+  details.append(list);
+  panel.append(details,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));
+}

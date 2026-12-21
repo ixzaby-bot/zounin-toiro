@@ -9,7 +9,7 @@ const sha=process.env.GITHUB_SHA;
 if(sha&&!/^[a-f0-9]{40}$/i.test(sha))throw Error('Invalid GITHUB_SHA');
 
 // Keep the SVG pair available for older exported settings that embed its catalog.
-const queue=['assets/bowls/back.svg','assets/bowls/front.svg','index.html','data/assets.json','data/questions.json','data/asset-inspection.json',
+const queue=['assets/bowls/back.svg','assets/bowls/front.svg','index.html','data/assets.json','data/questions.json','data/regional-recipes.json','data/diagnosis-config.json','data/asset-inspection.json',
   ...catalog.assets.flatMap(asset=>[asset.path,asset.thumbnail].filter(Boolean))];
 const visited=new Set();
 const pending=await mkdtemp(path.join(root,'.pages-build-'));
