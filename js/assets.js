@@ -30,6 +30,13 @@ export function validateCatalog(c){
   if(!Array.isArray(a.crop)||a.crop.length!==4||!a.crop.every(n=>finite(n)&&n>=0&&n<=20000)||a.crop[2]<=a.crop[0]||a.crop[3]<=a.crop[1])throw Error('有効描画領域が不正です');
   for(const k of ['opacity','immersion'])range(a[k],0,1,k);
   if(a.foodGroup!==undefined&&(!['ingredient','garnish'].includes(a.category)||typeof a.foodGroup!=='string'||!/^[-a-z]+$/.test(a.foodGroup)))throw Error('食材ジャンルが不正です');
+  if(a.selection!==undefined){
+   const {displayPriority,subcategory,aliases}=a.selection??{};
+   if(!object(a.selection)|| (displayPriority!==undefined && !finite(displayPriority)) ||
+      (subcategory!==undefined && (typeof subcategory!=='string'||!subcategory.trim())) ||
+      (aliases!==undefined && (!Array.isArray(aliases)||!aliases.every(alias=>typeof alias==='string'&&alias.trim()))))
+    throw Error('具材の表示設定が不正です');
+  }
   if(a.thumbnail!==undefined&&(typeof a.thumbnail!=='string'||!/^assets\/thumbs\/[\w-]+\.png$/.test(a.thumbnail)))throw Error('縮小画像のパスが不正です');
   if(a.frontMode!==undefined&&(!a.parent||a.category!=='bowl'||a.frontMode!=='image'))throw Error('お椀前面の描画方式が不正です');
   const geometry=a.bowlGeometry;

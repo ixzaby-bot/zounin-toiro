@@ -666,7 +666,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/chicken.png"
+      "thumbnail": "assets/thumbs/chicken.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "肉",
+        "aliases": [
+          "とりにく",
+          "鶏",
+          "とり"
+        ]
+      }
     },
     {
       "id": "daikon",
@@ -714,7 +723,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/daikon.png"
+      "thumbnail": "assets/thumbs/daikon.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "根菜",
+        "aliases": [
+          "だいこん",
+          "雑煮大根"
+        ]
+      }
     },
     {
       "id": "carrot_flower",
@@ -762,7 +779,17 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/carrot_flower.png"
+      "thumbnail": "assets/thumbs/carrot_flower.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "根菜",
+        "aliases": [
+          "にんじん",
+          "人参",
+          "はながた",
+          "金時にんじん"
+        ]
+      }
     },
     {
       "id": "carrot_round",
@@ -810,7 +837,17 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/carrot_round.png"
+      "thumbnail": "assets/thumbs/carrot_round.png",
+      "selection": {
+        "displayPriority": 3,
+        "subcategory": "根菜",
+        "aliases": [
+          "にんじん",
+          "人参",
+          "わぎり",
+          "金時にんじん"
+        ]
+      }
     },
     {
       "id": "shiitake_decorated",
@@ -858,7 +895,18 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/shiitake_decorated.png"
+      "thumbnail": "assets/thumbs/shiitake_decorated.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "きのこ",
+        "aliases": [
+          "しいたけ",
+          "椎茸",
+          "かざりぎり",
+          "干ししいたけ",
+          "ほししいたけ"
+        ]
+      }
     },
     {
       "id": "shiitake_normal",
@@ -906,7 +954,18 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/shiitake_normal.png"
+      "thumbnail": "assets/thumbs/shiitake_normal.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "きのこ",
+        "aliases": [
+          "しいたけ",
+          "椎茸",
+          "つうじょう",
+          "干ししいたけ",
+          "ほししいたけ"
+        ]
+      }
     },
     {
       "id": "shiitake_sliced",
@@ -954,7 +1013,18 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/shiitake_sliced.png"
+      "thumbnail": "assets/thumbs/shiitake_sliced.png",
+      "selection": {
+        "displayPriority": 3,
+        "subcategory": "きのこ",
+        "aliases": [
+          "しいたけ",
+          "椎茸",
+          "スライス",
+          "干ししいたけ",
+          "ほししいたけ"
+        ]
+      }
     },
     {
       "id": "mitsuba",
@@ -1002,7 +1072,14 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/mitsuba.png"
+      "thumbnail": "assets/thumbs/mitsuba.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "みつば"
+        ]
+      }
     },
     {
       "id": "kamaboko",
@@ -1050,7 +1127,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/kamaboko.png"
+      "thumbnail": "assets/thumbs/kamaboko.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "練り物",
+        "aliases": [
+          "かまぼこ",
+          "蒲鉾",
+          "赤かまぼこ"
+        ]
+      }
     },
     {
       "id": "satoimo",
@@ -1104,7 +1190,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/satoimo_rounded.png"
+      "thumbnail": "assets/thumbs/satoimo_rounded.png",
+      "selection": {
+        "displayPriority": 4,
+        "subcategory": "根菜",
+        "aliases": [
+          "さといも",
+          "まるぎり"
+        ]
+      }
     },
     {
       "id": "salmon",
@@ -1152,7 +1246,19 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/salmon.png"
+      "thumbnail": "assets/thumbs/salmon.png",
+      "selection": {
+        "displayPriority": 1,
+        "subcategory": "魚",
+        "aliases": [
+          "さけ",
+          "しゃけ",
+          "サーモン",
+          "塩鮭",
+          "しおざけ",
+          "きりみ"
+        ]
+      }
     },
     {
       "id": "salmon_small",
@@ -1200,7 +1306,19 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/salmon_small.png"
+      "thumbnail": "assets/thumbs/salmon_small.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "魚",
+        "aliases": [
+          "さけ",
+          "しゃけ",
+          "サーモン",
+          "塩鮭",
+          "しおざけ",
+          "しょう"
+        ]
+      }
     },
     {
       "id": "yuzu",
@@ -1248,7 +1366,14 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/yuzu.png"
+      "thumbnail": "assets/thumbs/yuzu.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "ゆず"
+        ]
+      }
     },
     {
       "id": "shichimi",
@@ -1296,7 +1421,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/shichimi.png"
+      "thumbnail": "assets/thumbs/shichimi.png",
+      "selection": {
+        "displayPriority": 5,
+        "subcategory": "調味料",
+        "aliases": [
+          "しちみ",
+          "七味唐辛子"
+        ]
+      }
     },
     {
       "id": "steam",
@@ -1434,7 +1567,14 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/mizuna_watercolor.png"
+      "thumbnail": "assets/thumbs/mizuna_watercolor.png",
+      "selection": {
+        "displayPriority": 7,
+        "subcategory": "葉物",
+        "aliases": [
+          "みずな"
+        ]
+      }
     },
     {
       "id": "mochi_round_plain",
@@ -1841,7 +1981,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/turnip.png"
+      "thumbnail": "assets/thumbs/turnip.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "根菜",
+        "aliases": [
+          "カブ",
+          "蕪"
+        ]
+      }
     },
     {
       "id": "burdock",
@@ -1895,7 +2043,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/burdock.png"
+      "thumbnail": "assets/thumbs/burdock.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "根菜",
+        "aliases": [
+          "ゴボウ",
+          "牛蒡"
+        ]
+      }
     },
     {
       "id": "lotus_root",
@@ -1949,7 +2105,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/lotus_root.png"
+      "thumbnail": "assets/thumbs/lotus_root.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "根菜",
+        "aliases": [
+          "レンコン",
+          "蓮根"
+        ]
+      }
     },
     {
       "id": "napa_cabbage",
@@ -2003,7 +2167,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/napa_cabbage.png"
+      "thumbnail": "assets/thumbs/napa_cabbage.png",
+      "selection": {
+        "displayPriority": 8,
+        "subcategory": "葉物",
+        "aliases": [
+          "はくさい"
+        ]
+      }
     },
     {
       "id": "komatsuna",
@@ -2057,7 +2228,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/komatsuna.png"
+      "thumbnail": "assets/thumbs/komatsuna.png",
+      "selection": {
+        "displayPriority": 5,
+        "subcategory": "葉物",
+        "aliases": [
+          "こまつな"
+        ]
+      }
     },
     {
       "id": "long_onion",
@@ -2111,7 +2289,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/long_onion.png"
+      "thumbnail": "assets/thumbs/long_onion.png",
+      "selection": {
+        "displayPriority": 6,
+        "subcategory": "葉物",
+        "aliases": [
+          "ながねぎ",
+          "長ネギ"
+        ]
+      }
     },
     {
       "id": "shimeji",
@@ -2165,7 +2351,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/shimeji.png"
+      "thumbnail": "assets/thumbs/shimeji.png",
+      "selection": {
+        "displayPriority": 4,
+        "subcategory": "きのこ",
+        "aliases": [
+          "シメジ",
+          "ぶなしめじ"
+        ]
+      }
     },
     {
       "id": "maitake",
@@ -2219,7 +2413,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/maitake.png"
+      "thumbnail": "assets/thumbs/maitake.png",
+      "selection": {
+        "displayPriority": 5,
+        "subcategory": "きのこ",
+        "aliases": [
+          "マイタケ",
+          "舞茸"
+        ]
+      }
     },
     {
       "id": "katsuobushi",
@@ -2273,7 +2475,21 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/katsuobushi.png"
+      "thumbnail": "assets/thumbs/katsuobushi.png",
+      "selection": {
+        "displayPriority": 4,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "かつおぶし",
+          "鰹節",
+          "花かつお",
+          "はなかつお",
+          "糸花かつお",
+          "いとはなかつお",
+          "糸かつお",
+          "いとかつお"
+        ]
+      }
     },
     {
       "id": "seri",
@@ -2327,7 +2543,15 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/seri.png"
+      "thumbnail": "assets/thumbs/seri.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "セリ",
+          "芹"
+        ]
+      }
     },
     {
       "id": "koya_dofu",
@@ -2381,7 +2605,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/koya_dofu.png"
+      "thumbnail": "assets/thumbs/koya_dofu.png",
+      "selection": {
+        "displayPriority": 3,
+        "subcategory": "豆腐・豆類",
+        "aliases": [
+          "こうやどうふ",
+          "こうやとうふ",
+          "高野とうふ"
+        ]
+      }
     },
     {
       "id": "buri",
@@ -2435,7 +2668,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/buri.png"
+      "thumbnail": "assets/thumbs/buri.png",
+      "selection": {
+        "displayPriority": 3,
+        "subcategory": "魚",
+        "aliases": [
+          "ブリ",
+          "鰤"
+        ]
+      }
     },
     {
       "id": "katsuona",
@@ -2489,7 +2730,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/katsuona.png"
+      "thumbnail": "assets/thumbs/katsuona.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "かつおな"
+        ]
+      }
     },
     {
       "id": "ikura",
@@ -2543,7 +2791,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/ikura.png"
+      "thumbnail": "assets/thumbs/ikura.png",
+      "selection": {
+        "displayPriority": 4,
+        "subcategory": "魚卵",
+        "aliases": [
+          "イクラ",
+          "とと豆",
+          "ととまめ"
+        ]
+      }
     },
     {
       "id": "enoki",
@@ -2597,7 +2854,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/enoki.png"
+      "thumbnail": "assets/thumbs/enoki.png",
+      "selection": {
+        "displayPriority": 6,
+        "subcategory": "きのこ",
+        "aliases": [
+          "エノキ",
+          "えのき茸",
+          "えのきたけ"
+        ]
+      }
     },
     {
       "id": "konnyaku",
@@ -2651,7 +2917,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/konnyaku.png"
+      "thumbnail": "assets/thumbs/konnyaku.png",
+      "selection": {
+        "displayPriority": 4,
+        "subcategory": "こんにゃく",
+        "aliases": [
+          "コンニャク",
+          "蒟蒻"
+        ]
+      }
     },
     {
       "id": "tofu",
@@ -2705,7 +2979,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/tofu.png"
+      "thumbnail": "assets/thumbs/tofu.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "豆腐・豆類",
+        "aliases": [
+          "とうふ"
+        ]
+      }
     },
     {
       "id": "warabi",
@@ -2759,7 +3040,15 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/warabi.png"
+      "thumbnail": "assets/thumbs/warabi.png",
+      "selection": {
+        "displayPriority": 8,
+        "subcategory": "山菜",
+        "aliases": [
+          "ワラビ",
+          "蕨"
+        ]
+      }
     },
     {
       "id": "shungiku",
@@ -2813,7 +3102,16 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/shungiku.png"
+      "thumbnail": "assets/thumbs/shungiku.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "しゅんぎく",
+          "菊菜",
+          "きくな"
+        ]
+      }
     },
     {
       "id": "soybean_sprouts",
@@ -2867,7 +3165,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/soybean_sprouts.png"
+      "thumbnail": "assets/thumbs/soybean_sprouts.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "その他",
+        "aliases": [
+          "だいずもやし"
+        ]
+      }
     },
     {
       "id": "kombu",
@@ -2921,7 +3226,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/kombu.png"
+      "thumbnail": "assets/thumbs/kombu.png",
+      "selection": {
+        "displayPriority": 8,
+        "subcategory": "海藻・卵",
+        "aliases": [
+          "こんぶ",
+          "コブ"
+        ]
+      }
     },
     {
       "id": "karashi",
@@ -2975,7 +3288,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/karashi.png"
+      "thumbnail": "assets/thumbs/karashi.png",
+      "selection": {
+        "displayPriority": 6,
+        "subcategory": "調味料",
+        "aliases": [
+          "カラシ",
+          "辛子"
+        ]
+      }
     },
     {
       "id": "iwa_nori",
@@ -3029,7 +3350,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/iwa_nori.png"
+      "thumbnail": "assets/thumbs/iwa_nori.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "いわのり",
+          "岩海苔"
+        ]
+      }
     },
     {
       "id": "kabocha",
@@ -3083,7 +3412,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/kabocha.png"
+      "thumbnail": "assets/thumbs/kabocha.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "その他",
+        "aliases": [
+          "カボチャ",
+          "南瓜"
+        ]
+      }
     },
     {
       "id": "bamboo_shoot",
@@ -3137,7 +3474,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/bamboo_shoot.png"
+      "thumbnail": "assets/thumbs/bamboo_shoot.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "その他",
+        "aliases": [
+          "タケノコ",
+          "筍"
+        ]
+      }
     },
     {
       "id": "azuki",
@@ -3191,7 +3536,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/azuki.png"
+      "thumbnail": "assets/thumbs/azuki.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "豆腐・豆類",
+        "aliases": [
+          "あずき",
+          "アズキ"
+        ]
+      }
     },
     {
       "id": "naruto",
@@ -3245,7 +3598,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/naruto.png"
+      "thumbnail": "assets/thumbs/naruto.png",
+      "selection": {
+        "displayPriority": 6,
+        "subcategory": "練り物",
+        "aliases": [
+          "ナルト",
+          "なると巻き",
+          "なるとまき"
+        ]
+      }
     },
     {
       "id": "datemaki",
@@ -3299,7 +3661,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/datemaki.png"
+      "thumbnail": "assets/thumbs/datemaki.png",
+      "selection": {
+        "displayPriority": 7,
+        "subcategory": "海藻・卵",
+        "aliases": [
+          "だてまき"
+        ]
+      }
     },
     {
       "id": "thin_omelet",
@@ -3353,7 +3722,16 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/thin_omelet.png"
+      "thumbnail": "assets/thumbs/thin_omelet.png",
+      "selection": {
+        "displayPriority": 7,
+        "subcategory": "卵",
+        "aliases": [
+          "うすやきたまご",
+          "錦糸卵",
+          "きんしたまご"
+        ]
+      }
     },
     {
       "id": "red_snow_crab",
@@ -3407,7 +3785,17 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/red_snow_crab.png"
+      "thumbnail": "assets/thumbs/red_snow_crab.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "べにずわいがに",
+          "カニ",
+          "かに",
+          "紅ズワイガニ"
+        ]
+      }
     },
     {
       "id": "kuruma_prawn",
@@ -3461,7 +3849,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/kuruma_prawn.png"
+      "thumbnail": "assets/thumbs/kuruma_prawn.png",
+      "selection": {
+        "displayPriority": 5,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "くるまえび",
+          "エビ",
+          "車海老"
+        ]
+      }
     },
     {
       "id": "sweet_shrimp",
@@ -3515,7 +3912,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/sweet_shrimp.png"
+      "thumbnail": "assets/thumbs/sweet_shrimp.png",
+      "selection": {
+        "displayPriority": 8,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "あまえび",
+          "エビ",
+          "甘海老"
+        ]
+      }
     },
     {
       "id": "hamaguri",
@@ -3569,7 +3975,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/hamaguri.png"
+      "thumbnail": "assets/thumbs/hamaguri.png",
+      "selection": {
+        "displayPriority": 6,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "ハマグリ",
+          "蛤"
+        ]
+      }
     },
     {
       "id": "grilled_conger",
@@ -3623,7 +4037,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/grilled_conger.png"
+      "thumbnail": "assets/thumbs/grilled_conger.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "魚",
+        "aliases": [
+          "やきあなご",
+          "焼き穴子"
+        ]
+      }
     },
     {
       "id": "white_fish",
@@ -3677,7 +4099,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/white_fish.png"
+      "thumbnail": "assets/thumbs/white_fish.png",
+      "selection": {
+        "displayPriority": 7,
+        "subcategory": "魚",
+        "aliases": [
+          "しろみざかな",
+          "しろみさかな"
+        ]
+      }
     },
     {
       "id": "gokko",
@@ -3731,7 +4161,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/gokko.png"
+      "thumbnail": "assets/thumbs/gokko.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "魚",
+        "aliases": [
+          "ゴッコ",
+          "ホテイウオ"
+        ]
+      }
     },
     {
       "id": "gokko_roe",
@@ -3785,7 +4223,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/gokko_roe.png"
+      "thumbnail": "assets/thumbs/gokko_roe.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "魚卵",
+        "aliases": [
+          "ごっこのたまご"
+        ]
+      }
     },
     {
       "id": "hoya",
@@ -3839,7 +4284,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/hoya.png"
+      "thumbnail": "assets/thumbs/hoya.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "ホヤ",
+          "海鞘"
+        ]
+      }
     },
     {
       "id": "kawahagi",
@@ -3893,7 +4346,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/kawahagi.png"
+      "thumbnail": "assets/thumbs/kawahagi.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "魚",
+        "aliases": [
+          "かわはぎ",
+          "皮剥"
+        ]
+      }
     },
     {
       "id": "jakoten",
@@ -3947,7 +4408,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/jakoten.png"
+      "thumbnail": "assets/thumbs/jakoten.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "加工品・海藻",
+        "aliases": [
+          "じゃこてん"
+        ]
+      }
     },
     {
       "id": "black_surimi",
@@ -4001,7 +4469,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/black_surimi.png"
+      "thumbnail": "assets/thumbs/black_surimi.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "加工品・海藻",
+        "aliases": [
+          "くろすりみ"
+        ]
+      }
     },
     {
       "id": "imogara",
@@ -4055,7 +4530,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/imogara.png"
+      "thumbnail": "assets/thumbs/imogara.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "その他",
+        "aliases": [
+          "イモガラ",
+          "芋がら",
+          "ずいき"
+        ]
+      }
     },
     {
       "id": "mochina",
@@ -4109,7 +4593,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/mochina.png"
+      "thumbnail": "assets/thumbs/mochina.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "もちな"
+        ]
+      }
     },
     {
       "id": "hiroshimana",
@@ -4163,7 +4654,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/hiroshimana.png"
+      "thumbnail": "assets/thumbs/hiroshimana.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "ひろしまな"
+        ]
+      }
     },
     {
       "id": "green_beans",
@@ -4217,7 +4715,16 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/green_beans.png"
+      "thumbnail": "assets/thumbs/green_beans.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "その他",
+        "aliases": [
+          "サヤインゲン",
+          "いんげん",
+          "莢隠元"
+        ]
+      }
     },
     {
       "id": "nameko",
@@ -4271,7 +4778,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/nameko.png"
+      "thumbnail": "assets/thumbs/nameko.png",
+      "selection": {
+        "displayPriority": 7,
+        "subcategory": "きのこ",
+        "aliases": [
+          "ナメコ",
+          "滑子"
+        ]
+      }
     },
     {
       "id": "modashi",
@@ -4325,7 +4840,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/modashi.png"
+      "thumbnail": "assets/thumbs/modashi.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "きのこ",
+        "aliases": [
+          "モダシ"
+        ]
+      }
     },
     {
       "id": "aisaina",
@@ -4379,7 +4901,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/aisaina.png"
+      "thumbnail": "assets/thumbs/aisaina.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "あいさいな"
+        ]
+      }
     },
     {
       "id": "shioena",
@@ -4433,7 +4962,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/shioena.png"
+      "thumbnail": "assets/thumbs/shioena.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "しおえな"
+        ]
+      }
     },
     {
       "id": "aburana",
@@ -4487,7 +5023,14 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/aburana.png"
+      "thumbnail": "assets/thumbs/aburana.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "葉物",
+        "aliases": [
+          "あぶらな"
+        ]
+      }
     },
     {
       "id": "green_onion",
@@ -4541,7 +5084,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/green_onion.png"
+      "thumbnail": "assets/thumbs/green_onion.png",
+      "selection": {
+        "displayPriority": 3,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "あおねぎ",
+          "青ネギ"
+        ]
+      }
     },
     {
       "id": "atsuage",
@@ -4595,7 +5146,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/atsuage.png"
+      "thumbnail": "assets/thumbs/atsuage.png",
+      "selection": {
+        "displayPriority": 5,
+        "subcategory": "豆腐・豆類",
+        "aliases": [
+          "あつあげ"
+        ]
+      }
     },
     {
       "id": "grilled_tofu",
@@ -4649,7 +5207,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/grilled_tofu.png"
+      "thumbnail": "assets/thumbs/grilled_tofu.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "豆腐・豆類",
+        "aliases": [
+          "やきどうふ",
+          "やきとうふ"
+        ]
+      }
     },
     {
       "id": "ito_konnyaku",
@@ -4703,7 +5269,15 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/ito_konnyaku.png"
+      "thumbnail": "assets/thumbs/ito_konnyaku.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "こんにゃく",
+        "aliases": [
+          "いとこんにゃく",
+          "糸コンニャク"
+        ]
+      }
     },
     {
       "id": "aigamo",
@@ -4757,7 +5331,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/aigamo.png"
+      "thumbnail": "assets/thumbs/aigamo.png",
+      "selection": {
+        "displayPriority": 2,
+        "subcategory": "肉",
+        "aliases": [
+          "あいがも"
+        ]
+      }
     },
     {
       "id": "surume",
@@ -4811,7 +5392,14 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/surume.png"
+      "thumbnail": "assets/thumbs/surume.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "スルメ"
+        ]
+      }
     },
     {
       "id": "dried_grilled_shrimp",
@@ -4865,7 +5453,16 @@
           "opacity": 0.21
         }
       },
-      "thumbnail": "assets/thumbs/dried_grilled_shrimp.png"
+      "thumbnail": "assets/thumbs/dried_grilled_shrimp.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "えび・かに・貝など",
+        "aliases": [
+          "ほしやきえび",
+          "干しエビ",
+          "ほしえび"
+        ]
+      }
     },
     {
       "id": "dried_funori",
@@ -4919,7 +5516,15 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/dried_funori.png"
+      "thumbnail": "assets/thumbs/dried_funori.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "加工品・海藻",
+        "aliases": [
+          "ほしふのり",
+          "フノリ"
+        ]
+      }
     },
     {
       "id": "dried_matsumo",
@@ -4973,7 +5578,15 @@
           "opacity": 0.12
         }
       },
-      "thumbnail": "assets/thumbs/dried_matsumo.png"
+      "thumbnail": "assets/thumbs/dried_matsumo.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "加工品・海藻",
+        "aliases": [
+          "ほしまつも",
+          "マツモ"
+        ]
+      }
     },
     {
       "id": "aonori",
@@ -5027,7 +5640,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/aonori.png"
+      "thumbnail": "assets/thumbs/aonori.png",
+      "selection": {
+        "displayPriority": 8,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "あおのり",
+          "青のり"
+        ]
+      }
     },
     {
       "id": "kabosu",
@@ -5081,7 +5702,14 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/kabosu.png"
+      "thumbnail": "assets/thumbs/kabosu.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "香味・海藻",
+        "aliases": [
+          "カボス"
+        ]
+      }
     },
     {
       "id": "sansho_powder",
@@ -5135,7 +5763,16 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/sansho_powder.png"
+      "thumbnail": "assets/thumbs/sansho_powder.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "調味料",
+        "aliases": [
+          "こなさんしょう",
+          "さんしょう",
+          "山椒"
+        ]
+      }
     },
     {
       "id": "kinako",
@@ -5189,7 +5826,15 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/kinako.png"
+      "thumbnail": "assets/thumbs/kinako.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "調味料",
+        "aliases": [
+          "キナコ",
+          "黄な粉"
+        ]
+      }
     },
     {
       "id": "black_sugar",
@@ -5243,7 +5888,17 @@
           "opacity": 0.075
         }
       },
-      "thumbnail": "assets/thumbs/black_sugar.png"
+      "thumbnail": "assets/thumbs/black_sugar.png",
+      "selection": {
+        "displayPriority": 100,
+        "subcategory": "調味料",
+        "aliases": [
+          "くろざとう",
+          "くろさとう",
+          "黒糖",
+          "こくとう"
+        ]
+      }
     }
   ],
   "defaultBowl": "bowl_aka"

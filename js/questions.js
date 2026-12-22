@@ -1,6 +1,26 @@
 import {DEFAULT_STATE,resolveMochi} from './layout.js';
 import {bowlOptions} from './bowls.js';
 
+const FEATURED_LIMIT = 8;
+
+function normalizeSearch(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, character =>
+    String.fromCharCode(character.charCodeAt(0) - 0x60));
+}
+
+export function ingredientChoices(options, {query='', subgroup='', expanded=false}={}) {
+  const terms = normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
+  const ordered = [...options].sort((a,b)=>
+    (a.asset?.selection?.displayPriority ?? Infinity) - (b.asset?.selection?.displayPriority ?? Infinity));
+  const filtered = ordered.filter(option => {
+    if (subgroup && (option.asset?.selection?.subcategory ?? 'その他') !== subgroup) return false;
+    if (!terms.length) return true;
+    const names = [option.label, ...(option.asset?.selection?.aliases ?? [])].map(normalizeSearch);
+    return terms.every(term => names.some(name => name.includes(term)));
+  });
+  return expanded || subgroup || terms.length ? filtered : filtered.slice(0,FEATURED_LIMIT);
+}
+
 const MOCHI_QUESTIONS = ['mochi','count','mochiCooking'];
 
 export function resolveQuestions(definitions, catalog) {
@@ -61,6 +81,25 @@ export function setupQuestions(questions, generate, reset) {
   const workspace = $('workspace');
   const options = $('answer-options');
   const next = $('question-next');
+  const picker = $('ingredient-picker');
+  const search = $('ingredient-search');
+  const subgroup = $('ingredient-subcategory');
+  const selectedPanel = $('selected-ingredients');
+  const selectedCount = $('selected-ingredient-count');
+  const selectedList = $('selected-ingredient-list');
+  const more = $('ingredient-more');
+  let expanded = false;
+
+  search.oninput = event => { if (!event.isComposing) renderChoices(); };
+  search.oncompositionend = renderChoices;
+  search.onkeydown = event => {
+    if(event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) event.preventDefault();
+  };
+  subgroup.onchange = renderChoices;
+  more.onclick = () => {
+    expanded = !expanded;
+    renderChoices();
+  };
   const back = $('question-back');
   const noMochi = $('question-no-mochi');
   const shapeIndex = questions.findIndex(q => q.id === 'mochi');
@@ -111,6 +150,77 @@ export function setupQuestions(questions, generate, reset) {
     for(const tab of navigation.children)tab.classList.toggle('answered',answers.has(tab.dataset.question));
   }
 
+  function updateIngredient(question, id, checked) {
+    const selected = new Set(answers.get(question.id) ?? []);
+    if (checked) selected.add(id);
+    else selected.delete(id);
+    answers.set(question.id, question.options.filter(option=>selected.has(option.value)).map(option=>option.value));
+    updateProgress();
+    renderSelected(question);
+  }
+
+  function renderSelected(question) {
+    const selected = answers.get(question.id) ?? [];
+    selectedPanel.hidden = !selected.length;
+    if (!selected.length) selectedPanel.open = false;
+    selectedCount.textContent = '選択済み（' + selected.length + '）';
+    selectedList.replaceChildren(...question.options.filter(option=>selected.includes(option.value)).map(option=>{
+      const item = document.createElement('li');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = option.label + ' ×';
+      remove.setAttribute('aria-label', option.label + 'を選択解除');
+      remove.onclick = () => {
+        const index = [...selectedList.children].indexOf(item);
+        updateIngredient(question,option.value,false);
+        const checkbox = options.querySelector('input[value="' + CSS.escape(option.value) + '"]');
+        if (checkbox) checkbox.checked = false;
+        const nextItem = selectedList.children[Math.min(index, selectedList.children.length - 1)];
+        (nextItem?.firstElementChild ?? search).focus();
+      };
+      item.append(remove);
+      return item;
+    }));
+  }
+
+  function renderChoices() {
+    const question = questions[index];
+    const selected = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
+    const query = search.value.trim();
+    const filtered = Boolean(query || subgroup.value);
+    const choices = question.multiple
+      ? ingredientChoices(question.options,{query,subgroup:subgroup.value,expanded})
+      : question.options;
+    more.hidden = !question.multiple || filtered || question.options.length <= FEATURED_LIMIT;
+    more.setAttribute('aria-expanded', expanded);
+    more.textContent = expanded ? '定番具材だけを見る' : 'もっと具材を見る（全' + question.options.length + '種類）';
+    $('ingredient-results').textContent = filtered
+      ? (choices.length ? choices.length + '件の具材' : '該当する具材はありません。')
+      : '';
+    options.replaceChildren(...choices.map(option => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = question.multiple ? 'checkbox' : 'radio';
+      input.name = 'answer';
+      input.value = option.value;
+      input.checked = selected.includes(option.value);
+      input.addEventListener('change', () => {
+        if (question.multiple) {
+          updateIngredient(question, option.value, input.checked);
+        } else {
+          answers.set(question.id,[option.value]);
+          if(question.id==='mochi')answers.delete('without-mochi');
+          next.disabled = false;
+          updateProgress();
+        }
+      });
+      label.append(input);
+      if (option.asset) label.append(preview(option.previewAsset ?? option.asset));
+      label.append(document.createTextNode(option.label));
+      return label;
+    }));
+  }
+
   function showQuestion() {
     const question = questions[index];
     const selected = answers.get(question.id) ?? (question.defaultValue === undefined ? [] : [question.defaultValue]);
@@ -137,25 +247,16 @@ export function setupQuestions(questions, generate, reset) {
       return [link];
     }));
     updateProgress();
-    options.replaceChildren(...question.options.map(option => {
-      const label = document.createElement('label');
-      const input = document.createElement('input');
-      input.type = question.multiple ? 'checkbox' : 'radio';
-      input.name = 'answer';
-      input.checked = selected.includes(option.value);
-      input.addEventListener('change', () => {
-        answers.set(question.id, question.multiple
-          ? question.options.filter((_, i) => options.elements[i].checked).map(choice => choice.value)
-          : [option.value]);
-        if(question.id==='mochi')answers.delete('without-mochi');
-        next.disabled = false;
-        updateProgress();
-      });
-      label.append(input);
-      if (option.asset) label.append(preview(option.previewAsset ?? option.asset));
-      label.append(document.createTextNode(option.label));
-      return label;
-    }));
+    expanded = false;
+    search.value = '';
+    selectedPanel.open = false;
+    picker.hidden = !question.multiple;
+    options.classList.toggle('ingredient-options',question.multiple);
+    const categories = new Set(question.options.map(option=>option.asset?.selection?.subcategory ?? 'その他'));
+    subgroup.replaceChildren(new Option('すべて',''), ...[...categories].map(label=>new Option(label,label)));
+    $('ingredient-subcategory-field').hidden = categories.size <= 1;
+    if (question.multiple) renderSelected(question);
+    renderChoices();
     show(form, 'question-title');
   }
 

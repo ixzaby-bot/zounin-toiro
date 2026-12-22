@@ -1,0 +1,37 @@
+.ingredient-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+  align-items: end;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+.ingredient-filters label:first-child { grid-column: 1 / -1; }
+.ingredient-filters:has(#ingredient-subcategory-field:not([hidden])) label:first-child { grid-column: auto; }
+.ingredient-filters label { font-size: .85rem; }
+.ingredient-filters input, .ingredient-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .45rem;
+  background: #fffcf5;
+  font-size: 1rem;
+}
+#selected-ingredients summary { display: list-item; min-height: 44px; padding-block: .7rem; }
+.selected-ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0 0 .5rem;
+  padding: 0;
+  list-style: none;
+}
+.selected-ingredient-list button { min-height: 44px; padding: .4rem .65rem; }
+#ingredient-results:empty { display: none; }
+#ingredient-results { font-size: .85rem; margin: .45rem 0; }
+#ingredient-more { min-height: 44px; margin-top: .5rem; width: 100%; }
+#answer-options.ingredient-options { gap: .35rem; }
+#answer-options.ingredient-options label { min-height: 49px; padding: .3rem .4rem; gap: .35rem; }
+#answer-options.ingredient-options img { width: 2rem; height: 1.8rem; }

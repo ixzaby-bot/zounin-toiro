@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"><link rel="stylesheet" href="css/postcard.css"><link rel="stylesheet" href="css/diagnosis.css"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"><link rel="stylesheet" href="css/postcard.css"><link rel="stylesheet" href="css/diagnosis.css"><link rel="stylesheet" href="css/ingredient-picker.css"></head>
 <body><!-- pages-test-version --><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなのお雑煮ジェネレーター！</p></header>
 <main id="title-screen">
   <div class="title-background" aria-hidden="true"></div>
@@ -24,7 +24,19 @@
     <nav id="question-navigation" class="flow-actions" aria-label="具材のジャンル"></nav>
     <h1 id="question-title" tabindex="-1"></h1>
     <p id="question-hint"></p>
+    <div id="ingredient-picker" hidden>
+      <div class="ingredient-filters">
+        <label>具材を検索<input id="ingredient-search" type="search" placeholder="例：にんじん" autocomplete="off" aria-controls="answer-options"></label>
+        <label id="ingredient-subcategory-field">小分類<select id="ingredient-subcategory" aria-controls="answer-options"></select></label>
+      </div>
+      <details id="selected-ingredients">
+        <summary id="selected-ingredient-count">選択済み（0）</summary>
+        <ul id="selected-ingredient-list" class="selected-ingredient-list"></ul>
+      </details>
+      <p id="ingredient-results" role="status"></p>
+    </div>
     <fieldset class="picture-options" id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
+    <button id="ingredient-more" type="button" aria-controls="answer-options" aria-expanded="false" hidden>もっと具材を見る</button>
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
       <button id="question-next" class="primary" type="submit">次の質問</button>
