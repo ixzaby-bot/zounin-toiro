@@ -109,26 +109,24 @@ export function renderDiagnosis(panel, results, config) {
   const message=config.messages.find(entry=>percent>=entry.min)?.text.replace('{prefecture}',prefecture);
   const reference=insufficient || limitedPerfect;
   panel.append(h('p',reference ? config.insufficientMessage : message,'diagnosis-headline'));
-  if (reference) panel.append(h('p','参考候補：'+recipe.prefecture+'「'+recipe.name+'」'));
-  else panel.append(h('p',recipe.prefecture+'「'+recipe.name+'」 · 一致度 '+percent+'％','diagnosis-score'));
   if (best.tied) panel.append(h('p','同率の地域があります。'));
   if (best.matches.length) panel.append(h('p','一致・類似した特徴：'+best.matches.join('、')));
-  const details=h('details','');
-  details.append(h('summary','似ている地域・出典'));
-  const list=h('ol','');
+  const list=h('ol','','diagnosis-candidates');
+  list.setAttribute('aria-label','似ている地域と参考サイト');
   for (const item of results) {
     const row=h('li','');
     const {recipe}=item;
-    const score=item.insufficient || item.limitedPerfect ? '参考' : item.percent+'％';
-    row.append(h('span',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture+' · '+score),
-      h('span',recipe.name,'diagnosis-dish'));
+    const score=item.insufficient || item.limitedPerfect ? '参考' : '一致度 '+item.percent+'％';
+    const heading=h('div','','diagnosis-candidate-heading');
+    heading.append(h('strong',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture),
+      h('span',score,'diagnosis-score'));
+    row.append(heading,h('span',recipe.name,'diagnosis-dish'));
     if (/^https?:\/\//i.test(recipe.sourceUrl)) {
-      const link=h('a',recipe.sourceName || '出典を確認');
+      const link=h('a','出典：'+(recipe.sourceName || '参考サイト'));
       Object.assign(link,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
       row.append(link);
     }
     list.append(row);
   }
-  details.append(list);
-  panel.append(details,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));
+  panel.append(list,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));
 }

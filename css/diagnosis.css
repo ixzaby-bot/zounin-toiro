@@ -14,8 +14,15 @@
   font-weight: bold;
   line-height: 1.35;
 }
-#diagnosis .diagnosis-score { font-weight: bold; }
-#diagnosis summary { padding-block: .6rem; min-height: 44px; width: fit-content; }
+#diagnosis .diagnosis-candidate-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem .6rem;
+}
+#diagnosis .diagnosis-score { font-weight: bold; color: var(--red); }
+#diagnosis li:first-child { border-top: 1px solid var(--line); }
 #diagnosis ol { padding: 0; margin: 0 0 .6rem; list-style: none; }
 #diagnosis li { padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
 #diagnosis .diagnosis-dish { display: block; }
