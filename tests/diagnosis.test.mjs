@@ -76,3 +76,22 @@ test('region ranking deduplicates recipes and displays ties and weak original co
     ['vegetables',['lotus_root','napa_cabbage']],['finish',['shichimi']]]);
   assert.ok(rankRecipes(unusual,survey,config)[0].percent<40);
 });
+
+test('shared illustrations preserve regional food identities and score each choice once', () => {
+  const dish=newBowl([
+    ['mushrooms',['shiitake_normal','shiitake_sliced']],
+    ['seafood',['salmon','salmon_small']]
+  ]);
+  const dried=foodId('干ししいたけ'), fresh=foodId('しいたけ'), salted=foodId('塩鮭');
+  const original={...kyoto,ingredients:[dried,salted]};
+  const doubled={...original,ingredients:[dried,fresh,salted,foodId('鮭')]};
+  assert.equal(match(dish,original).percent,100);
+  assert.deepEqual(match(dish,original).matches,['干ししいたけ（しいたけと比較）','塩鮭（鮭と比較）']);
+  assert.equal(match(dish,doubled).percent,100);
+  assert.equal(match(dish,doubled).matches.length,2);
+  assert.ok(survey.recipes.find(recipe=>recipe.prefecture==='新潟県').ingredients.includes(salted));
+  assert.equal(config.ingredientImageReuse[dried].imageAssetId,'shiitake_normal');
+  const recolored=structuredClone(config);
+  recolored.ingredientImageReuse[dried].imageAssetId='future_recolored_shiitake';
+  assert.equal(match(dish,original,recolored).percent,100);
+});

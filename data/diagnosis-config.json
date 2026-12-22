@@ -136,5 +136,17 @@
       "text": "前代未聞のオリジナル雑煮！"
     }
   ],
-  "insufficientMessage": "判定材料が少ないため参考結果です"
+  "insufficientMessage": "判定材料が少ないため参考結果です",
+  "ingredientImageReuse": {
+    "F-becfe2fbd7": {
+      "imageAssetId": "shiitake_normal",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-0665472537"
+    },
+    "F-76a16d382a": {
+      "imageAssetId": "salmon",
+      "appearance": "reuse",
+      "comparisonFoodId": "game-salmon"
+    }
+  }
 }

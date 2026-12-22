@@ -41,17 +41,26 @@ export function compareRecipe(dish, recipe, config, foods) {
       value: config.weights[key] * ratio
     });
   }
-  const candidates = new Set(recipe.ingredients.filter(id=>dish.comparableFoods.has(id)));
+  // Recipe IDs preserve the source record. Only the comparison set merges
+  // ingredients covered by an explicitly shared question option.
+  const candidates = new Map();
+  for (const sourceId of recipe.ingredients) {
+    const id = config.ingredientImageReuse?.[sourceId]?.comparisonFoodId ?? sourceId;
+    if (!dish.comparableFoods.has(id)) continue;
+    if (!candidates.has(id) || sourceId === id) candidates.set(id, sourceId);
+  }
   // A recipe consisting entirely of unavailable or skipped foods cannot score this section.
   if (dish.comparableFoods.size && (candidates.size || !recipe.ingredients.length)) {
-    const union = new Set([...candidates, ...dish.ingredients]);
+    const union = new Set([...candidates.keys(), ...dish.ingredients]);
     let intersectionWeight = 0, unionWeight = 0;
     for (const id of union) {
       const weight = config.foodWeights[id] ?? 1;
       unionWeight += weight;
       if (!candidates.has(id) || !dish.ingredients.has(id)) continue;
       intersectionWeight += weight;
-      matches.push({text: foods[id] ?? id, value: weight});
+      const sourceId = candidates.get(id);
+      const text = sourceId === id ? foods[id] ?? id : foods[sourceId] + '（' + (foods[id] ?? id) + 'と比較）';
+      matches.push({text, value: weight});
     }
     add('ingredients', unionWeight ? intersectionWeight / unionWeight : 1, Math.max(1, candidates.size));
   }
