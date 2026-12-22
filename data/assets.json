@@ -2220,6 +2220,978 @@
         }
       },
       "thumbnail": "assets/thumbs/maitake.png"
+    },
+    {
+      "id": "katsuobushi",
+      "name": "かつお節",
+      "category": "garnish",
+      "path": "assets/ingredients/katsuobushi.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        19,
+        68,
+        389,
+        314
+      ],
+      "crop": [
+        0,
+        0,
+        389,
+        314
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 116,
+        "height": 93.635
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.02,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 1,
+        "priority": 55,
+        "region": "food",
+        "anchor": [
+          0.12,
+          -0.13
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/katsuobushi.png"
+    },
+    {
+      "id": "seri",
+      "name": "せり",
+      "category": "ingredient",
+      "path": "assets/ingredients/seri.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        436,
+        50,
+        375,
+        333
+      ],
+      "crop": [
+        0,
+        0,
+        375,
+        333
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 150,
+        "height": 133.2
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          -0.36,
+          -0.13
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/seri.png"
+    },
+    {
+      "id": "koya_dofu",
+      "name": "高野豆腐",
+      "category": "ingredient",
+      "path": "assets/ingredients/koya_dofu.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        850,
+        58,
+        377,
+        331
+      ],
+      "crop": [
+        0,
+        0,
+        377,
+        331
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 158,
+        "height": 138.721
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          0.36,
+          0.11
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/koya_dofu.png"
+    },
+    {
+      "id": "buri",
+      "name": "ぶり",
+      "category": "ingredient",
+      "path": "assets/ingredients/buri.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        25,
+        484,
+        382,
+        272
+      ],
+      "crop": [
+        0,
+        0,
+        382,
+        272
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 185,
+        "height": 131.728
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 37,
+        "region": "food",
+        "anchor": [
+          0.4,
+          -0.16
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/buri.png"
+    },
+    {
+      "id": "katsuona",
+      "name": "かつお菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/katsuona.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        430,
+        453,
+        388,
+        331
+      ],
+      "crop": [
+        0,
+        0,
+        388,
+        331
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 161,
+        "height": 137.348
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          -0.31,
+          -0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/katsuona.png"
+    },
+    {
+      "id": "ikura",
+      "name": "いくら",
+      "category": "ingredient",
+      "path": "assets/ingredients/ikura.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        838,
+        472,
+        402,
+        308
+      ],
+      "crop": [
+        0,
+        0,
+        402,
+        308
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 113,
+        "height": 86.577
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          0.33,
+          0.13
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/ikura.png"
+    },
+    {
+      "id": "enoki",
+      "name": "えのき",
+      "category": "ingredient",
+      "path": "assets/ingredients/enoki.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        14,
+        866,
+        388,
+        342
+      ],
+      "crop": [
+        0,
+        0,
+        388,
+        342
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 162,
+        "height": 142.794
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "mushroom",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          -0.37,
+          -0.22
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/enoki.png"
+    },
+    {
+      "id": "konnyaku",
+      "name": "こんにゃく",
+      "category": "ingredient",
+      "path": "assets/ingredients/konnyaku.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        435,
+        879,
+        377,
+        319
+      ],
+      "crop": [
+        0,
+        0,
+        377,
+        319
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 155,
+        "height": 131.154
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.36,
+          0.2
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/konnyaku.png"
+    },
+    {
+      "id": "tofu",
+      "name": "豆腐",
+      "category": "ingredient",
+      "path": "assets/ingredients/tofu.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_02.png",
+      "sourceRect": [
+        834,
+        867,
+        409,
+        350
+      ],
+      "crop": [
+        0,
+        0,
+        409,
+        350
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 165,
+        "height": 141.198
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          -0.33,
+          0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/tofu.png"
+    },
+    {
+      "id": "warabi",
+      "name": "わらび",
+      "category": "ingredient",
+      "path": "assets/ingredients/warabi.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        24,
+        46,
+        394,
+        361
+      ],
+      "crop": [
+        0,
+        0,
+        394,
+        361
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 162,
+        "height": 148.431
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "mushrooms",
+      "placement": {
+        "scale": 1,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          -0.37,
+          -0.2
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/warabi.png"
+    },
+    {
+      "id": "shungiku",
+      "name": "春菊",
+      "category": "ingredient",
+      "path": "assets/ingredients/shungiku.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        428,
+        51,
+        395,
+        352
+      ],
+      "crop": [
+        0,
+        0,
+        395,
+        352
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 162,
+        "height": 144.365
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          -0.35,
+          -0.18
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/shungiku.png"
+    },
+    {
+      "id": "soybean_sprouts",
+      "name": "大豆もやし",
+      "category": "ingredient",
+      "path": "assets/ingredients/soybean_sprouts.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        828,
+        53,
+        417,
+        345
+      ],
+      "crop": [
+        0,
+        0,
+        417,
+        345
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 164,
+        "height": 135.683
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          0.35,
+          -0.1
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/soybean_sprouts.png"
+    },
+    {
+      "id": "kombu",
+      "name": "昆布",
+      "category": "ingredient",
+      "path": "assets/ingredients/kombu.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        10,
+        459,
+        405,
+        351
+      ],
+      "crop": [
+        0,
+        0,
+        405,
+        351
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 155,
+        "height": 134.333
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.36,
+          0.17
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/kombu.png"
+    },
+    {
+      "id": "karashi",
+      "name": "からし",
+      "category": "garnish",
+      "path": "assets/ingredients/karashi.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        472,
+        494,
+        294,
+        270
+      ],
+      "crop": [
+        0,
+        0,
+        294,
+        270
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 83,
+        "height": 76.224
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.02,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 1,
+        "priority": 55,
+        "region": "food",
+        "anchor": [
+          -0.16,
+          0.14
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/karashi.png"
+    },
+    {
+      "id": "iwa_nori",
+      "name": "岩のり",
+      "category": "garnish",
+      "path": "assets/ingredients/iwa_nori.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        832,
+        468,
+        412,
+        315
+      ],
+      "crop": [
+        0,
+        0,
+        412,
+        315
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 108,
+        "height": 82.573
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.02,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 1,
+        "priority": 54,
+        "region": "food",
+        "anchor": [
+          0.22,
+          -0.11
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/iwa_nori.png"
+    },
+    {
+      "id": "kabocha",
+      "name": "かぼちゃ",
+      "category": "ingredient",
+      "path": "assets/ingredients/kabocha.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        7,
+        864,
+        414,
+        357
+      ],
+      "crop": [
+        0,
+        0,
+        414,
+        357
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 170,
+        "height": 146.594
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 44,
+        "region": "food",
+        "anchor": [
+          -0.34,
+          0.16
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/kabocha.png"
+    },
+    {
+      "id": "bamboo_shoot",
+      "name": "たけのこ",
+      "category": "ingredient",
+      "path": "assets/ingredients/bamboo_shoot.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        426,
+        856,
+        390,
+        367
+      ],
+      "crop": [
+        0,
+        0,
+        390,
+        367
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 166,
+        "height": 156.21
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.32,
+          0.16
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/bamboo_shoot.png"
+    },
+    {
+      "id": "azuki",
+      "name": "小豆",
+      "category": "ingredient",
+      "path": "assets/ingredients/azuki.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_03_v02.png",
+      "sourceRect": [
+        835,
+        886,
+        410,
+        318
+      ],
+      "crop": [
+        0,
+        0,
+        410,
+        318
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 135,
+        "height": 104.707
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          0.33,
+          0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/azuki.png"
     }
   ],
   "defaultBowl": "bowl_aka"

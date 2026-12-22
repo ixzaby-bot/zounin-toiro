@@ -49,7 +49,25 @@
       "maitake": "F-4fb538ea26",
       "salmon": "game-salmon",
       "salmon_small": "game-salmon",
-      "shichimi": "game-shichimi"
+      "shichimi": "game-shichimi",
+      "katsuobushi": "F-e77941de14",
+      "seri": "F-c142b78ce7",
+      "koya_dofu": "F-5198b0d085",
+      "buri": "F-0dc0e074c6",
+      "katsuona": "F-d853fd1cbf",
+      "ikura": "F-fdf2c44a8a",
+      "enoki": "F-753057576e",
+      "konnyaku": "F-38ac2b6808",
+      "tofu": "F-4fc10d8f39",
+      "warabi": "F-b2ef39d8ec",
+      "shungiku": "F-40b978dd32",
+      "soybean_sprouts": "F-afa6abf3fe",
+      "kombu": "F-875a932553",
+      "karashi": "F-adb8659549",
+      "iwa_nori": "F-bd9b509b81",
+      "kabocha": "F-80997f9b9b",
+      "bamboo_shoot": "F-cf097ec982",
+      "azuki": "F-4744856d73"
     }
   },
   "partial": {
