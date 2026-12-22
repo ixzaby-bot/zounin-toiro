@@ -3192,6 +3192,978 @@
         }
       },
       "thumbnail": "assets/thumbs/azuki.png"
+    },
+    {
+      "id": "naruto",
+      "name": "なると",
+      "category": "ingredient",
+      "path": "assets/ingredients/naruto.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        23,
+        54,
+        388,
+        362
+      ],
+      "crop": [
+        0,
+        0,
+        388,
+        362
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 152,
+        "height": 141.814
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.29,
+          0.2
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/naruto.png"
+    },
+    {
+      "id": "datemaki",
+      "name": "伊達巻",
+      "category": "ingredient",
+      "path": "assets/ingredients/datemaki.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        418,
+        53,
+        404,
+        362
+      ],
+      "crop": [
+        0,
+        0,
+        404,
+        362
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 159,
+        "height": 142.47
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "other",
+      "placement": {
+        "scale": 1,
+        "priority": 45,
+        "region": "food",
+        "anchor": [
+          0.4,
+          0.17
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/datemaki.png"
+    },
+    {
+      "id": "thin_omelet",
+      "name": "薄焼き卵",
+      "category": "garnish",
+      "path": "assets/ingredients/thin_omelet.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        830,
+        84,
+        412,
+        309
+      ],
+      "crop": [
+        0,
+        0,
+        412,
+        309
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 123,
+        "height": 92.25
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.02,
+      "foodGroup": "finish",
+      "placement": {
+        "scale": 1,
+        "priority": 55,
+        "region": "food",
+        "anchor": [
+          -0.16,
+          0.1
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.075
+        }
+      },
+      "thumbnail": "assets/thumbs/thin_omelet.png"
+    },
+    {
+      "id": "red_snow_crab",
+      "name": "紅ずわいがに",
+      "category": "ingredient",
+      "path": "assets/ingredients/red_snow_crab.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        21,
+        466,
+        386,
+        341
+      ],
+      "crop": [
+        0,
+        0,
+        386,
+        341
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 184,
+        "height": 162.549
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 38,
+        "region": "food",
+        "anchor": [
+          -0.41,
+          -0.1
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/red_snow_crab.png"
+    },
+    {
+      "id": "kuruma_prawn",
+      "name": "車えび",
+      "category": "ingredient",
+      "path": "assets/ingredients/kuruma_prawn.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        418,
+        438,
+        406,
+        377
+      ],
+      "crop": [
+        0,
+        0,
+        406,
+        377
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 190,
+        "height": 176.429
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 38,
+        "region": "food",
+        "anchor": [
+          0.42,
+          -0.19
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/kuruma_prawn.png"
+    },
+    {
+      "id": "sweet_shrimp",
+      "name": "甘えび",
+      "category": "ingredient",
+      "path": "assets/ingredients/sweet_shrimp.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        837,
+        457,
+        398,
+        344
+      ],
+      "crop": [
+        0,
+        0,
+        398,
+        344
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 161,
+        "height": 139.156
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          -0.33,
+          0.17
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/sweet_shrimp.png"
+    },
+    {
+      "id": "hamaguri",
+      "name": "はまぐり",
+      "category": "ingredient",
+      "path": "assets/ingredients/hamaguri.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        22,
+        854,
+        389,
+        369
+      ],
+      "crop": [
+        0,
+        0,
+        389,
+        369
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 177,
+        "height": 167.9
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          -0.35,
+          -0.19
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/hamaguri.png"
+    },
+    {
+      "id": "grilled_conger",
+      "name": "焼穴子",
+      "category": "ingredient",
+      "path": "assets/ingredients/grilled_conger.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        417,
+        872,
+        411,
+        344
+      ],
+      "crop": [
+        0,
+        0,
+        411,
+        344
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 180,
+        "height": 150.657
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 39,
+        "region": "food",
+        "anchor": [
+          0.39,
+          0.02
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/grilled_conger.png"
+    },
+    {
+      "id": "white_fish",
+      "name": "白身魚",
+      "category": "ingredient",
+      "path": "assets/ingredients/white_fish.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_04.png",
+      "sourceRect": [
+        831,
+        913,
+        407,
+        274
+      ],
+      "crop": [
+        0,
+        0,
+        407,
+        274
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 177,
+        "height": 119.16
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 39,
+        "region": "food",
+        "anchor": [
+          0.42,
+          -0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/white_fish.png"
+    },
+    {
+      "id": "gokko",
+      "name": "ごっこ",
+      "category": "ingredient",
+      "path": "assets/ingredients/gokko.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        39,
+        88,
+        366,
+        279
+      ],
+      "crop": [
+        0,
+        0,
+        366,
+        279
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 175,
+        "height": 133.402
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 39,
+        "region": "food",
+        "anchor": [
+          -0.39,
+          -0.16
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/gokko.png"
+    },
+    {
+      "id": "gokko_roe",
+      "name": "ごっこの卵",
+      "category": "ingredient",
+      "path": "assets/ingredients/gokko_roe.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        464,
+        94,
+        322,
+        255
+      ],
+      "crop": [
+        0,
+        0,
+        322,
+        255
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 107,
+        "height": 84.736
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 48,
+        "region": "food",
+        "anchor": [
+          0.38,
+          0.18
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/gokko_roe.png"
+    },
+    {
+      "id": "hoya",
+      "name": "ほや",
+      "category": "ingredient",
+      "path": "assets/ingredients/hoya.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        836,
+        84,
+        372,
+        290
+      ],
+      "crop": [
+        0,
+        0,
+        372,
+        290
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 155,
+        "height": 120.833
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 43,
+        "region": "food",
+        "anchor": [
+          0.41,
+          -0.17
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/hoya.png"
+    },
+    {
+      "id": "kawahagi",
+      "name": "カワハギ",
+      "category": "ingredient",
+      "path": "assets/ingredients/kawahagi.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        31,
+        489,
+        374,
+        269
+      ],
+      "crop": [
+        0,
+        0,
+        374,
+        269
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 170,
+        "height": 122.273
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 39,
+        "region": "food",
+        "anchor": [
+          -0.38,
+          0.05
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/kawahagi.png"
+    },
+    {
+      "id": "jakoten",
+      "name": "じゃこ天",
+      "category": "ingredient",
+      "path": "assets/ingredients/jakoten.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        425,
+        469,
+        394,
+        307
+      ],
+      "crop": [
+        0,
+        0,
+        394,
+        307
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 160,
+        "height": 124.67
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 43,
+        "region": "food",
+        "anchor": [
+          0.37,
+          0.13
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/jakoten.png"
+    },
+    {
+      "id": "black_surimi",
+      "name": "黒すり身",
+      "category": "ingredient",
+      "path": "assets/ingredients/black_surimi.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        844,
+        468,
+        379,
+        301
+      ],
+      "crop": [
+        0,
+        0,
+        379,
+        301
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 158,
+        "height": 125.483
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "protein",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "seafood",
+      "placement": {
+        "scale": 1,
+        "priority": 42,
+        "region": "food",
+        "anchor": [
+          0.38,
+          -0.18
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/black_surimi.png"
+    },
+    {
+      "id": "imogara",
+      "name": "いもがら",
+      "category": "ingredient",
+      "path": "assets/ingredients/imogara.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        27,
+        877,
+        383,
+        302
+      ],
+      "crop": [
+        0,
+        0,
+        383,
+        302
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 158,
+        "height": 124.585
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "root",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 46,
+        "region": "food",
+        "anchor": [
+          -0.39,
+          0.17
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.21
+        }
+      },
+      "thumbnail": "assets/thumbs/imogara.png"
+    },
+    {
+      "id": "mochina",
+      "name": "もち菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/mochina.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        431,
+        876,
+        366,
+        293
+      ],
+      "crop": [
+        0,
+        0,
+        366,
+        293
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 159,
+        "height": 127.287
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          -0.32,
+          -0.16
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/mochina.png"
+    },
+    {
+      "id": "hiroshimana",
+      "name": "広島菜",
+      "category": "ingredient",
+      "path": "assets/ingredients/hiroshimana.png",
+      "sourcePath": "assets/incoming_assets/ingredient_sheet_05.png",
+      "sourceRect": [
+        836,
+        858,
+        393,
+        325
+      ],
+      "crop": [
+        0,
+        0,
+        393,
+        325
+      ],
+      "position": {
+        "x": 512,
+        "y": 525
+      },
+      "size": {
+        "width": 163,
+        "height": 134.796
+      },
+      "rotation": 0,
+      "order": 40,
+      "region": "food",
+      "defaultCount": 1,
+      "priority": 10,
+      "role": "leaf",
+      "clip": true,
+      "opacity": 1,
+      "immersion": 0.06,
+      "foodGroup": "vegetables",
+      "placement": {
+        "scale": 1,
+        "priority": 49,
+        "region": "food",
+        "anchor": [
+          0.33,
+          -0.12
+        ],
+        "rotation": [
+          -14,
+          14
+        ],
+        "shadow": {
+          "opacity": 0.12
+        }
+      },
+      "thumbnail": "assets/thumbs/hiroshimana.png"
     }
   ],
   "defaultBowl": "bowl_aka"
