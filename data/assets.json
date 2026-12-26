@@ -1835,6 +1835,13 @@
         451
       ],
       "bowlGeometry": {
+        "innerRim": {
+          "start": [28, 157],
+          "curves": [
+            [28, 222, 128, 278, 251, 278],
+            [374, 278, 474, 222, 474, 157]
+          ]
+        },
         "regions": {
           "soup": {
             "type": "bezier",
@@ -1844,7 +1851,7 @@
             "ry": 126,
             "rotation": 0,
             "top": 1.23,
-            "bottom": 0.78
+            "bottom": 1.04
           },
           "food": {
             "type": "ellipse",

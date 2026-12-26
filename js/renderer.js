@@ -33,6 +33,7 @@ export class Renderer{
   const ctx=this.ctx;ctx.clearRect(0,0,1024,1024);
   if(!debug.transparentBackground){ctx.fillStyle='#f7f2e7';ctx.fillRect(0,0,1024,1024);}
   let hasBowl=false;
+  let innerRim;
   const assets=new Map(catalog.assets.map(asset=>[asset.id,asset]));
   const foreground=[];
   const drawing=debug.editing?items.filter(item=>{
@@ -76,10 +77,25 @@ export class Renderer{
      lc.fillStyle=gradient;lc.fillRect(-item.width/2,item.height*.14,item.width,item.height*.36);
     }
    }
-   lc.restore();ctx.save();ctx.globalAlpha=item.opacity;
+   lc.restore();
+   ctx.save();ctx.globalAlpha=item.opacity;
+   if(innerRim&&(isFood(a)||a.category==='soup'))ctx.clip(innerRim);
    if(state.soup&&item.shadow?.opacity)this.foodShadow(ctx,item,catalog.regions.soup);
    ctx.drawImage(this.layer,0,0);ctx.restore();
    if(a.category==='bowl'){
+    const rim=a.bowlGeometry?.innerRim;
+    if(rim){
+     // Follow the inside of the front lip, leaving the top open for tall food.
+     const path=new Path2D();
+     path.moveTo(...rim.start);
+     for(const curve of rim.curves)path.bezierCurveTo(...curve);
+     path.lineTo(rim.curves.at(-1)[4],-img.naturalHeight);
+     path.lineTo(rim.start[0],-img.naturalHeight);
+     path.closePath();
+     ctx.save();this.transform(ctx,item);ctx.translate(-item.width/2,-item.height/2);
+     ctx.scale(item.width/img.naturalWidth,item.height/img.naturalHeight);
+     innerRim=new Path2D();innerRim.addPath(path,ctx.getTransform());ctx.restore();
+    }
     const bc=this.bowlSnapshot.getContext('2d');bc.clearRect(0,0,1024,1024);bc.drawImage(this.canvas,0,0);hasBowl=true;
    }
   }

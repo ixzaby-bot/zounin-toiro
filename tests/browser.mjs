@@ -81,6 +81,21 @@ try {
   edgeRenderer.draw(catalog,images,edgeItems,baseState);
   const final=edgeCanvas.getContext('2d').getImageData(36,660,108,150).data;
   if(!final.some((v,i)=>i%4===0&&v!==247))throw Error('Bowl front erases food outside the silhouette');
-  results.push('PASS：お椀外の具材表示と前面の遮蔽範囲');
+  const nearSide={...baseState,bowl:'bowl_shu_urushi'};
+  const bowlOnly=makeLayout(catalog,nearSide).filter(i=>i.assetId.startsWith('bowl_'));
+  const withSoup=makeLayout(catalog,nearSide).filter(i=>i.assetId.startsWith('bowl_')||i.assetId===nearSide.soup);
+  const pixel=(x,y)=>edgeCanvas.getContext('2d').getImageData(x,y,1,1).data.join(',');
+  edgeRenderer.draw(catalog,images,bowlOnly,nearSide);
+  const interior=pixel(550,620),lip=pixel(550,636);
+  edgeRenderer.draw(catalog,images,withSoup,nearSide);
+  if(pixel(550,620)===interior||pixel(550,636)!==lip)throw Error('Soup must fill the front gap without covering the lip');
+  const nearSideItems=makeLayout(catalog,nearSide,{'chicken:0':{x:940,y:585}});
+  edgeRenderer.draw(catalog,images,nearSideItems,nearSide,{editing:true});
+  const outside=()=>edgeCanvas.getContext('2d').getImageData(930,550,70,100).data
+    .some((value,i)=>i%4===0&&value!==247);
+  if(!outside())throw Error('Lacquer bowl editing preview should show food outside the rim');
+  edgeRenderer.draw(catalog,images,nearSideItems,nearSide);
+  if(outside())throw Error('Food spills beyond the lacquer bowl side');
+  results.push('PASS：お椀外の具材表示と前面・朱漆椀側面の遮蔽範囲');
   output.textContent=results.join('\n');
 } catch(error){output.textContent='FAIL: '+error.message;}

@@ -56,6 +56,7 @@ export function validateCatalog(c){
    if(geometry.soupPosition!==undefined){
     for(const key of ['x','y'])range(geometry.soupPosition?.[key],-2048,2048,key);
    }
+   if(geometry.innerRim!==undefined)validateFrontMask(geometry.innerRim);
    if(geometry.frontMask!==undefined)validateFrontMask(geometry.frontMask);
   }
   if(a.cooking!==undefined&&(a.category!=='mochi'||!['grilled','plain'].includes(a.cooking)))throw Error('餅の調理方法が不正です');
