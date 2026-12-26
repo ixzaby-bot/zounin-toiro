@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {makeLayout} from '../js/layout.js';
-import {captureSample,validateSample,resumeSample} from '../js/plating-samples.js';
+import {captureSample,validateSample,resumeSample,sampleFiles} from '../js/plating-samples.js';
 import {samplePresets,sampleState} from '../js/sample-presets.js';
 import {makeZip} from '../js/sample-zip.js';
 const catalog=JSON.parse(readFileSync(new URL('../data/assets.json',import.meta.url)));
@@ -58,4 +58,31 @@ test('resume preset 04 with current lacquer rim and original auto/manual positio
  }
  assert.equal(geometry(manual.catalog).regions.soup.bottom,.78);
  assert.deepEqual(resumeSample(draft,catalog),draft);
+});
+
+test('export legacy samples 01–03 with corrected PNGs and matching JSON without changing saved records',async()=>{
+ const old=structuredClone(catalog);
+ const geometry=c=>c.assets.find(a=>a.id==='bowl_shu_urushi').bowlGeometry;
+ delete geometry(old).innerRim;
+ geometry(old).regions.soup.bottom=.78;
+ const rendered=[];
+ for(const preset of samplePresets.slice(0,3)){
+  const state=sampleState(preset,old);
+  const auto=captureSample(old,state,makeLayout(old,state));
+  const manual=captureSample(old,state,makeLayout(old,state,{[preset.foods[0]+':0']:{x:630,y:521}}));
+  const saved={sample:{preset,auto,manual},auto:new Blob(['auto']),manual:new Blob(['manual'])};
+  const files=await sampleFiles(saved,catalog,async step=>{
+   rendered.push(step);
+   return new Blob([JSON.stringify(step)]);
+  });
+  const json=JSON.parse(await files[2][1].text());
+  for(const [i,key] of ['auto','manual'].entries()){
+   assert.deepEqual(json[key].catalog,catalog);
+   assert.deepEqual(json[key].overrides,saved.sample[key].overrides);
+   if(preset.id==='02')assert.deepEqual(JSON.parse(await files[i][1].text()),json[key]);
+   else assert.equal(files[i][1],saved[key]);
+   assert.equal(geometry(saved.sample[key].catalog).regions.soup.bottom,.78);
+  }
+ }
+ assert.equal(rendered.length,2);
 });

@@ -38,6 +38,22 @@ export function resumeSample(sample,catalog){
  return draft;
 }
 
+// Rebuild only images whose active bowl was migrated. Keep the original
+// blobs for unaffected bowls and serialize the same settings used to render.
+export async function sampleFiles(saved,catalog,renderPng){
+ const sample=resumeSample(saved.sample,catalog);
+ const prefix='sample_'+sample.preset.id;
+ const files=[];
+ for(const key of ['auto','manual']){
+  const step=sample[key];
+  const rim=settings=>settings.catalog.assets.find(a=>a.id===step.state.bowl)?.bowlGeometry?.innerRim;
+  const changed=!rim(saved.sample[key])&&rim(step);
+  files.push([prefix+'_'+key+'.png',changed?await renderPng(step):saved[key]]);
+ }
+ files.push([prefix+'.json',new Blob([JSON.stringify(sample,null,2)],{type:'application/json'})]);
+ return files;
+}
+
 function database(){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open('zounin-toiro-plating-samples',1);
@@ -148,9 +164,7 @@ export async function setupSamples({catalog,show,snapshot,render,download,editin
   for(const id of ids){
    const saved=records.get(id)?.saved;
    if(!saved)continue;
-   const prefix='sample_'+id;
-   files.push([prefix+'_auto.png',saved.auto],[prefix+'_manual.png',saved.manual],
-    [prefix+'.json',new Blob([JSON.stringify(saved.sample,null,2)],{type:'application/json'})]);
+   files.push(...await sampleFiles(saved,catalog,step=>render(step).then(png)));
   }
   download(await makeZip(files),filename);
   status.textContent=files.length/3+'件のお手本をZIPに出力しました。';
