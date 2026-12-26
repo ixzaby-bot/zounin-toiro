@@ -7,6 +7,7 @@ import {setupDebug} from './debug.js';
 import {resolveQuestions,setupQuestions} from './questions.js';
 import {diagnosisAnswers,rankRecipes,renderDiagnosis} from './diagnosis.js';
 import {setupPostcard} from './postcard.js';
+import {captureSample,setupSamples} from './plating-samples.js';
 const $=id=>document.getElementById(id);
 const startupControls=[...$('workspace').querySelectorAll('button,input,select')];
 for(const el of startupControls)el.disabled=true;
@@ -21,7 +22,8 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   this.renderer.draw(this.catalog,this.images,this.items,this.state,
     plating.active()?{selected:plating.selection(),editing:true,liftSelection:plating.liftSelection()}:this.debugOptions?.());
  },
- previewPlating(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.draw();},
+ persistSample(){samples?.persist(true);},
+ previewPlating(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.draw();samples?.persist();},
  async refresh(message){
   const {catalog,images}=this;
   const items=this.items=makeLayout(catalog,this.state,this.overrides);
@@ -98,6 +100,7 @@ function setEditor(open){
 
 const plating=setupPlatingEditor(app);
 let questionFlow;
+let samples;
 let diagnosisData;
 let diagnosisRevision=0;
 const diagnosisPanel=$('diagnosis');
@@ -110,6 +113,7 @@ $('edit-plating').onclick=()=>{
 };
 
 function resetBowl(){
+  samples?.leave();
   sceneRevision++;
   setEditor(false);
   app.items=[];
@@ -196,21 +200,24 @@ async function readData(path){
 
 const initialImages=new Map();
 let editorReady=false;
-async function generate(state,answers){
-  const catalog=structuredClone(app.initialCatalog);
-  validateSettings({format:'zounin-toiro/0.3',catalog,state,overrides:{}});
-  const items=makeLayout(catalog,state);
+async function generate(state,answers,settings){
+  if(answers)samples?.leave();
+  const catalog=structuredClone(settings?.catalog??app.initialCatalog);
+  const overrides=structuredClone(settings?.overrides??{});
+  validateSettings({format:'zounin-toiro/0.3',catalog,state,overrides});
+  const items=makeLayout(catalog,state,overrides);
   sceneRevision++;
-  await loadImages(catalog,requiredImages(items,catalog),initialImages);
-  const missing=app.missingAssets(items,catalog,initialImages);
+  if(!settings)await loadImages(catalog,requiredImages(items,catalog),initialImages);
+  const sceneImages=settings?await loadImages(catalog,requiredImages(items,catalog)).then(result=>result.images):initialImages;
+  const missing=app.missingAssets(items,catalog,sceneImages);
   if(missing.length){
     throw Error(`読み込めない素材があります（${missing.join('、')}）。`);
   }
 
   app.catalog=catalog;
-  app.images=initialImages;
+  app.images=sceneImages;
   app.state=state;
-  app.overrides={};
+  app.overrides=overrides;
   if(!editorReady){
     for(const el of startupControls)el.disabled=false;
     setupDebug(app);
@@ -225,6 +232,7 @@ async function generate(state,answers){
   app.status('');
   const revision=++diagnosisRevision;
   diagnosisPanel.hidden=true;
+  if(!answers)return;
   void diagnosisData.then(data=>{
     if(revision!==diagnosisRevision)return;
     if(!data){renderDiagnosis(diagnosisPanel,[]);return;}
@@ -249,6 +257,29 @@ async function start(){
     $('adjust-ingredients').addEventListener('click',()=>setEditor(false));
     $('begin').disabled=false;
     $('title-status').textContent='';
+    if(new URLSearchParams(location.search).get('debug')==='1'){
+      void setupSamples({
+        catalog:app.initialCatalog,
+        show:async settings=>{
+          await generate(structuredClone(settings.state),null,settings);
+          for(const id of ['title-screen','question-screen','cooking-screen','postcard-screen'])$(id).hidden=true;
+          $('workspace').hidden=false;
+          $('edit-plating').focus({preventScroll:true});
+          window.scrollTo(0,0);
+        },
+        snapshot:()=>captureSample(app.catalog,app.state,app.items),
+        render:async settings=>{
+          const items=makeLayout(settings.catalog,settings.state,settings.overrides);
+          const {images}=await loadImages(settings.catalog,requiredImages(items,settings.catalog));
+          if(app.missingAssets(items,settings.catalog,images).length)throw Error('PNG用の素材を読み込めませんでした。');
+          const canvas=document.createElement('canvas');
+          canvas.width=canvas.height=1024;
+          new Renderer(canvas).draw(settings.catalog,images,items,settings.state);
+          return canvas;
+        },
+        download,editing:plating.active,finishEditing:()=>$('plating-done').click()
+      }).then(controller=>{samples=controller;}).catch(error=>{$('sample-status').textContent=error.message;});
+    }
   }catch(error){
     $('title-status').textContent=`起動できませんでした。 ${error.message}。HTTPサーバー経由で開いてください。`;
   }

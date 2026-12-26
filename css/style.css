@@ -166,3 +166,9 @@ body:has(#workspace.direct-editing) { overflow: hidden; }
 .plating-depth { background: #f5eddd; border-radius: 6px; padding: 4px 6px; }
 .plating-depth h3, .plating-depth > p:not(#plating-empty) { display: inline-block; margin-inline-end: .5rem; }
 #plating-order { max-height: min(138px, 19dvh); }
+
+#sample-tools { max-width: 40rem; margin: 1rem auto; padding: 1rem; }
+#sample-tools :is(button,.file-button) { min-height: 44px; }
+#sample-tools label { margin-top: .65rem; }
+body:has(.direct-editing) #sample-tools { display: none; }
+#plating-tools button, #sample-tools button { touch-action: manipulation; }

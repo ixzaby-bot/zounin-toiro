@@ -129,6 +129,7 @@ export function setupPlatingEditor(app) {
     canvas.style.removeProperty('transform');
     setPan(false);
     void app.refresh(cancel ? '盛り付けの変更を取り消しました。' : '盛り付けを反映しました。');
+    app.persistSample?.();
     $('edit-plating').focus({preventScroll: true});
   }
   function point(event) {
