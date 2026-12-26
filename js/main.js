@@ -193,7 +193,7 @@ $('bowl-form').onsubmit=async event=>{
 };
 
 async function readData(path){
-  const response=await fetch(path);
+  const response=await fetch(path+new URL(import.meta.url).search);
   if(!response.ok)throw Error(`${path} を取得できません`);
   return response.json();
 }

@@ -47,13 +47,16 @@ try{
    const label=sha?`テスト版 · ${sha.slice(0,7)}`:'テスト版 · ローカル確認';
    const marker='<!-- pages-test-version -->';
    if(!html.includes(marker))throw Error('Missing Pages version marker');
-   await writeFile(target,html.replace(marker,`<div class="pages-test-version">${label}</div>`)
+   await writeFile(target,html.replace('src="js/main.js"',sha?'src="js/main.js?v='+sha+'"':'src="js/main.js"').replace(marker,`<div class="pages-test-version">${label}</div>`)
       .replace('</head>','<meta name="robots" content="noindex, nofollow"></head>'));
   }else{
    if(file.endsWith('.css'))queueRefs(file,await readFile(input,'utf8'),/url\(["']?([^"'()]+)["']?\)/g);
    if(file.endsWith('.js'))queueRefs(file,await readFile(input,'utf8'),/(?:from|import)\s+['"](\.[^'"]+)['"]/g);
    if(file==='js/postcard-templates.js')queueRefs(file,await readFile(input,'utf8'),/new URL\(['"]([^'"]+)['"],\s*import\.meta\.url\)/g);
-   await copyFile(input,target);
+   if(sha&&file.endsWith('.js')){
+    const sourceText=await readFile(input,'utf8');
+    await writeFile(target,sourceText.replace(/(from\s+['"]\.[^'"]+\.js)(['"])/g,'$1?v='+sha+'$2'));
+   }else await copyFile(input,target);
   }
  }
  await writeFile(path.join(pending,'.nojekyll'),'');

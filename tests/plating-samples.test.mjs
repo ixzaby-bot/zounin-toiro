@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {makeLayout} from '../js/layout.js';
-import {captureSample,validateSample} from '../js/plating-samples.js';
+import {captureSample,validateSample,resumeSample} from '../js/plating-samples.js';
 import {samplePresets,sampleState} from '../js/sample-presets.js';
 import {makeZip} from '../js/sample-zip.js';
 const catalog=JSON.parse(readFileSync(new URL('../data/assets.json',import.meta.url)));
@@ -41,4 +41,21 @@ test('sample ZIP contains all three file names and a valid directory and CRC',as
   offset+=46+length;
  }
  assert.equal(offset,end);
+});
+
+test('resume preset 04 with current lacquer rim and original auto/manual positions',()=>{
+ const preset=samplePresets.find(p=>p.id==='04'),state=sampleState(preset,catalog);
+ const old=structuredClone(catalog);
+ const geometry=c=>c.assets.find(a=>a.id==='bowl_shu_urushi').bowlGeometry;
+ delete geometry(old).innerRim;
+ geometry(old).regions.soup.bottom=.78;
+ const auto=captureSample(old,state,makeLayout(old,state));
+ const manual=captureSample(old,state,makeLayout(old,state,{'chicken:0':{x:830,y:540,scale:1.3}}));
+ const draft=resumeSample({auto,manual},catalog);
+ for(const step of ['auto','manual']){
+  assert.deepEqual(draft[step].catalog,catalog);
+  assert.deepEqual(draft[step].overrides,({auto,manual})[step].overrides);
+ }
+ assert.equal(geometry(manual.catalog).regions.soup.bottom,.78);
+ assert.deepEqual(resumeSample(draft,catalog),draft);
 });

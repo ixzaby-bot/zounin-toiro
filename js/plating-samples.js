@@ -23,6 +23,21 @@ export function validateSample(sample){
  return sample;
 }
 
+// Old samples embed their own catalog. Upgrade only the stock lacquer rim
+// on a working copy, leaving saved PNGs and user placements untouched.
+export function resumeSample(sample,catalog){
+ const geometry=catalog.assets.find(a=>a.id==='bowl_shu_urushi')?.bowlGeometry;
+ const draft=structuredClone(sample);
+ if(!geometry?.innerRim)return draft;
+ for(const step of [draft.auto,draft.manual]){
+  const old=step.catalog.assets.find(a=>a.id==='bowl_shu_urushi')?.bowlGeometry;
+  if(!old||old.innerRim)continue;
+  old.innerRim=structuredClone(geometry.innerRim);
+  if(old.regions?.soup?.bottom===.78)old.regions.soup.bottom=geometry.regions.soup.bottom;
+ }
+ return draft;
+}
+
 function database(){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open('zounin-toiro-plating-samples',1);
@@ -97,7 +112,8 @@ export async function setupSamples({catalog,show,snapshot,render,download,editin
  async function open(id, fresh=false, imported){
   if(active)await flush();
   const preset=samplePresets.find(p=>p.id===id),record=records.get(id)??{id};
-  const previous=imported??(!fresh&&(record.draft??record.saved?.sample));
+  const source=imported??(!fresh&&(record.draft??record.saved?.sample));
+  const previous=source?resumeSample(source,catalog):null;
   await show(previous?.manual??{catalog,state:sampleState(preset,catalog),overrides:{}});
   const manual=snapshot();
   record.draft={format:FORMAT,catalogVersion:manual.catalog.version,
