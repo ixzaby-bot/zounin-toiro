@@ -39,7 +39,7 @@ export function resolveQuestions(definitions, catalog) {
   if (basic.some(q => !q.options?.length)) throw Error('基本設定の回答候補がありません');
   const groups = definitions.groups.map(group => ({
     ...group, multiple: true,
-    options: catalog.assets.filter(a => a.foodGroup === group.id).map(a => ({
+    options: catalog.assets.filter(a => a.foodGroup === group.id && !a.selection?.hidden).map(a => ({
       ...option(a), field: a.category === 'garnish' ? 'effects' : 'ingredients'
     }))
   })).filter(group => group.options.length);
@@ -109,7 +109,6 @@ export function setupQuestions(questions, generate, reset) {
   const returnResult = $('question-cancel');
   const navigation = $('question-navigation');
   const answers = new Map();
-  const firstGroup = questions.findIndex(q => q.multiple);
   let index = 0;
   let resultAnswers;
   let skipCooking;
@@ -279,7 +278,6 @@ export function setupQuestions(questions, generate, reset) {
   });
 
   $('begin').onclick = () => openQuestion(0);
-  $('adjust-ingredients').onclick = () => openQuestion(Math.max(0,firstGroup));
   returnResult.onclick = () => {
     answers.clear();
     for (const [id, values] of resultAnswers) answers.set(id, values);

@@ -58,7 +58,7 @@ function controls(){
  }
  for(const id of ['bowl','soup','mochi','size','count','seed'])$(id).value=app.state[id];
  $('ingredients').replaceChildren();
- for(const a of app.catalog.assets.filter(a=>a.category==='ingredient')){
+ for(const a of app.catalog.assets.filter(a=>a.category==='ingredient'&&!a.selection?.hidden)){
   const row=document.createElement('div');row.className='ingredient';const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=app.state.ingredients.includes(a.id);
   check.onchange=()=>{app.state.ingredients=check.checked?[...app.state.ingredients,a.id]:app.state.ingredients.filter(id=>id!==a.id);custom();app.refresh();};label.append(check,document.createTextNode(a.name));
   const count=document.createElement('input');Object.assign(count,{type:'number',min:1,max:12,step:1,value:app.state.counts[a.id]??a.defaultCount});count.setAttribute('aria-label',`${a.name}の表示単位`);
@@ -117,7 +117,7 @@ async function showAudit(){try{const r=await fetch('data/asset-inspection.json')
 function setEditor(open){
   $('editor').hidden=!open;
   $('advanced-editor').setAttribute('aria-expanded',open);
-  $('advanced-editor').textContent=open?'詳細設定を閉じる':'詳細設定';
+  $('advanced-editor').textContent=open?'詳細カスタマイズを閉じる':'詳細カスタマイズ';
   $('workspace').classList.toggle('editing',open);
   if(!open) {
     $('debug').open=false;
@@ -289,7 +289,6 @@ async function start(){
     diagnosisData=Promise.all([readData('data/regional-recipes.json'),readData('data/diagnosis-config.json')])
       .then(([survey,config])=>({survey,config,questions})).catch(()=>null);
     questionFlow=setupQuestions(questions,generate,resetBowl);
-    $('adjust-ingredients').addEventListener('click',()=>setEditor(false));
     $('begin').disabled=false;
     $('title-status').textContent='';
     if(new URLSearchParams(location.search).get('debug')==='1'){

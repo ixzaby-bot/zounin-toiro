@@ -70,7 +70,7 @@
   "assets": [
     {
       "id": "bowl_aka",
-      "name": "花柄の漆椀",
+      "name": "黒漆椀",
       "category": "bowl",
       "path": "assets/processed/bowl_aka_back.png",
       "sourcePath": "assets/bowls/bowl_aka.png",
@@ -101,7 +101,7 @@
     },
     {
       "id": "bowl_aka_front",
-      "name": "漆椀の前面",
+      "name": "黒漆椀の前面",
       "category": "bowl",
       "path": "assets/processed/bowl_aka_front.png",
       "sourcePath": "assets/bowls/bowl_aka.png",
@@ -1248,6 +1248,7 @@
       },
       "thumbnail": "assets/thumbs/salmon.png",
       "selection": {
+        "hidden": true,
         "displayPriority": 1,
         "subcategory": "魚",
         "aliases": [
@@ -1262,7 +1263,7 @@
     },
     {
       "id": "salmon_small",
-      "name": "鮭・小",
+      "name": "鮭・切り身",
       "category": "ingredient",
       "path": "assets/ingredients/salmon_small.png",
       "sourcePath": "assets/ingredients/salmon_small.png",
@@ -1308,7 +1309,7 @@
       },
       "thumbnail": "assets/thumbs/salmon_small.png",
       "selection": {
-        "displayPriority": 2,
+        "displayPriority": 1,
         "subcategory": "魚",
         "aliases": [
           "さけ",
@@ -1316,7 +1317,7 @@
           "サーモン",
           "塩鮭",
           "しおざけ",
-          "しょう"
+          "きりみ"
         ]
       }
     },
@@ -1801,7 +1802,7 @@
     },
     {
       "id": "bowl_shu_urushi",
-      "name": "花と青海波の朱漆椀",
+      "name": "朱漆椀",
       "category": "bowl",
       "path": "assets/processed/bowl_shu_urushi_back.png",
       "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",
@@ -1901,7 +1902,7 @@
     },
     {
       "id": "bowl_shu_urushi_front",
-      "name": "花と青海波の朱漆椀の前面",
+      "name": "朱漆椀の前面",
       "category": "bowl",
       "path": "assets/processed/bowl_shu_urushi_front.png",
       "sourcePath": "assets/incoming_assets/水彩風もちと漆椀の素材シート.png",

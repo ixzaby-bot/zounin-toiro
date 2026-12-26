@@ -19,7 +19,20 @@
 .share-panel summary { color:var(--green); line-height:2.65; font-size:.85rem; }
 .share-panel textarea { width:100%; display:block; padding:.5rem; font-size:1rem; border:1px solid var(--line); }
 .share-copy { margin-top:.45rem; }
-#result-actions { margin-top:.5rem; }
+#result-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem;
+  margin-top:.5rem;
+}
+#result-actions button {
+  padding:8px 2px; font-size:clamp(.8rem,3.7vw,.96rem);
+  border-radius:.45rem; touch-action:manipulation;
+}
+#open-postcard.primary {
+  grid-column:1/-1; display:flex; align-items:center; justify-content:center; gap:.55rem;
+  min-height:52px; font-size:1.1rem; font-weight:bold; letter-spacing:.06em;
+  box-shadow:inset 0 0 0 3px var(--red), inset 0 0 0 4px #efd197;
+}
+#open-postcard svg { color:#ffe4aa; }
 #card-share { border-top:1px solid var(--line); }
 #postcard-status:empty { display:none; }
 .share-only { margin-bottom:.5rem; }

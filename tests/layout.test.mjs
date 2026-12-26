@@ -54,7 +54,7 @@ test('bowl halves stay aligned even when old independent front overrides are sup
 test('empty, basic, and requested presets',()=>{
  const empty=makeLayout(catalog,presetState('empty',catalog));assert.equal(empty.filter(i=>i.visible).length,2);
  for(const key of ['base','A','B','C','miso','D'])assert.doesNotThrow(()=>validateSettings({...settings(),state:presetState(key,catalog)}));
- assert.equal(presetState('D',catalog).ingredients.length,ingredients.length);
+ assert.deepEqual(presetState('D',catalog).ingredients,ingredients.filter(a=>!a.selection?.hidden).map(a=>a.id));
 });
 test('JSON round trip preserves separate material, scene and instance adjustments',()=>{
  const s=settings();s.catalog.assets[7].opacity=.7;s.catalog.frontMask.curves[0][3]=680;s.catalog.regions.soup.type='bezier';s.catalog.regions.soup.top=.8;s.catalog.layout.centerX=500;s.overrides['chicken:0']={x:420,opacity:.8,visible:false};

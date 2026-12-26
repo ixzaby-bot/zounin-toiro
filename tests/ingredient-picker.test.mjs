@@ -36,3 +36,13 @@ test('subcategories search all candidates in the group without changing saved an
   assert.ok(values(ingredientChoices(seafood,{subgroup:'魚卵'})).includes('gokko_roe'));
   assert.deepEqual(stateFromAnswers(questions,answers).ingredients,['ikura','hamaguri']);
 });
+
+test('only the smaller salmon illustration is offered as the fillet, including alias searches', () => {
+  for(const query of ['鮭','シャケ','塩鮭','きりみ','サーモン']){
+    assert.deepEqual(values(ingredientChoices(seafood,{query})),['salmon_small']);
+  }
+  const [fillet] = ingredientChoices(seafood);
+  assert.equal(fillet.label,'鮭・切り身');
+  assert.equal(fillet.asset.path,'assets/ingredients/salmon_small.png');
+  assert.equal(fillet.asset.thumbnail,'assets/thumbs/salmon_small.png');
+});
