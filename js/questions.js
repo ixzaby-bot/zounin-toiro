@@ -33,7 +33,10 @@ export function resolveQuestions(definitions, catalog) {
           previewAsset: question.id === 'mochi'
             ? resolveMochi(catalog, {...DEFAULT_STATE, mochi:asset.id, mochiCooking:'plain'})
             : asset
-        }))
+        })).flatMap(item => {
+          const choices = question.source.choicesByAsset?.[item.value];
+          return choices ? choices.map(choice => ({...item, ...choice})) : [item];
+        })
       : question.options
   }));
   if (basic.some(q => !q.options?.length)) throw Error('基本設定の回答候補がありません');
@@ -63,7 +66,11 @@ export function stateFromAnswers(questions, answers) {
         values.some(value => !question.options.some(option => option.value === value))) {
       throw Error(`「${question.title}」の回答を確認してください`);
     }
-    if (!question.multiple) state[question.field] = values[0];
+    if (!question.multiple) {
+      // Multiple answers can share one illustration while keeping distinct diagnosis IDs.
+      const selected = question.options.find(option => option.value === values[0]);
+      state[question.field] = selected.asset?.id ?? selected.value;
+    }
     else for (const option of question.options) {
       if (values.includes(option.value)) state[option.field].push(option.value);
     }

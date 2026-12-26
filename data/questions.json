@@ -13,7 +13,13 @@
       "title": "お餅はどんな形ですか？",
       "field": "mochi",
       "source": {
-        "category": "mochi"
+        "category": "mochi",
+        "choicesByAsset": {
+          "mochi_sheep": [
+            { "value": "mochi_sheep_square", "label": "羊餅（角餅扱い）" },
+            { "value": "mochi_sheep_round", "label": "羊餅（丸餅扱い）" }
+          ]
+        }
       }
     },
     {

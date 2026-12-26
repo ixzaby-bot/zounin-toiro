@@ -12,10 +12,12 @@ export function diagnosisAnswers(questions, answers, config) {
     for (const id of selected) ingredients.add(foodId(id));
   }
   const noMochi = answers.has('without-mochi');
+  const mochi = noMochi ? 'none' : mapped('mochi', single(answers, 'mochi'));
+  const excluded = config.excludedMochiTypes?.includes(mochi);
   return {
     soup: mapped('soup', single(answers, 'soup')),
-    mochi: noMochi ? 'none' : mapped('mochi', single(answers, 'mochi')),
-    mochiCooking: noMochi ? null : single(answers, 'mochiCooking'),
+    mochi: excluded ? null : mochi,
+    mochiCooking: noMochi || excluded ? null : single(answers, 'mochiCooking'),
     comparableFoods, ingredients
   };
 }

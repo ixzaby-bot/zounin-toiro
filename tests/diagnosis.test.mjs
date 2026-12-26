@@ -26,6 +26,34 @@ test('source-backed recipes retain 46 prefectures, provenance and unsupported in
   for(const asset of Object.values(config.assetIds.ingredients)) assert.ok(survey.foods[asset]);
 });
 
+test('sheep choices use the same illustration and rank exactly like the chosen ordinary shape', () => {
+  for (const shape of ['square','round']) for (const cooking of ['plain','grilled']) {
+    const answers = [...kyotoAnswers,['mochiCooking',[cooking]],['mochi',['mochi_sheep_'+shape]]];
+    const state = stateFromAnswers(questions,new Map(answers));
+    assert.equal(state.mochi,'mochi_sheep');
+    assert.equal(state.mochiCooking,cooking);
+    const sheep = newBowl(answers);
+    const ordinary = newBowl([...answers,['mochi',['mochi_'+shape]]]);
+    assert.equal(sheep.mochi,shape);
+    assert.deepEqual(rankRecipes(sheep,survey,config),rankRecipes(ordinary,survey,config));
+  }
+});
+
+test('legacy sheep mochi with no specified shape excludes shape and cooking', () => {
+  const base = kyotoAnswers.filter(([key]) => !['mochi','mochiCooking'].includes(key));
+  const expected = rankRecipes(newBowl(base),survey,config);
+  for (const cooking of ['plain','grilled']) {
+    const dish = newBowl([...base,['mochi',['mochi_sheep']],['mochiCooking',[cooking]]]);
+    assert.deepEqual(rankRecipes(dish,survey,config),expected);
+    for (const shape of ['square','round']) {
+      const result = match(dish,{...kyoto,mochi:shape});
+      assert.equal(result.coverage,70);
+      assert.equal(result.percent,100);
+      assert.deepEqual(result.matches,match(newBowl(base)).matches);
+    }
+  }
+});
+
 test('complete matching, wrong soup or mochi, and scaled partial match', () => {
   const exact=newBowl(kyotoAnswers);
   assert.equal(match(exact).percent,100);

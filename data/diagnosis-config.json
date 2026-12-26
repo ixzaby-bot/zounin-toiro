@@ -5,6 +5,7 @@
     "mochiCooking": 10,
     "ingredients": 40
   },
+  "excludedMochiTypes": ["sheep"],
   "minimumWeight": 60,
   "minimumEvidence": 3,
   "featureLimit": 5,
@@ -24,6 +25,8 @@
     "mochi": {
       "mochi_square": "square",
       "mochi_round": "round",
+      "mochi_sheep_square": "square",
+      "mochi_sheep_round": "round",
       "mochi_sheep": "sheep"
     },
     "ingredients": {
