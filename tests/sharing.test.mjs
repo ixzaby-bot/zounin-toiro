@@ -43,3 +43,16 @@ test('social metadata points to bundled 1200x630 artwork',()=>{
   const image=readFileSync(new URL('../assets/title/ogp.png',import.meta.url));
   assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[1200,630]);
 });
+
+test('X uses the actual PNG and keeps the URL inside the caption',()=>{
+  const file=new File(['sample'],'zounin-toiro.png',{type:'image/png'});
+  const api={share(){},canShare:()=>true};
+  const text=shareText({best});
+  const payload=sharePayload(api,file,text,true);
+  assert.equal(payload.files[0],file);
+  assert.equal(payload.text,text+'\n\n'+publicUrl);
+  assert.equal(payload.url,undefined);
+  api.canShare=data=>!data.text;
+  assert.deepEqual(sharePayload(api,file,text,true),{files:[file]});
+  assert.equal(sharePayload({},file,text,true),null);
+});

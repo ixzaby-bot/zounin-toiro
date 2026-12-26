@@ -43,10 +43,11 @@ export function drawLogo(ctx, options = {}) {
   ctx.restore();
 }
 
-export function sharePayload(api,file,text) {
+export function sharePayload(api,file,text,forX=false) {
   const files=[file];
   if (!api.share || !api.canShare?.({files})) return null;
-  const full={files,text,url:publicUrl};
+  // A separate URL can be treated as a link preview instead of a photo.
+  const full=forX ? {files,text:text+'\n\n'+publicUrl} : {files,text,url:publicUrl};
   return api.canShare(full) ? full : {files};
 }
 
@@ -63,7 +64,12 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
   get('.share-buttons').append(save);
   const only=get('.share-only');
   const logo=get('input'), share=get('.share-image'), note=get('[role=status]');
-  const details=get('details'), draft=get('textarea');
+  const details=get('.share-draft'), draft=get('textarea');
+  const x=get('.share-x'), web=get('.x-web'), copyImage=get('.copy-image');
+  const canCopy=Boolean(navigator.clipboard?.write && window.ClipboardItem);
+  copyImage.hidden=!canCopy;
+  if(!canCopy) web.querySelector('p').textContent='「画像を保存」で保存した画像を、Xの投稿画面で添付してください。';
+  if(!navigator.share||!navigator.canShare) get('.share-hint').textContent='「Xで共有」で画像の添付方法を確認できます。';
   let branding=true, busy=false;
   const fullText=()=>text()+'\n\n'+publicUrl;
   function refresh() {
@@ -71,15 +77,31 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
     draft.value=fullText();
     note.textContent='';
   }
-  function fallback() {
+  function fallback(forX=false) {
     refresh();
+    if(forX){
+      web.open=true;
+      web.querySelector('summary').focus();
+      note.textContent='この環境ではXに直接画像を渡せません。';
+      return;
+    }
     details.open=true;
     note.textContent='画像を保存し、投稿文をコピーして共有先に貼り付けてください。';
   }
   logo.onchange=onLogo;
-  get('.share-x').onclick=()=>{
+  copyImage.onclick=async()=>{
+    if(save.disabled)return;
+    try {
+      // Start the clipboard write in the tap handler, even while PNG encoding runs.
+      await navigator.clipboard.write([new ClipboardItem({'image/png':pngFile(output(),filename)})]);
+      note.textContent='画像をコピーしました。Xの投稿欄に貼り付けてください。';
+    } catch {
+      note.textContent='画像をコピーできませんでした。「画像を保存」で保存し、Xで添付してください。';
+    }
+  };
+  get('.open-x').onclick=()=>{
     window.open(intentUrl(text()),'_blank','noopener,noreferrer');
-    note.textContent='Xには、保存した画像を添付してください。';
+    note.textContent='Xで画像を貼り付けるか、保存した画像を添付してください。';
   };
   get('.share-copy').onclick=async()=>{
     draft.value=fullText();
@@ -92,18 +114,18 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
     }
   };
   save.onclick=()=>saveCanvas(output(),filename,message=>{note.textContent=message;});
-  async function send(filesOnly){
+  async function send(filesOnly,forX=false){
     if (busy||save.disabled) return;
-    if (!navigator.share||!navigator.canShare) return fallback();
+    if (!navigator.share||!navigator.canShare) return fallback(forX);
     busy=true;
-    share.disabled=true;
+    x.disabled=share.disabled=true;
     note.textContent='';
     let combined=false;
     try {
       const message=text();
       const file=await pngFile(output(),filename);
-      const payload=sharePayload(navigator,file,message);
-      if (!payload) return fallback();
+      const payload=sharePayload(navigator,file,message,forX);
+      if (!payload) return fallback(forX);
       combined=!filesOnly && Boolean(payload.text);
       await navigator.share(combined ? payload : {files:payload.files});
       if (!combined) {
@@ -113,24 +135,26 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
     } catch(error) {
       if (error.name==='AbortError') note.textContent='共有をキャンセルしました。';
       else {
-        fallback();
+        fallback(forX);
         if(combined){
+          details.open=true;
           only.hidden=false;
           note.textContent='画像だけで再度お試しいただくか、画像を保存して投稿文をコピーしてください。';
         }
       }
     } finally {
       busy=false;
-      share.disabled=save.disabled;
+      x.disabled=share.disabled=save.disabled;
     }
   }
+  x.onclick=()=>send(false,true);
   share.onclick=()=>send(false);
   only.onclick=()=>send(true);
   return {
     refresh,
     branded:()=>branding&&logo.checked,
     enableLogo(enabled) { branding=enabled; logo.closest('label').hidden=!enabled; },
-    setPending(pending) { save.disabled=pending; share.disabled=pending||busy; },
-    reset() { details.open=false; refresh(); }
+    setPending(pending) { save.disabled=pending; x.disabled=share.disabled=pending||busy; },
+    reset() { web.open=details.open=false; refresh(); }
   };
 }
