@@ -8,13 +8,11 @@
   min-height:44px; font-size:.86rem; cursor:pointer;
 }
 .share-panel .logo-check input { margin:0; width:19px; height:19px; }
-.share-buttons { clear:both; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+.share-buttons { clear:both; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
 .share-panel .share-buttons button {
   padding:6px 2px; min-height:46px; font-size:clamp(.78rem,3.6vw,.94rem);
   font-weight:bold; border-radius:.45rem; touch-action:manipulation;
 }
-.share-x { color:white; background:#111; border-color:#111; }
-.share-x:hover { background:#333; }
 .share-panel p { margin:.35rem 0 0; font-size:.78rem; }
 .share-panel p:empty {display:none}
 .share-panel .share-hint {color:#705f50}

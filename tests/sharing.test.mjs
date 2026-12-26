@@ -28,7 +28,7 @@ test('postcard hashtag follows year without disclosing custom text',()=>{
 test('native sharing prefers PNG and supports files-only or unsupported browsers',()=>{
   const file=new File(['sample'],'sample.png',{type:'image/png'});
   const api={share(){},canShare:()=>true};
-  assert.deepEqual(sharePayload(api,file,'文'),{files:[file],text:'文',url:publicUrl});
+  assert.deepEqual(sharePayload(api,file,'文'),{files:[file],text:'文\n\n'+publicUrl});
   api.canShare=data=>!data.text;
   assert.deepEqual(sharePayload(api,file,'文'),{files:[file]});
   assert.equal(sharePayload({},file,'文'),null);
@@ -44,15 +44,10 @@ test('social metadata points to bundled 1200x630 artwork',()=>{
   assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[1200,630]);
 });
 
-test('X uses the actual PNG and keeps the URL inside the caption',()=>{
-  const file=new File(['sample'],'zounin-toiro.png',{type:'image/png'});
-  const api={share(){},canShare:()=>true};
-  const text=shareText({best});
-  const payload=sharePayload(api,file,text,true);
-  assert.equal(payload.files[0],file);
-  assert.equal(payload.text,text+'\n\n'+publicUrl);
-  assert.equal(payload.url,undefined);
-  api.canShare=data=>!data.text;
-  assert.deepEqual(sharePayload(api,file,text,true),{files:[file]});
-  assert.equal(sharePayload({},file,text,true),null);
+test('both screens use a single native share action alongside save',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.equal(html.match(/class="share-image"/g).length,1);
+  assert.doesNotMatch(html,/class="share-x"/);
+  assert.match(html,/class="open-x"/);
+  for(const id of ['bowl-share','card-share','png','postcard-save'])assert.ok(html.includes('id="'+id+'"'));
 });
