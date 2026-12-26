@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"><link rel="stylesheet" href="css/postcard.css"><link rel="stylesheet" href="css/diagnosis.css"><link rel="stylesheet" href="css/ingredient-picker.css"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#973f30"><title>雑煮ン十色 | みんなのお雑煮ジェネレーター！</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/title.css"><link rel="stylesheet" href="css/cooking.css"><link rel="stylesheet" href="css/postcard.css"><link rel="stylesheet" href="css/diagnosis.css"><link rel="stylesheet" href="css/ingredient-picker.css"><link rel="stylesheet" href="css/share.css">
+<meta property="og:title" content="雑煮ン十色｜うちのお雑煮、こんな一椀。">
+<meta property="og:description" content="お餅も、具材も、お出汁も、十人十色。あなただけのお雑煮を作って、お雑煮ふるさと診断や年賀状づくりを楽しもう！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ixzaby-bot.github.io/zounin-toiro/">
+<meta property="og:image" content="https://ixzaby-bot.github.io/zounin-toiro/assets/title/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雑煮ン十色｜うちのお雑煮、こんな一椀。">
+<meta name="twitter:description" content="お餅も、具材も、お出汁も、十人十色。あなただけのお雑煮を作って、お雑煮ふるさと診断や年賀状づくりを楽しもう！">
+<meta name="twitter:image" content="https://ixzaby-bot.github.io/zounin-toiro/assets/title/ogp.png">
+</head>
 <body><!-- pages-test-version --><header><div class="brand">雑煮ン十色<span>ぞうにんといろ</span></div><p>みんなのお雑煮ジェネレーター！</p></header>
 <details id="sample-tools" class="panel" hidden open>
   <summary>開発者向け · 盛り付けのお手本</summary>
@@ -15,6 +27,21 @@
   <p id="sample-progress"></p>
   <p id="sample-status" role="status"></p>
 </details>
+<template id="share-controls">
+  <label class="logo-check"><input type="checkbox" checked> ロゴを入れる</label>
+  <div class="share-buttons">
+    <button type="button" class="share-x">Xで共有</button>
+    <button type="button" class="share-image">画像を共有</button>
+  </div>
+  <p class="share-hint">Xには保存した画像を添付してください。</p>
+  <details>
+    <summary>投稿文を確認・コピー</summary>
+    <button class="share-only" type="button" hidden>画像だけを共有</button>
+    <textarea aria-label="投稿文とURL" rows="6" readonly></textarea>
+    <button class="share-copy" type="button">投稿文をコピー</button>
+  </details>
+  <p role="status"></p>
+</template>
 <main id="title-screen">
   <div class="title-background" aria-hidden="true"></div>
   <div class="title-decoration" aria-hidden="true"></div>
@@ -76,10 +103,11 @@
 <main id="workspace" hidden>
   <section class="preview">
     <h1 id="result-title" tabindex="-1">できあがり！</h1>
-    <div class="canvas-wrap"><canvas id="canvas" width="1024" height="1024" aria-label="選んだ素材を合成したお雑煮"></canvas></div>
+    <div class="canvas-wrap"><canvas id="canvas" width="1024" height="1024" aria-label="選んだ素材を合成したお雑煮"></canvas><canvas id="bowl-logo" width="1024" height="1024" aria-hidden="true"></canvas></div>
     <div id="preview-footer" class="preview-footer">
       <span id="summary"></span>
-      <button id="png" class="primary" type="button">PNGで保存</button>
+      <div id="bowl-share" class="share-panel"></div>
+      <button id="png" class="primary" type="button">画像を保存</button>
     </div>
     <div id="result-actions" class="flow-actions">
       <button id="open-postcard" type="button">年賀状を作る</button>
@@ -149,11 +177,10 @@
     <label>年号<select name="year"></select></label>
     <label hidden>年号の自由入力<input name="yearText" type="text" maxlength="30" placeholder="令和九年 元旦"></label>
     <label>お雑煮の大きさ <output for="postcard-scale">100%</output><input type="range" id="postcard-scale" name="scale" min="60" max="125" value="100"></label>
-    <div class="flow-actions">
-      <button id="postcard-back" type="button">完成画面に戻る</button>
-      <button id="postcard-save" type="button" class="primary">年賀状をPNGで保存</button>
-    </div>
+    <div id="card-share" class="share-panel"></div>
+    <button id="postcard-save" type="button" class="primary">画像を保存</button>
     <p id="postcard-status" role="status"></p>
+    <button id="postcard-back" type="button">完成画面に戻る</button>
   </form>
 </main>
 <dialog id="restart-dialog" aria-labelledby="restart-title">

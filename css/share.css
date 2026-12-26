@@ -1,0 +1,31 @@
+#bowl-logo { position:absolute; inset:0; pointer-events:none; }
+.direct-editing #bowl-logo { display:none; }
+#preview-footer { display:block; padding-top:.5rem; }
+#preview-footer:not([hidden]) #summary { float:left; line-height:44px; }
+.share-panel { clear:none; font-size:.85rem; }
+.share-panel .logo-check {
+  display:flex; justify-content:flex-end; align-items:center; gap:.3rem;
+  min-height:44px; font-size:.86rem; cursor:pointer;
+}
+.share-panel .logo-check input { margin:0; width:19px; height:19px; }
+.share-buttons { clear:both; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+.share-panel .share-buttons button {
+  padding:6px 2px; min-height:46px; font-size:clamp(.78rem,3.6vw,.94rem);
+  font-weight:bold; border-radius:.45rem; touch-action:manipulation;
+}
+.share-x { color:white; background:#111; border-color:#111; }
+.share-x:hover { background:#333; }
+.share-panel p { margin:.35rem 0 0; font-size:.78rem; }
+.share-panel p:empty {display:none}
+.share-panel .share-hint {color:#705f50}
+.share-panel summary { color:var(--green); line-height:2.65; font-size:.85rem; }
+.share-panel textarea { width:100%; display:block; padding:.5rem; font-size:1rem; border:1px solid var(--line); }
+.share-copy { margin-top:.45rem; }
+#result-actions { margin-top:.5rem; }
+#card-share { border-top:1px solid var(--line); }
+#postcard-status:empty { display:none; }
+.share-only { margin-bottom:.5rem; }
+@media(max-width:360px){
+  #preview-footer:not([hidden]) #summary {font-size:.68rem}
+  .share-panel .logo-check {font-size:.76rem}
+}

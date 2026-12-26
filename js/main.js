@@ -1,3 +1,4 @@
+import {setupSharing,shareText,drawLogo} from './sharing.js';
 import {validateCatalog,loadImages,validateSettings} from './assets.js';
 import {DEFAULT_STATE,makeLayout,presetState} from './layout.js';
 import {Renderer} from './renderer.js';
@@ -21,6 +22,7 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
  draw(){
   this.renderer.draw(this.catalog,this.images,this.items,this.state,
     plating.active()?{selected:plating.selection(),editing:true,liftSelection:plating.liftSelection()}:this.debugOptions?.());
+  if(!plating.active())previewLogo();
  },
  persistSample(){samples?.persist(true);},
  previewPlating(){this.items=makeLayout(this.catalog,this.state,this.overrides);this.draw();samples?.persist();},
@@ -31,15 +33,15 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   const garnishes=this.state.effects.filter(id=>catalog.assets.some(a=>a.id===id&&a.category==='garnish')).length;
   $('summary').textContent=`具材 ${this.state.ingredients.length+garnishes}種類 ・ お餅 ${this.state.count}個`;
   if(this.missingAssets().length){
-   $('png').disabled=true;
+   sharing.setPending(true);
    this.waitingForImages=true;
    this.status('選んだ素材を読み込んでいます…');
    await loadImages(catalog,requiredImages(items,catalog),images);
    if(this.items!==items)return;
    const missing=this.missingAssets();
    message=missing.length?`読み込めない素材があります（${missing.join('、')}）。`:(message??'');
-   $('png').disabled=missing.length>0;
-  }else $('png').disabled=false;
+   sharing.setPending(missing.length>0);
+  }else sharing.setPending(false);
   if(this.waitingForImages&&message===undefined)message='';
   this.waitingForImages=false;
   this.draw();
@@ -77,14 +79,39 @@ let sceneRevision=0;
 let importBusy=false;
 $('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
 function saveCanvas(canvas,name,status=message=>app.status(message)){canvas.toBlob(blob=>{if(blob){download(blob,name);status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else status('PNGの作成に失敗しました。');},'image/png');}
-$('png').onclick=()=>{if(app.missingAssets().length)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state);saveCanvas(canvas,'zounin-toiro.png');};
+let diagnosis={},sampleMode=false;
+const logoLayer=$('bowl-logo');
+const sharing=setupSharing({
+  root:$('bowl-share'),save:$('png'),filename:'zounin-toiro.png',
+  output:bowlOutput,text:()=>shareText(diagnosis),saveCanvas,onLogo:previewLogo
+});
+function previewLogo(){
+  const ctx=logoLayer.getContext('2d');
+  ctx.clearRect(0,0,1024,1024);
+  if(!sharing.branded())return;
+  // Search the paper margins if a hand-placed item occupies the usual corner.
+  const points=[[892,962],[132,962],[892,62],[132,62],[512,962],[512,62]];
+  const [x,y]=points.find(([x,y])=>{
+    const data=app.renderer.ctx.getImageData(x-96,y-26,192,52).data;
+    for(let i=0;i<data.length;i+=4)if(data[i]!==247||data[i+1]!==242||data[i+2]!==231)return false;
+    return true;
+  })??points[0];
+  drawLogo(ctx,{x,y});
+}
+function bowlOutput(){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=1024;
+  new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state);
+  if(sharing.branded())canvas.getContext('2d').drawImage(logoLayer,0,0);
+  return canvas;
+}
 setupPostcard(() => {
  if(app.missingAssets().length)throw Error('素材が読み込まれてからお試しください。');
  const canvas=document.createElement('canvas');
  canvas.width=canvas.height=1024;
  new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state,{transparentBackground:true});
  return canvas;
-},saveCanvas);
+},saveCanvas,()=>sampleMode);
 $('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images,app.state.bowl),`${app.state.bowl}_front.png`);}catch(e){app.status(e.message);}};
 async function showAudit(){try{const r=await fetch('data/asset-inspection.json');if(!r.ok)throw Error();const rows=await r.json();$('audit').replaceChildren();for(const row of rows){const div=document.createElement('div');div.className='audit-row';const title=document.createElement('strong');title.textContent=row.path;const total=row.size[0]*row.size[1],corners=row.corners.map(v=>v[3]);const stats=document.createElement('span');stats.textContent=`${row.mode} / ${row.size.join(' × ')} / 透明 ${(row.alpha.zero/total*100).toFixed(1)}% ・ 半透明 ${(row.alpha.partial/total*100).toFixed(1)}% ・ 不透明 ${(row.alpha.opaque/total*100).toFixed(1)}% / α ${row.alpha.min}〜${row.alpha.max} / 四隅α ${corners.join(', ')} / 外側余白 ${(row.marginFraction*100).toFixed(1)}%`;div.append(title,stats);const note=document.createElement('p');note.className=row.warnings.length?'audit-warning':'hint';note.textContent=row.texture?'不透明の水彩テクスチャとして登録。':row.warnings.length?row.warnings.join(' / '):'透明領域あり。輪郭品質は合成画像で確認。';div.append(note);$('audit').append(div);}}catch{$('audit').textContent='検査レポートを取得できませんでした。';}}
 function setEditor(open){
@@ -214,6 +241,10 @@ async function generate(state,answers,settings){
     throw Error(`読み込めない素材があります（${missing.join('、')}）。`);
   }
 
+  sampleMode=Boolean(settings);
+  sharing.enableLogo(!sampleMode);
+  diagnosis={};
+  sharing.reset();
   app.catalog=catalog;
   app.images=sceneImages;
   app.state=state;
@@ -237,7 +268,11 @@ async function generate(state,answers,settings){
     if(revision!==diagnosisRevision)return;
     if(!data){renderDiagnosis(diagnosisPanel,[]);return;}
     const {questions,survey,config}=data;
-    renderDiagnosis(diagnosisPanel,rankRecipes(diagnosisAnswers(questions,answers,config),survey,config),config);
+    const results=rankRecipes(diagnosisAnswers(questions,answers,config),survey,config);
+    const best=results[0];
+    diagnosis={best,original:config.messages.find(m=>best?.percent>=m.min)?.original};
+    sharing.refresh();
+    renderDiagnosis(diagnosisPanel,results,config);
   }).catch(()=>{
     if(revision===diagnosisRevision)renderDiagnosis(diagnosisPanel,[]);
   });

@@ -33,5 +33,5 @@ export const postcardTemplates = [
       year: {y: 1550, width: 640}
     }
   },
-  {id: 'vermilion', label: '朱と金', paper: '#fff4df', ink: '#77352e', accent: '#b17c32', motif: '#edc78d'}
+  {id: 'vermilion', logo: {y:1680}, label: '朱と金', paper: '#fff4df', ink: '#77352e', accent: '#b17c32', motif: '#edc78d'}
 ];

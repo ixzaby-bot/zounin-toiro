@@ -1,3 +1,4 @@
+import {setupSharing,shareText,drawLogo} from './sharing.js';
 import {POSTCARD_WIDTH as WIDTH, POSTCARD_HEIGHT as HEIGHT, postcardTemplates} from './postcard-templates.js';
 
 const segmenter = Intl.Segmenter ? new Intl.Segmenter('ja', {granularity: 'grapheme'}) : null;
@@ -107,7 +108,7 @@ export function drawPostcard(ctx, bowl, bounds, design, template, image) {
   return heading || message || year;
 }
 
-export function setupPostcard(snapshot, saveCanvas) {
+export function setupPostcard(snapshot, saveCanvas, sampleMode) {
   const $ = id => document.getElementById(id);
   const screen = $('postcard-screen'), workspace = $('workspace');
   const open = $('open-postcard'), save = $('postcard-save');
@@ -125,7 +126,13 @@ export function setupPostcard(snapshot, saveCanvas) {
   fields.year.add(new Option('自由入力', 'custom'));
   for (const template of postcardTemplates) fields.template.add(new Option(template.label, template.id));
   const images = new Map();
-  let bowl, bounds;
+  let bowl, bounds, cardYear='';
+  const artwork=document.createElement('canvas');
+  artwork.width=WIDTH; artwork.height=HEIGHT;
+  const sharing=setupSharing({
+    root:$('card-share'),save,filename:'zounin-toiro-nengajo.png',saveCanvas,
+    output:()=>canvas,text:()=>shareText({year:cardYear}),onLogo:render
+  });
 
   function show(panel, heading) {
     screen.hidden = panel !== screen;
@@ -154,8 +161,13 @@ export function setupPostcard(snapshot, saveCanvas) {
       ).then(render);
     }
     const asset = images.get(template.id);
-    const truncated = drawPostcard(ctx, bowl, bounds, design, template, asset?.image);
-    save.disabled = Boolean(asset?.pending);
+    const truncated = drawPostcard(artwork.getContext("2d"), bowl, bounds, design, template, asset?.image);
+    ctx.drawImage(artwork,0,0);
+    cardYear=design.year;
+    sharing.enableLogo(!sampleMode() && template.logo!==false);
+    if(sharing.branded())drawLogo(ctx,{x:600,y:1660,width:195,color:template.ink,...template.logo});
+    sharing.setPending(Boolean(asset?.pending));
+    sharing.refresh();
     status.textContent = asset?.failed ? '背景画像を読み込めなかったため、同じ配色の背景で表示しています。'
       : asset?.pending ? '背景画像を読み込んでいます…'
       : truncated ? '長い文字は末尾を省略して表示しています。' : '';
@@ -170,6 +182,7 @@ export function setupPostcard(snapshot, saveCanvas) {
       return;
     }
     workspace.classList.remove('result-reveal');
+    sharing.reset();
     show(screen, $('postcard-title'));
     render();
   };
@@ -177,9 +190,6 @@ export function setupPostcard(snapshot, saveCanvas) {
     bowl = bounds = undefined;
     show(workspace, open);
   };
-  form.oninput = render;
+  form.oninput = event => { if(!event.target.closest('.share-panel'))render(); };
   form.onsubmit = event => event.preventDefault();
-  save.onclick = () => saveCanvas(canvas, 'zounin-toiro-nengajo.png', message => {
-    status.textContent = message;
-  });
 }
