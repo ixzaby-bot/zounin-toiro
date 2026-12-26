@@ -54,7 +54,18 @@ export function makeLayout(catalog,state,overrides={}){
    add(a,i,{x,y,scale:shrink,rotation:a.rotation+(rng()-.5)*12,z:a.role==='leaf'?a.order:a.order+(y>=layout.centerY?7:-10)+i*.01});
   }
  }
- placeFood(catalog,food,add,rng);
+ // A complete sample already records every transform. Partial manual edits
+ // still need a deterministic layout for the remaining instances.
+ const restored=food.every(({asset,count})=>{
+  for(let i=0;i<count;i++){
+   const item=overrides[asset.id+':'+i];
+   if(!item||!['x','y','scale','rotation','z'].every(k=>Number.isFinite(item[k])))return false;
+  }
+  return true;
+ });
+ if(restored){
+  for(const {asset,count} of food)for(let i=0;i<count;i++)add(asset,i,{shadow:asset.placement.shadow});
+ }else placeFood(catalog,food,add,rng);
  // Lock both halves to the same source canvas and transform.
  const back=items.find(i=>i.assetId===state.bowl),front=items.find(i=>catalog.assets.find(a=>a.id===i.assetId)?.parent===state.bowl);
  if(back&&front)for(const k of ['x','y','width','height','scale','rotation'])front[k]=back[k];
