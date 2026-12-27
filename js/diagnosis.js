@@ -22,6 +22,26 @@ export function diagnosisAnswers(questions, answers, config) {
   };
 }
 
+// A related set (e.g. fish and roe) shares one vote. Mixed regional
+// signatures split the strongest vote instead of stacking bonuses.
+function compareSignatures(dish, recipe, candidates, config) {
+  let budget=0, total=0, matched=0;
+  const highlights=new Set();
+  for (const group of config.signatureGroups ?? []) {
+    const soup=group.soup && dish.soup===group.soup && recipe.soup!=null;
+    const selected=group.foods.filter(id=>dish.comparableFoods.has(id) && dish.ingredients.has(id));
+    if (!soup && !selected.length) continue;
+    const weight=soup ? group.soupWeight : group.weight;
+    total+=weight;
+    budget=Math.max(budget,weight);
+    if (soup && recipe.soup===dish.soup) highlights.add('soup');
+    const shared=selected.filter(id=>candidates.has(id));
+    for (const id of shared) highlights.add(id);
+    if (soup ? recipe.soup===dish.soup : shared.length) matched+=weight;
+  }
+  return {budget, ratio:total ? matched/total : 0, highlights};
+}
+
 export function compareRecipe(dish, recipe, config, foods) {
   let points = 0, coverage = 0, evidence = 0;
   const matches = [];
@@ -39,6 +59,7 @@ export function compareRecipe(dish, recipe, config, foods) {
     const ratio = exact ? 1 : Math.max(partial, alternative);
     add(key, ratio, 1);
     if (ratio) matches.push({
+      key,
       text: (config.featureLabels[key]?.[dish[key]] ?? dish[key]) + (exact ? '' : 'に近い'),
       value: config.weights[key] * ratio
     });
@@ -62,18 +83,21 @@ export function compareRecipe(dish, recipe, config, foods) {
       intersectionWeight += weight;
       const sourceId = candidates.get(id);
       const text = sourceId === id ? foods[id] ?? id : foods[sourceId] + '（' + (foods[id] ?? id) + 'と比較）';
-      matches.push({text, value: weight});
+      matches.push({key:id, text, value: weight});
     }
     add('ingredients', unionWeight ? intersectionWeight / unionWeight : 1, Math.max(1, candidates.size));
   }
   if (!coverage) return null;
-  const score = 100 * points / coverage;
+  // Keep coverage and evidence tied to actual answers, even for a strong match.
+  const signature=compareSignatures(dish,recipe,candidates,config);
+  const score = 100 * (points + signature.budget * signature.ratio) / (coverage + signature.budget);
+  const priority=match=>Number(signature.highlights.has(match.key));
   const percent = Math.round(score);
   return {
-    recipe, score, percent, coverage,
+    recipe, score, percent, coverage, signatureMatch:signature.ratio>0,
     insufficient: coverage < config.minimumWeight || evidence < config.minimumEvidence,
     limitedPerfect: percent === 100 && coverage < Object.values(config.weights).reduce((total, weight)=>total+weight, 0),
-    matches: matches.sort((a,b)=>b.value-a.value).slice(0,config.featureLimit).map(match=>match.text)
+    matches: matches.sort((a,b)=>priority(b)-priority(a) || b.value-a.value).slice(0,config.featureLimit).map(match=>match.text)
   };
 }
 
@@ -85,7 +109,9 @@ export function rankRecipes(dish, survey, config) {
   for (const result of results) {
     if (!regional.has(result.recipe.prefecture)) regional.set(result.recipe.prefecture,result);
   }
-  const top = [...regional.values()].sort((a,b)=>Number(a.insufficient)-Number(b.insufficient) || compare(a,b));
+  // A skipped category should not bury an exact signature. Keep the reference warning.
+  const defer=result=>Number(result.insufficient && !result.signatureMatch);
+  const top = [...regional.values()].sort((a,b)=>defer(a)-defer(b) || compare(a,b));
   return top.slice(0,config.resultLimit).map((result,index)=>{
     const peers=top.filter(peer=>peer.percent===result.percent && peer.insufficient===result.insufficient && peer.limitedPerfect===result.limitedPerfect);
     return {...result,tied:peers.length>1,rank:top.indexOf(peers[0])+1};

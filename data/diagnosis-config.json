@@ -11,6 +11,21 @@
   "featureLimit": 5,
   "resultLimit": 3,
   "foodWeights": {},
+  "signatureGroups": [
+    {"label":"小豆汁・小豆","soup":"azuki","soupWeight":110,"foods":["F-4744856d73"],"weight":65},
+    {"label":"ごっこ・ごっこの卵","foods":["F-dd7a3ab3ed","F-227fba8c95"],"weight":90},
+    {"label":"ほや","foods":["F-d0db22977d"],"weight":80},
+    {"label":"きな粉","foods":["F-13efbdacc4"],"weight":80},
+    {"label":"干し焼きえび","foods":["F-b5d59bf888"],"weight":80},
+    {"label":"もち菜","foods":["F-6e517cc3e9"],"weight":65},
+    {"label":"広島菜","foods":["F-d093342199"],"weight":65},
+    {"label":"愛彩菜","foods":["F-f8e7ca2b9a"],"weight":65},
+    {"label":"潮江菜","foods":["F-5c38d772f3"],"weight":65},
+    {"label":"かつお菜","foods":["F-d853fd1cbf"],"weight":65},
+    {"label":"じゃこ天","foods":["F-f1aa3e4c72"],"weight":65},
+    {"label":"もだし","foods":["F-c35f8cf82e"],"weight":65},
+    {"label":"黒すり身","foods":["F-95698ec217"],"weight":65}
+  ],
   "assetIds": {
     "soup": {
       "soup_sumashi": "clear",
