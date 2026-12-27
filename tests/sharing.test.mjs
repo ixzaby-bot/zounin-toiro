@@ -54,3 +54,13 @@ test('both screens use a single native share action alongside save',()=>{
   assert.match(html,/<details class="share-draft" hidden>/);
   for(const id of ['bowl-share','card-share','png','postcard-save'])assert.ok(html.includes('id="'+id+'"'));
 });
+
+test('ingredient requests use a respondent link and editable X intent without auto-posting',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const main=readFileSync(new URL('../js/main.js',import.meta.url),'utf8');
+  assert.match(main,/https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform/);
+  assert.doesNotMatch(main+html,/request-preview|forms\/d\/[^']+\/preview/);
+  assert.equal(html.match(/class="request-open"/g).length,2);
+  for(const id of ['request-form','request-x']) assert.ok(html.includes('id="'+id+'" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(main.includes('#雑煮ン十色 #具材リクエスト'));
+});

@@ -1,4 +1,4 @@
-import {setupSharing,shareText,drawLogo} from './sharing.js';
+import {setupSharing,shareText,drawLogo,intentUrl} from './sharing.js';
 import {validateCatalog,loadImages,validateSettings} from './assets.js';
 import {DEFAULT_STATE,makeLayout} from './layout.js';
 import {Renderer} from './renderer.js';
@@ -15,6 +15,22 @@ import {setupPostcard} from './postcard.js';
 import {captureSample,setupSamples} from './plating-samples.js';
 /* end-local */
 const $=id=>document.getElementById(id);
+const requestDialog = $('request-dialog');
+const requestFood = $('request-food');
+$('request-form').href = 'https://docs.google.com/forms/d/e/1FAIpQLSfez-TBWIjiPPmaN8y0jgch-VAgUZWkyAvOkP2ojaWU4u5wBQ/viewform';
+function updateRequestLinks(){
+  const food = requestFood.value.trim();
+  const intro = 'お雑煮に入れたい具材は「'+(food || '　')+'」！';
+  $('request-x').href = intentUrl(intro+'\n雑煮ン十色にも追加してほしいです。\n\n#雑煮ン十色 #具材リクエスト');
+}
+for(const button of document.querySelectorAll('.request-open')){
+  button.onclick=()=>{
+    requestFood.value=button.id==='ingredient-request' ? $('ingredient-search').value.trim().slice(0,45) : '';
+    updateRequestLinks();
+    requestDialog.showModal();
+  };
+}
+requestFood.oninput=updateRequestLinks;
 const developer = new URLSearchParams(location.search).get('debug') === '1';
 $('about-open').onclick=()=>$('about').showModal();
 if(developer){

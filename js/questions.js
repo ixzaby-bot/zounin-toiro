@@ -197,6 +197,10 @@ export function setupQuestions(questions, generate, reset) {
     const choices = question.multiple
       ? ingredientChoices(question.options,{query,subgroup:subgroup.value,expanded})
       : question.options;
+    const request = $('ingredient-request');
+    request.hidden = !question.multiple;
+    request.classList.toggle('no-match', !choices.length);
+    request.textContent = choices.length ? '＋ 具材をリクエスト' : '見つからない具材をリクエスト';
     more.hidden = !question.multiple || filtered || question.options.length <= FEATURED_LIMIT;
     more.setAttribute('aria-expanded', expanded);
     more.textContent = expanded ? '定番具材だけを見る' : 'もっと具材を見る（全' + question.options.length + '種類）';

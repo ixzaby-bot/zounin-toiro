@@ -35,3 +35,17 @@
 #answer-options.ingredient-options { gap: .35rem; }
 #answer-options.ingredient-options label { min-height: 49px; padding: .3rem .4rem; gap: .35rem; }
 #answer-options.ingredient-options img { width: 2rem; height: 1.8rem; }
+
+.request-open { min-height:44px; padding:6px; background:transparent; color:var(--green); text-decoration:underline; text-underline-offset:.2em; border:0; font-size:.9rem; }
+#ingredient-request { width:100%; font-size:.88rem; }
+#ingredient-request.no-match { border:1px solid var(--line); background:#fffcf5; color:var(--red); font-weight:bold; text-decoration:none; }
+#answer-options.ingredient-options:empty { margin:0; }
+#request-dialog { width:min(92vw,25rem); max-height:90svh; color:var(--ink); background:var(--paper); }
+#request-dialog h2 { font-size:1.15rem; color:var(--red); margin:.25rem 0; }
+#request-dialog p { font-size:.92rem; line-height:1.65; }
+#request-dialog label { display:block; border-top:1px solid var(--line); padding-top:.8rem; font-size:.9rem; }
+#request-dialog input { display:block; width:100%; padding:.6rem; margin:.3rem 0 1rem; border:1px solid var(--line); border-radius:.4rem; font-size:1rem; }
+#request-dialog a { display:block; padding:.8rem .3rem; text-align:center; color:white; font-weight:bold; border-radius:.45rem; margin:.55rem 0; text-decoration:none; font-size:.93rem; background:var(--red); }
+#request-dialog #request-x { background:#191919; }
+#request-dialog .request-hint { font-size:.8rem; }
+#request-dialog button { min-height:44px; display:block; margin:auto; font-size:.9rem; }

@@ -103,7 +103,7 @@ body > footer {
 #about button { min-height:44px; }
 #about h3 { color:var(--red); font-size:1rem; margin:1.2rem 0 .4rem; }
 #about p { font-size:.94rem; line-height:1.85; margin:.4rem 0; }
-@media(max-width:520px){#about-open{order:-1;flex-basis:100%}}
+@media(max-width:520px){body > footer{gap:0 .45rem}#about-open,footer .request-open{order:-1;flex-basis:47%;padding-inline:0;font-size:.8rem}}
 
 body:has(#workspace.direct-editing) { overflow: hidden; }
 #workspace.direct-editing .preview {

@@ -85,6 +85,7 @@
     </div>
     <fieldset class="picture-options" id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
     <button id="ingredient-more" type="button" aria-controls="answer-options" aria-expanded="false" hidden>もっと具材を見る</button>
+    <button id="ingredient-request" class="request-open" type="button" aria-haspopup="dialog" hidden>＋ 具材をリクエスト</button>
     <div class="flow-actions">
       <button id="question-back" type="button">前の質問</button>
       <button id="question-next" class="primary" type="submit">次の質問</button>
@@ -207,9 +208,21 @@
 <footer>
   <span>© 2026 骨々海月</span>
   <button type="button" id="about-open" aria-haspopup="dialog">この作品について</button>
-  <span>雑煮ン十色 v1.0.1</span>
+  <button class="request-open" type="button" aria-haspopup="dialog">具材をリクエスト</button>
+  <span>雑煮ン十色 v1.0.2</span>
   <small id="revision" hidden></small>
 </footer>
+<dialog id="request-dialog" aria-labelledby="request-title">
+  <form method="dialog">
+    <h2 id="request-title">うちのお雑煮には、これ！</h2>
+    <p>追加してほしい具材を教えてください。具材名だけでも歓迎です。</p>
+    <a id="request-form" target="_blank" rel="noopener noreferrer">Googleフォームでリクエスト</a>
+    <label>または、Xでつぶやく<input id="request-food" type="text" maxlength="45" placeholder="具材名（例：焼きちくわ）" autocomplete="off"></label>
+    <a id="request-x" target="_blank" rel="noopener noreferrer">Xでリクエストを投稿</a>
+    <p class="request-hint">Xでは #雑煮ン十色 と #具材リクエスト を付けた下書きが開きます。投稿前に編集できます。</p>
+    <button value="close" autofocus>閉じる</button>
+  </form>
+</dialog>
 <dialog id="about" aria-labelledby="about-title">
   <form method="dialog"><h2 id="about-title">この作品について</h2><button autofocus>閉じる</button></form>
   <h3>作品紹介</h3>
