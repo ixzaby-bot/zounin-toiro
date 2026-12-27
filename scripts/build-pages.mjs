@@ -9,7 +9,7 @@ const sha=process.env.GITHUB_SHA;
 if(sha&&!/^[a-f0-9]{40}$/i.test(sha))throw Error('Invalid GITHUB_SHA');
 
 // Keep the SVG pair available for older exported settings that embed its catalog.
-const queue=['assets/title/ogp.png','assets/bowls/back.svg','assets/bowls/front.svg','index.html','data/assets.json','data/questions.json','data/regional-recipes.json','data/diagnosis-config.json','data/asset-inspection.json',
+const queue=['assets/title/ogp.png','assets/bowls/back.svg','assets/bowls/front.svg','index.html','data/assets.json','data/questions.json','data/regional-recipes.json','data/diagnosis-config.json',
   ...catalog.assets.flatMap(asset=>[asset.path,asset.thumbnail].filter(Boolean))];
 const visited=new Set();
 const pending=await mkdtemp(path.join(root,'.pages-build-'));
@@ -42,20 +42,21 @@ try{
   const target=path.join(pending,file);
   await mkdir(path.dirname(target),{recursive:true});
   if(file==='index.html'){
-   const html=await readFile(input,'utf8');
+   const html=(await readFile(input,'utf8')).replace(/<!-- local-only -->[\s\S]*?<!-- end-local -->/g,'');
    queueRefs(file,html,/(?:src|href)="([^"]+)"/g);
-   const label=sha?`テスト版 · ${sha.slice(0,7)}`:'テスト版 · ローカル確認';
-   const marker='<!-- pages-test-version -->';
-   if(!html.includes(marker))throw Error('Missing Pages version marker');
-   await writeFile(target,html.replace('src="js/main.js"',sha?'src="js/main.js?v='+sha+'"':'src="js/main.js"').replace(marker,`<div class="pages-test-version">${label}</div>`)
-      .replace('</head>','<meta name="robots" content="noindex, nofollow"></head>'));
+   const version=sha?'?v='+sha:'';
+   await writeFile(target,html.replace(/(js\/main\.js|css\/[\w-]+\.css)"/g,'$1'+version+'"'));
+  }else if(file==='data/regional-recipes.json'){
+   const survey=JSON.parse(await readFile(input,'utf8'));
+   for(const recipe of survey.recipes)delete recipe.sourceUrl;
+   await writeFile(target,JSON.stringify(survey));
   }else{
    if(file.endsWith('.css'))queueRefs(file,await readFile(input,'utf8'),/url\(["']?([^"'()]+)["']?\)/g);
-   if(file.endsWith('.js'))queueRefs(file,await readFile(input,'utf8'),/(?:from|import)\s+['"](\.[^'"]+)['"]/g);
-   if(file==='js/postcard-templates.js')queueRefs(file,await readFile(input,'utf8'),/new URL\(['"]([^'"]+)['"],\s*import\.meta\.url\)/g);
-   if(sha&&file.endsWith('.js')){
-    const sourceText=await readFile(input,'utf8');
-    await writeFile(target,sourceText.replace(/(from\s+['"]\.[^'"]+\.js)(['"])/g,'$1?v='+sha+'$2'));
+   if(file.endsWith('.js')){
+    const code=(await readFile(input,'utf8')).replace(/\/\* local-only \*\/[\s\S]*?\/\* end-local \*\//g,'');
+    queueRefs(file,code,/(?:from|import)\s+['"]([^'"]+)['"]/g);
+    queueRefs(file,code,/new URL\(['"](\.[^'"]+)['"],\s*import\.meta\.url\)/g);
+    await writeFile(target,sha?code.replace(/(from\s+['"]\.[^'"]+\.js)(['"])/g,'$1?v='+sha+'$2'):code);
    }else await copyFile(input,target);
   }
  }

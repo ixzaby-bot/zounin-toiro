@@ -3,10 +3,12 @@ import {placeFood} from './plating.js';
 
 export const DEFAULT_STATE = {bowl:'bowl_aka',soup:'soup_sumashi',mochi:'mochi_square',size:'medium',mochiCooking:'grilled',count:1,ingredients:['chicken','daikon','carrot_flower','shiitake_decorated','mitsuba'],effects:['steam','soup_highlight'],counts:{},seed:42};
 export function random(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+/* local-only */
 export function presetState(key,catalog){
  const presets={empty:{soup:'',count:0,ingredients:[],effects:[]},base:{ingredients:[],effects:[]},A:{ingredients:['chicken','mitsuba']},B:{mochi:'mochi_round',count:2,ingredients:['daikon','carrot_flower']},C:{},miso:{soup:'soup_shiromiso',mochi:'mochi_round',ingredients:['chicken','daikon','carrot_flower','shiitake_decorated']},D:{count:2,ingredients:catalog.assets.filter(a=>a.category==='ingredient'&&!a.selection?.hidden).map(a=>a.id)}};
  return {...structuredClone(DEFAULT_STATE),bowl:catalog.defaultBowl??DEFAULT_STATE.bowl,...presets[key]};
 }
+/* end-local */
 // Each illustration may contain several pieces; its whole group is one unit.
 const ROLE_SLOTS={protein:[[-128,27],[135,32],[-215,12]],root:[[116,-51],[-124,-47],[177,72],[-167,75]],mushroom:[[-64,79],[73,84],[207,-28]],leaf:[[42,-82]]};
 export function resolveMochi(catalog,state){

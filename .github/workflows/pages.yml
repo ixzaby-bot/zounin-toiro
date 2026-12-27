@@ -1,4 +1,4 @@
-name: Deploy test site to GitHub Pages
+name: Deploy 雑煮ン十色 to GitHub Pages
 
 on:
   push:

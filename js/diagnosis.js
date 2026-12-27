@@ -114,7 +114,7 @@ export function renderDiagnosis(panel, results, config) {
   if (best.tied) panel.append(h('p','同率の地域があります。'));
   if (best.matches.length) panel.append(h('p','一致・類似した特徴：'+best.matches.join('、')));
   const list=h('ol','','diagnosis-candidates');
-  list.setAttribute('aria-label','似ている地域と参考サイト');
+  list.setAttribute('aria-label','似ている地域と出典');
   for (const item of results) {
     const row=h('li','');
     const {recipe}=item;
@@ -123,11 +123,7 @@ export function renderDiagnosis(panel, results, config) {
     heading.append(h('strong',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture),
       h('span',score,'diagnosis-score'));
     row.append(heading,h('span',recipe.name,'diagnosis-dish'));
-    if (/^https?:\/\//i.test(recipe.sourceUrl)) {
-      const link=h('a','出典：'+(recipe.sourceName || '参考サイト'));
-      Object.assign(link,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
-      row.append(link);
-    }
+    if (recipe.sourceName) row.append(h('small','出典：'+recipe.sourceName));
     list.append(row);
   }
   panel.append(list,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));

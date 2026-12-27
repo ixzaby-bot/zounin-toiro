@@ -1,15 +1,31 @@
 import {setupSharing,shareText,drawLogo} from './sharing.js';
 import {validateCatalog,loadImages,validateSettings} from './assets.js';
-import {DEFAULT_STATE,makeLayout,presetState} from './layout.js';
+import {DEFAULT_STATE,makeLayout} from './layout.js';
 import {Renderer} from './renderer.js';
 import {bowlOptions,preserveBowlArrangement} from './bowls.js';
 import {setupPlatingEditor} from './plating-editor.js';
+/* local-only */
+import {presetState} from './layout.js';
 import {setupDebug} from './debug.js';
+/* end-local */
 import {resolveQuestions,setupQuestions} from './questions.js';
 import {diagnosisAnswers,rankRecipes,renderDiagnosis} from './diagnosis.js';
 import {setupPostcard} from './postcard.js';
+/* local-only */
 import {captureSample,setupSamples} from './plating-samples.js';
+/* end-local */
 const $=id=>document.getElementById(id);
+const developer = new URLSearchParams(location.search).get('debug') === '1';
+$('about-open').onclick=()=>$('about').showModal();
+if(developer){
+  const commit=new URL(import.meta.url).searchParams.get('v');
+  $('revision').textContent=commit ? 'commit '+commit.slice(0,7) : 'ローカル';
+  $('revision').hidden=false;
+}
+for(const el of document.querySelectorAll('#debug,#audit,.seed,#preset')){
+  const panel=el.closest('label,details');
+  if(panel)panel.hidden=!developer;
+}
 const startupControls=[...$('workspace').querySelectorAll('button,input,select')];
 for(const el of startupControls)el.disabled=true;
 const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:new Renderer($('canvas')),
@@ -47,16 +63,18 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   this.draw();
   if(message!==undefined)this.status(message);
  },
+/* local-only */
  restoreCatalog(){sceneRevision++;this.catalog=structuredClone(this.initialCatalog);this.images=initialImages;this.overrides={};this.state=presetState('C',this.catalog);controls();$('preset').value='C';this.buildSceneControls();void this.refresh('起動時の素材定義・配置・選択状態へ戻しました。');}
+/* end-local */
 };
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
-function custom(){ $('preset').value='custom'; }
+function custom(){ if($('preset'))$('preset').value='custom'; }
 function controls(){
  for(const[id,category]of [['bowl','bowl'],['soup','soup'],['mochi','mochi']]){
   const options=app.catalog.assets.filter(a=>a.category===category&&!a.parent&&!a.variantOf).map(a=>{const o=new Option(a.name,a.id);return o;});
   if(id==='soup')options.unshift(new Option('なし（空のお椀）',''));$(id).replaceChildren(...options);
  }
- for(const id of ['bowl','soup','mochi','size','count','seed'])$(id).value=app.state[id];
+ for(const id of ['bowl','soup','mochi','size','count','seed'])if($(id))$(id).value=app.state[id];
  $('ingredients').replaceChildren();
  for(const a of app.catalog.assets.filter(a=>a.category==='ingredient'&&!a.selection?.hidden)){
   const row=document.createElement('div');row.className='ingredient';const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=app.state.ingredients.includes(a.id);
@@ -67,17 +85,21 @@ function controls(){
  $('effects').replaceChildren();
  for(const a of app.catalog.assets.filter(a=>['effect','garnish'].includes(a.category))){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=app.state.effects.includes(a.id);input.onchange=()=>{app.state.effects=input.checked?[...app.state.effects,a.id]:app.state.effects.filter(id=>id!==a.id);if(app.overrides[`${a.id}:0`])delete app.overrides[`${a.id}:0`].visible;custom();app.refresh();};label.append(input,document.createTextNode(' '+a.name));$('effects').append(label);}
 }
-for(const id of ['soup','mochi','size','count','seed'])$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=value;custom();app.buildSceneControls();app.refresh();};
-$('preset').onchange=()=>{app.state=presetState($('preset').value,app.catalog);app.overrides={};controls();app.buildSceneControls();void app.refresh('プリセットを適用しました。個体上書きはリセットし、素材・マスクの基準値を維持しています。');};
+for(const id of ['soup','mochi','size','count','seed'])if($(id))$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=value;custom();app.buildSceneControls?.();app.refresh();};
+/* local-only */
+$('preset').onchange=()=>{app.state=presetState($('preset').value,app.catalog);app.overrides={};controls();app.buildSceneControls?.();void app.refresh('プリセットを適用しました。個体上書きはリセットし、素材・マスクの基準値を維持しています。');};
 $('export').onclick=()=>download(new Blob([JSON.stringify({format:'zounin-toiro/0.3',catalog:app.catalog,state:app.state,overrides:app.overrides},null,2)],{type:'application/json'}),'zounin-toiro-v03-settings.json');
+/* end-local */
 function requiredImages(items,catalog){
  const ids=new Set(items.filter(item=>item.visible).map(item=>item.assetId));
  for(const asset of catalog.assets)if(ids.has(asset.id)&&asset.parent)ids.add(asset.parent);
  return ids;
 }
 let sceneRevision=0;
+/* local-only */
 let importBusy=false;
-$('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
+$('import').onchange=async e=>{if(importBusy)return;try{const file=e.target.files[0];if(!file)return;importBusy=true;const revision=++sceneRevision;const data=validateSettings(JSON.parse(await file.text()));if(revision!==sceneRevision)return;app.catalog=data.catalog;app.state=data.state;app.overrides=data.overrides;app.images=new Map();controls();custom();app.buildSceneControls?.();await app.refresh('設定を読み込みました。');}catch(error){app.status(`読み込めませんでした：${error.message}`);}finally{importBusy=false;e.target.value='';}};
+/* end-local */
 function saveCanvas(canvas,name,status=message=>app.status(message)){canvas.toBlob(blob=>{if(blob){download(blob,name);status(`${canvas.width} × ${canvas.height}pxのPNGを保存しました。`);}else status('PNGの作成に失敗しました。');},'image/png');}
 let diagnosis={},sampleMode=false;
 const logoLayer=$('bowl-logo');
@@ -112,15 +134,17 @@ setupPostcard(() => {
  new Renderer(canvas).draw(app.catalog,app.images,app.items,app.state,{transparentBackground:true});
  return canvas;
 },saveCanvas,()=>sampleMode);
+/* local-only */
 $('frontPng').onclick=()=>{try{saveCanvas(app.renderer.exportFront(app.catalog,app.images,app.state.bowl),`${app.state.bowl}_front.png`);}catch(e){app.status(e.message);}};
 async function showAudit(){try{const r=await fetch('data/asset-inspection.json');if(!r.ok)throw Error();const rows=await r.json();$('audit').replaceChildren();for(const row of rows){const div=document.createElement('div');div.className='audit-row';const title=document.createElement('strong');title.textContent=row.path;const total=row.size[0]*row.size[1],corners=row.corners.map(v=>v[3]);const stats=document.createElement('span');stats.textContent=`${row.mode} / ${row.size.join(' × ')} / 透明 ${(row.alpha.zero/total*100).toFixed(1)}% ・ 半透明 ${(row.alpha.partial/total*100).toFixed(1)}% ・ 不透明 ${(row.alpha.opaque/total*100).toFixed(1)}% / α ${row.alpha.min}〜${row.alpha.max} / 四隅α ${corners.join(', ')} / 外側余白 ${(row.marginFraction*100).toFixed(1)}%`;div.append(title,stats);const note=document.createElement('p');note.className=row.warnings.length?'audit-warning':'hint';note.textContent=row.texture?'不透明の水彩テクスチャとして登録。':row.warnings.length?row.warnings.join(' / '):'透明領域あり。輪郭品質は合成画像で確認。';div.append(note);$('audit').append(div);}}catch{$('audit').textContent='検査レポートを取得できませんでした。';}}
+/* end-local */
 function setEditor(open){
   $('editor').hidden=!open;
   $('advanced-editor').setAttribute('aria-expanded',open);
   $('advanced-editor').textContent=open?'詳細カスタマイズを閉じる':'詳細カスタマイズ';
   $('workspace').classList.toggle('editing',open);
   if(!open) {
-    $('debug').open=false;
+    if($('debug'))$('debug').open=false;
     app.draw();
   }
 }
@@ -151,7 +175,7 @@ function resetBowl(){
   app.overrides={};
   app.state=structuredClone(DEFAULT_STATE);
   app.waitingForImages=false;
-  for(const id of ['showMask','showFront','showPoints','touch-drag'])$(id).checked=false;
+  for(const id of ['showMask','showFront','showPoints','touch-drag'])if($(id))$(id).checked=false;
   app.renderer.ctx.clearRect(0,0,1024,1024);
   app.status('');
 }
@@ -171,7 +195,7 @@ async function changeBowl(id){
   questionFlow.setBowl(id);
   $('bowl').value=id;
   custom();
-  app.buildSceneControls();
+  app.buildSceneControls?.();
   await app.refresh('お椀を変更しました。');
 }
 
@@ -251,16 +275,23 @@ async function generate(state,answers,settings){
   app.overrides=overrides;
   if(!editorReady){
     for(const el of startupControls)el.disabled=false;
-    setupDebug(app);
-    showAudit();
+/* local-only */
+    if(developer){ setupDebug(app); showAudit(); }
+/* end-local */
     editorReady=true;
   }
   controls();
   custom();
-  app.buildSceneControls();
+  app.buildSceneControls?.();
   await app.refresh();
   setEditor(false);
   app.status('');
+  currentAnswers=answers && new Map(answers);
+  updateDiagnosis(currentAnswers);
+}
+
+let currentAnswers;
+function updateDiagnosis(answers){
   const revision=++diagnosisRevision;
   diagnosisPanel.hidden=true;
   if(!answers)return;
@@ -278,6 +309,28 @@ async function generate(state,answers,settings){
   });
 }
 
+// Preserve skipped groups and the chosen sheep shape when other answers change.
+$('editor').addEventListener('change',event=>{
+  if(!currentAnswers || sampleMode)return;
+  const {id}=event.target;
+  const {ingredients,effects,count,mochi,soup}=app.state;
+  if(id==='soup')currentAnswers.set('soup',[soup]);
+  else if(id==='mochi'||id==='count'){
+    if(!count)currentAnswers.set('without-mochi',[]);
+    else currentAnswers.delete('without-mochi');
+    if(id==='mochi'||!currentAnswers.has('mochi'))currentAnswers.set('mochi',[mochi]);
+    currentAnswers.set('mochiCooking',[app.state.mochiCooking]);
+  }else if(event.target.closest('#ingredients,#effects')){
+    const selected=new Set([...ingredients,...effects]);
+    for(const q of activeQuestions.filter(q=>q.multiple)){
+      const values=q.options.map(o=>o.value).filter(value=>selected.has(value));
+      if(values.length || currentAnswers.get(q.id))currentAnswers.set(q.id,values);
+    }
+  }else return;
+  updateDiagnosis(currentAnswers);
+});
+
+let activeQuestions;
 async function start(){
   try{
     const [catalog,definitions]=await Promise.all([
@@ -286,12 +339,14 @@ async function start(){
     ]);
     app.initialCatalog=validateCatalog(catalog);
     const questions=resolveQuestions(definitions,app.initialCatalog);
+    activeQuestions=questions;
     diagnosisData=Promise.all([readData('data/regional-recipes.json'),readData('data/diagnosis-config.json')])
       .then(([survey,config])=>({survey,config,questions})).catch(()=>null);
     questionFlow=setupQuestions(questions,generate,resetBowl);
     $('begin').disabled=false;
     $('title-status').textContent='';
-    if(new URLSearchParams(location.search).get('debug')==='1'){
+/* local-only */
+    if(developer){
       void setupSamples({
         catalog:app.initialCatalog,
         show:async settings=>{
@@ -314,8 +369,9 @@ async function start(){
         download,editing:plating.active,finishEditing:()=>$('plating-done').click()
       }).then(controller=>{samples=controller;}).catch(error=>{$('sample-status').textContent=error.message;});
     }
+/* end-local */
   }catch(error){
-    $('title-status').textContent=`起動できませんでした。 ${error.message}。HTTPサーバー経由で開いてください。`;
+    $('title-status').textContent='読み込めませんでした。通信環境を確認して、もう一度ページを開いてください。';
   }
 }
 

@@ -118,7 +118,7 @@ export function setupPostcard(snapshot, saveCanvas, sampleMode) {
     .map(name => [name, form.elements.namedItem(name)]));
   const now = new Date();
   const year = now.getFullYear();
-  const suggestedYear = now.getMonth() === 11 ? year + 1 : year;
+  const suggestedYear = Math.max(2027, now.getMonth() === 11 ? year + 1 : year);
   for (const y of [suggestedYear, suggestedYear === year ? year + 1 : year]) {
     fields.year.add(new Option(`${y}年`, `${y}年`));
   }

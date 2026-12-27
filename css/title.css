@@ -1,5 +1,5 @@
 
-body:has(#title-screen:not([hidden])) > :is(header, footer) { display: none; }
+body:has(#title-screen:not([hidden])) > header { display: none; }
 
 #title-screen {
   --title-paper: #fff1d9;
