@@ -123,7 +123,11 @@ export function renderDiagnosis(panel, results, config) {
     heading.append(h('strong',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture),
       h('span',score,'diagnosis-score'));
     row.append(heading,h('span',recipe.name,'diagnosis-dish'));
-    if (recipe.sourceName) row.append(h('small','出典：'+recipe.sourceName));
+    if (recipe.sourceUrl?.startsWith('https://www.jatcc.or.jp/')) {
+      const link=h('a','出典：'+(recipe.sourceName || '全国調理師養成施設協会'));
+      Object.assign(link,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
+      row.append(link);
+    } else if (recipe.sourceName) row.append(h('small','出典：'+recipe.sourceName));
     list.append(row);
   }
   panel.append(list,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));

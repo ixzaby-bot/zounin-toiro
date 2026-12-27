@@ -46,10 +46,6 @@ try{
    queueRefs(file,html,/(?:src|href)="([^"]+)"/g);
    const version=sha?'?v='+sha:'';
    await writeFile(target,html.replace(/(js\/main\.js|css\/[\w-]+\.css)"/g,'$1'+version+'"'));
-  }else if(file==='data/regional-recipes.json'){
-   const survey=JSON.parse(await readFile(input,'utf8'));
-   for(const recipe of survey.recipes)delete recipe.sourceUrl;
-   await writeFile(target,JSON.stringify(survey));
   }else{
    if(file.endsWith('.css'))queueRefs(file,await readFile(input,'utf8'),/url\(["']?([^"'()]+)["']?\)/g);
    if(file.endsWith('.js')){
