@@ -35,14 +35,13 @@
   <div class="share-buttons">
     <button type="button" class="share-image">画像を共有</button>
   </div>
-  <p class="share-hint">共有メニューからXやLINEなどを選べます。</p>
-  <details class="x-web">
+  <details class="x-web" hidden>
     <summary>ブラウザ版Xで共有</summary>
     <p>画像をコピーして、Xの投稿欄に貼り付けてください。貼り付けできない場合は「画像を保存」から保存して添付できます。</p>
     <button type="button" class="copy-image">画像をコピー</button>
     <button type="button" class="open-x">Xの投稿画面を開く</button>
   </details>
-  <details class="share-draft">
+  <details class="share-draft" hidden>
     <summary>投稿文を確認・コピー</summary>
     <button class="share-only" type="button" hidden>画像だけを共有</button>
     <textarea aria-label="投稿文とURL" rows="6" readonly></textarea>

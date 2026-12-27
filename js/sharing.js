@@ -69,7 +69,6 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
   const canCopy=Boolean(navigator.clipboard?.write && window.ClipboardItem);
   copyImage.hidden=!canCopy;
   if(!canCopy) web.querySelector('p').textContent='「画像を保存」で保存した画像を、Xの投稿画面で添付してください。';
-  if(!navigator.share||!navigator.canShare) get('.share-hint').textContent='画像を保存して、投稿文をコピーできます。';
   let branding=true, busy=false;
   const fullText=()=>text()+'\n\n'+publicUrl;
   function refresh() {
@@ -77,8 +76,14 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
     draft.value=fullText();
     note.textContent='';
   }
+  function reset() {
+    web.hidden=details.hidden=true;
+    web.open=details.open=false;
+    refresh();
+  }
   function fallback() {
     refresh();
+    web.hidden=details.hidden=false;
     details.open=true;
     note.textContent='画像を保存し、投稿文をコピーして共有先に貼り付けてください。';
   }
@@ -110,10 +115,10 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
   save.onclick=()=>saveCanvas(output(),filename,message=>{note.textContent=message;});
   async function send(filesOnly){
     if (busy||save.disabled) return;
+    reset();
     if (!navigator.share||!navigator.canShare) return fallback();
     busy=true;
     share.disabled=true;
-    note.textContent='';
     let combined=false;
     try {
       const message=text();
@@ -123,8 +128,9 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
       combined=!filesOnly && Boolean(payload.text);
       await navigator.share(combined ? payload : {files:payload.files});
       if (!combined) {
+        details.hidden=false;
         details.open=true;
-        note.textContent='画像のみ共有しました。投稿文は下からコピーできます。';
+        note.textContent='画像のみ共有しました。投稿文もコピーできます。';
       }
     } catch(error) {
       if (error.name==='AbortError') note.textContent='共有をキャンセルしました。';
@@ -147,6 +153,6 @@ export function setupSharing({root,save,filename,output,text,saveCanvas,onLogo})
     branded:()=>branding&&logo.checked,
     enableLogo(enabled) { branding=enabled; logo.closest('label').hidden=!enabled; },
     setPending(pending) { save.disabled=pending; share.disabled=pending||busy; },
-    reset() { web.open=details.open=false; refresh(); }
+    reset
   };
 }

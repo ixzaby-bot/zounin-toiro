@@ -49,5 +49,8 @@ test('both screens use a single native share action alongside save',()=>{
   assert.equal(html.match(/class="share-image"/g).length,1);
   assert.doesNotMatch(html,/class="share-x"/);
   assert.match(html,/class="open-x"/);
+  assert.doesNotMatch(html,/class="share-hint"/);
+  assert.match(html,/<details class="x-web" hidden>/);
+  assert.match(html,/<details class="share-draft" hidden>/);
   for(const id of ['bowl-share','card-share','png','postcard-save'])assert.ok(html.includes('id="'+id+'"'));
 });

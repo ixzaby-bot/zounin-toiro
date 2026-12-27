@@ -15,7 +15,6 @@
 }
 .share-panel p { margin:.35rem 0 0; font-size:.78rem; }
 .share-panel p:empty {display:none}
-.share-panel .share-hint {color:#705f50}
 .share-panel summary { color:var(--green); line-height:2.65; font-size:.85rem; }
 .share-panel textarea { width:100%; display:block; padding:.5rem; font-size:1rem; border:1px solid var(--line); }
 .share-copy { margin-top:.45rem; }
