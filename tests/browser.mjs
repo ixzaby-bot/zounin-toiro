@@ -37,6 +37,21 @@ try {
     const state={...presetState('base',catalog),soup,ingredients:[asset.id],effects:['steam','soup_highlight','bubbles','yuzu','shichimi']};renderer.draw(catalog,images,makeLayout(catalog,state),state);
   }
   for(const mochi of ['mochi_square','mochi_round'])for(const size of ['small','medium','large'])for(const count of [1,2,3]){const state={...presetState('base',catalog),mochi,size,count};renderer.draw(catalog,images,makeLayout(catalog,state),state);}
+  const extra={...presetState('base',catalog),soup:'soup_mentsuyu',mochi:'mochi_filled',mochiCooking:'fried',
+    ingredients:['aburaage','chikuwa','zenmai','spinach'],effects:['kinako'],kinakoSide:true};
+  const drawExtra=(state,debug={})=>renderer.draw(catalog,images,makeLayout(catalog,state),state,debug);
+  const patch=(x,y)=>c.getContext('2d').getImageData(x,y,20,20).data;
+  for(const editing of [false,true]){
+    drawExtra({...extra,kinakoSide:false},{editing});
+    const blank=patch(195,818);
+    drawExtra(extra,{editing});
+    if(!patch(195,818).some((v,i)=>v!==blank[i]))throw Error('Missing kinako plate');
+  }
+  drawExtra(extra);
+  const friedPixels=c.getContext('2d').getImageData(300,390,420,220).data;
+  drawExtra({...extra,mochiCooking:'plain'});
+  if(!c.getContext('2d').getImageData(300,390,420,220).data.some((v,i)=>v!==friedPixels[i]))throw Error('Missing fried crust');
+  results.push('PASS：No.09の具材、揚げ餅と別皿きな粉の通常・編集表示');
   const soups=catalog.assets.filter(asset=>asset.category==='soup');
   for(const bowl of catalog.assets.filter(asset=>asset.category==='bowl'&&!asset.parent)){
     const colors=new Set();

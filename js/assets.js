@@ -70,6 +70,7 @@ export function validateCatalog(c){
    for(const n of p.rotation)range(n,-180,180,'回転範囲');
    if(p.shadow!==undefined)range(p.shadow?.opacity,0,1,'影の透明度');
   }
+  if(a.tintStrength!==undefined)range(a.tintStrength,0,1,'色の濃さ');
   if(a.tint&&!/^#[\da-f]{6}$/i.test(a.tint))throw Error('色は#RRGGBBで指定してください');
  }
  const byId=new Map(c.assets.map(a=>[a.id,a]));
@@ -99,7 +100,8 @@ export function validateSettings(v){
  if(v?.format!=='zounin-toiro/0.3')throw Error('v0.3の設定JSONを選んでください（v0.2は素材ID・座標が異なります）');validateCatalog(v.catalog);
  const s=v.state,assets=new Map(v.catalog.assets.map(a=>[a.id,a]));
  if(!object(s)||!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295||![0,1,2,3].includes(s.count)||!['small','medium','large'].includes(s.size))throw Error('選択状態が不正です');
- if(s.mochiCooking!==undefined&&!['grilled','plain'].includes(s.mochiCooking))throw Error('餅の調理方法が不正です');
+ if(s.kinakoSide!==undefined&&typeof s.kinakoSide!=='boolean')throw Error('きな粉の盛り付けが不正です');
+ if(s.mochiCooking!==undefined&&!['grilled','plain','fried','grilled_simmered','separate'].includes(s.mochiCooking))throw Error('餅の調理方法が不正です');
  for(const[k,category]of [['bowl','bowl'],['soup','soup'],['mochi','mochi']]){if(k==='soup'&&s[k]==='')continue;if(!(assets.get(s[k])?.category===category&&!assets.get(s[k]).parent&&!assets.get(s[k]).variantOf))throw Error('選択素材が見つかりません');}
  for(const[k,categories]of [['ingredients',['ingredient']],['effects',['effect','garnish']]])if(!Array.isArray(s[k])||new Set(s[k]).size!==s[k].length||s[k].some(id=>!categories.includes(assets.get(id)?.category)))throw Error('具材/演出の選択が不正です');
  if(!object(s.counts)||Object.entries(s.counts).some(([id,n])=>assets.get(id)?.category!=='ingredient'||!Number.isInteger(n)||n<1||n>12))throw Error('表示個数が不正です');

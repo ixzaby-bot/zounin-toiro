@@ -13,7 +13,7 @@ const kyoto=survey.recipes.find(recipe=>recipe.prefecture==='京都府');
 const newBowl=entries=>diagnosisAnswers(questions,new Map(entries),config);
 const match=(dish,recipe=kyoto,settings=config)=>compareRecipe(dish,recipe,settings,survey.foods);
 const kyotoAnswers=[['soup',['soup_shiromiso']],['mochi',['mochi_round']],['mochiCooking',['plain']],
- ['vegetables',['daikon','carrot_flower']]];
+ ['vegetables',['daikon','carrot_flower','kashira_imo']]];
 
 test('source-backed recipes retain 46 prefectures, provenance and unsupported ingredients', () => {
   assert.equal(survey.recipes.length,112);
@@ -73,15 +73,15 @@ test('complete matching, wrong soup or mochi, and scaled partial match', () => {
 test('weighted Jaccard penalizes extra foods, deduplicates variants and ignores quantities', () => {
   const exact=newBowl(kyotoAnswers);
   const base=new Map(kyotoAnswers);
-  base.set('vegetables',['daikon','carrot_flower','carrot_round']);
+  base.set('vegetables',['daikon','carrot_flower','carrot_round','kashira_imo']);
   base.set('count',[3]);
   assert.deepEqual(newBowl(base),exact);
-  base.set('vegetables',['daikon','carrot_flower','satoimo','mizuna','turnip','burdock']);
+  base.set('vegetables',['daikon','carrot_flower','satoimo','mizuna','turnip','burdock','kashira_imo']);
   base.set('seafood',['salmon','salmon_small']);
   const extra=newBowl(base);
-  assert.equal(match(extra).percent,71);
+  assert.equal(match(extra).percent,75);
   const settings={...config,foodWeights:{[foodId('大根')]:3}};
-  assert.equal(match(extra,kyoto,settings).percent,78);
+  assert.equal(match(extra,kyoto,settings).percent,80);
 });
 
 test('skipped groups, explicit empty selections, unknown cooking and no mochi differ', () => {
@@ -187,7 +187,7 @@ test('all recorded recipes retain a perfect match on their comparable features',
     assert.ok(comparableFoods.has(id) && survey.recipes.some(r=>r.ingredients.includes(id)),group.label);
   }
   for(const recipe of survey.recipes){
-    const ingredients=new Set(recipe.ingredients.map(id=>config.ingredientImageReuse[id]?.comparisonFoodId??id)
+    const ingredients=new Set(recipe.ingredients.map(id=>config.ingredientImageReuse[id]?.comparisonFoodId??config.genericIngredients[id]?.[0]??id)
       .filter(id=>comparableFoods.has(id)));
     const dish={soup:recipe.soup,mochi:recipe.mochi,mochiCooking:recipe.mochiCooking,ingredients,comparableFoods};
     assert.equal(match(dish,recipe).percent,100,recipe.name);
@@ -305,4 +305,42 @@ test('extra selectable ingredients lower the score for every regional example',(
     const dish={...base,soup:recipe.soup,mochi:recipe.mochi,mochiCooking:recipe.mochiCooking,ingredients:new Set([extra])};
     assert.ok(match(dish,recipe).percent<100,recipe.id);
   }
+});
+
+test('all 109 recorded visible foods have a selectable counterpart, shared ID or explicit generic rule',()=>{
+  const {comparableFoods}=fullDish('soup_shoyu');
+  const ids=new Set(survey.recipes.flatMap(r=>r.ingredients));
+  assert.equal(ids.size,109);
+  for(const id of ids){
+    const options=config.genericIngredients[id]??[config.ingredientImageReuse[id]?.comparisonFoodId??id];
+    assert.ok(options.length && options.every(k=>comparableFoods.has(k)),survey.foods[id]);
+  }
+  for(const [generic,first,second] of [['ねぎ','long_onion','green_onion'],['きのこ','maitake','enoki'],['海苔','iwa_nori','nama_nori']]){
+    const recipe={...kyoto,soup:null,mochi:null,mochiCooking:null,ingredients:[foodId(generic)]};
+    assert.equal(match(fullDish('soup_shoyu',first),recipe).percent,100);
+    assert.equal(match(fullDish('soup_shoyu',first,second),recipe).percent,50);
+    assert.equal(match(fullDish('soup_shoyu',second),{...recipe,ingredients:[config.assetIds.ingredients[first]]}).percent,0);
+  }
+});
+test('new cooking details score once and fried mochi has its own comparison',()=>{
+  for(const [method,key] of [['separate','plain'],['grilled_simmered','grilled'],['fried','fried']]){
+    const dish=newBowl([['mochiCooking',[method]]]);
+    assert.equal(dish.mochiCooking,key);
+    assert.equal(match(dish,{...kyoto,mochiCooking:key}).percent,100);
+  }
+  for(const [rid,soup,mochi,cooking] of [
+    ['C4107','soup_mentsuyu','mochi_square','fried'],['C4457','soup_milk_miso','mochi_square','grilled'],
+    ['C5001','soup_unseasoned','mochi_round','plain'],['Z37','soup_shiromiso','mochi_filled','plain'],
+    ['R19-01','soup_shoyu','mochi_rice_dumpling','plain'],['C4803','soup_sumashi','mochi_hanabira','grilled']]){
+    const recipe=survey.recipes.find(r=>r.id===rid);
+    const dish=newBowl([['soup',[soup]],['mochi',[mochi]],['mochiCooking',[cooking]]]);
+    assert.equal(match(dish,recipe).percent,100,rid);
+  }
+});
+test('white and pink kamaboko share one score and serving kinako separately leaves scores unchanged',()=>{
+  const entries=[['soup',['soup_light_miso']],['finish',['kinako']],['other',['kamaboko','white_kamaboko']]];
+  const side=[...entries,['kinakoSide',[true]]];
+  assert.equal(newBowl(entries).ingredients.size,2);
+  assert.deepEqual(newBowl(entries),newBowl(side));
+  assert.equal(stateFromAnswers(questions,new Map(side)).kinakoSide,true);
 });

@@ -9,21 +9,37 @@
         "category": "soup",
         "choicesByAsset": {
           "soup_chicken": [],
-          "soup_shio": [{"value":"soup_shio","label":"塩仕立て"}],
-          "soup_shoyu": [{"value":"soup_shoyu","label":"醤油仕立て"}]
+          "soup_shio": [
+            {
+              "value": "soup_shio",
+              "label": "塩仕立て"
+            }
+          ],
+          "soup_shoyu": [
+            {
+              "value": "soup_shoyu",
+              "label": "醤油仕立て"
+            }
+          ]
         }
       }
     },
     {
       "id": "mochi",
-      "title": "お餅はどんな形ですか？",
+      "title": "お餅はどれにする？",
       "field": "mochi",
       "source": {
         "category": "mochi",
         "choicesByAsset": {
           "mochi_sheep": [
-            { "value": "mochi_sheep_square", "label": "羊餅（角餅扱い）" },
-            { "value": "mochi_sheep_round", "label": "羊餅（丸餅扱い）" }
+            {
+              "value": "mochi_sheep_square",
+              "label": "羊餅（角餅扱い）"
+            },
+            {
+              "value": "mochi_sheep_round",
+              "label": "羊餅（丸餅扱い）"
+            }
           ]
         }
       }
@@ -31,7 +47,7 @@
     {
       "id": "mochiCooking",
       "field": "mochiCooking",
-      "title": "お餅は焼く？",
+      "title": "お餅はどう調理する？",
       "defaultValue": "grilled",
       "options": [
         {
@@ -41,6 +57,18 @@
         {
           "value": "plain",
           "label": "焼かない"
+        },
+        {
+          "value": "fried",
+          "label": "揚げる"
+        },
+        {
+          "value": "grilled_simmered",
+          "label": "焼いてから煮る"
+        },
+        {
+          "value": "separate",
+          "label": "別鍋で煮る"
         }
       ]
     },

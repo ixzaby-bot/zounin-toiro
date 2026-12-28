@@ -17,7 +17,8 @@ test('mochi questions are last, and both existing bowls remain available', () =>
  assert.deepEqual(questions.find(q=>q.id==='bowl').options.map(o=>o.value),['bowl_aka','bowl_shu_urushi']);
  const shapes=questions.find(q=>q.id==='mochi').options;
  assert.deepEqual(shapes.map(o=>[o.value,o.previewAsset.id]),[
-  ['mochi_square','mochi_square_plain'],['mochi_round','mochi_round_plain'],['mochi_sheep_square','mochi_sheep_plain'],['mochi_sheep_round','mochi_sheep_plain']
+  ['mochi_square','mochi_square_plain'],['mochi_round','mochi_round_plain'],['mochi_sheep_square','mochi_sheep_plain'],['mochi_sheep_round','mochi_sheep_plain'],
+  ...['filled','rice_dumpling','hanabira'].map(type=>['mochi_'+type,'mochi_'+type+'_plain'])
  ]);
  assert.deepEqual(questions.find(q=>q.id==='count').options.map(o=>o.value),[1,2,3]);
  const answers=new Map([['soup',['soup_sumashi']],['mochi',['mochi_round']],['count',[1]]]);

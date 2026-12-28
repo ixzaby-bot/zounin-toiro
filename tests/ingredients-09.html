@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雑煮ン十色｜No.09 盛り付け見本</title>
+<style>
+body{max-width:1040px;padding:16px;margin:auto;background:#f7f2e7;color:#443427;font:16px/1.7 system-ui,sans-serif}
+h1,h2{font-family:serif;line-height:1.35}a,h2{color:#963c2c}a{float:right}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:12px}
+figure{margin:0;text-align:center;background:#fffbf3;border:1px solid #e9dcc9;border-radius:12px;padding:10px}
+canvas{display:block;width:100%;height:auto}small{display:block;color:#655846}
+.foods{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.foods figure{font-size:14px}
+</style>
+<a href="../">自分で作る →</a><h1>雑煮ン十色</h1>
+<h2>盛り付け見本</h2><p id="status">読み込み中…</p><section id="examples"></section>
+<h2>No.09 の具材</h2><section class="foods" id="sheet"></section>
+<h2>既存の絵を使った具材と切り方</h2><section class="foods" id="shared"></section>
+<script type="module">
+import {loadImages} from '../js/assets.js';
+import {Renderer} from '../js/renderer.js';
+import {makeLayout,DEFAULT_STATE} from '../js/layout.js';
+const status=document.querySelector('#status');
+const catalog=await (await fetch('../data/assets.json')).json();
+const examples=[
+ ['油揚げ・竹輪・ぜんまい','醤油仕立て ／ 揚げ餅','shoyu','square','fried',['aburaage','chikuwa','zenmai','spinach','ginnan']],
+ ['牡蠣と焼きはぜ','塩・醤油 ／ 花びら餅','salt_soy','hanabira','grilled',['oyster','grilled_haze','white_onion','white_kamaboko']],
+ ['きな粉を別皿に','淡色味噌 ／ 焼き丸餅','light_miso','round','grilled',['daikon','satoimo','tofu','kinako']],
+ ['あん餅の白味噌雑煮','白味噌 ／ 焼かないあん餅','shiromiso','filled','plain',['carrot_round','daikon','satoimo','aonori']],
+ ['コーンとじゃがいも','味噌＋乳製品 ／ 焼き角餅','milk_miso','square','grilled_simmered',['corn','potato','salmon_small','ikura','cabbage']],
+ ['十六島海苔','すまし汁 ／ 別鍋で煮た丸餅','sumashi','round','separate',['uppurui_nori']]
+];
+const foods=catalog.assets.filter(a=>a.foodGroup&&(a.tint||a.sourcePath?.endsWith('九種.png')));
+const states=examples.map(([, ,soup,shape,mochiCooking,ids],i)=>{
+ const state={...DEFAULT_STATE,bowl:i%2?'bowl_shu_urushi':'bowl_aka',soup:'soup_'+soup,mochi:'mochi_'+shape,mochiCooking,kinakoSide:ids.includes('kinako'),ingredients:[],effects:['steam','soup_highlight']};
+ for(const id of ids)state[catalog.assets.find(a=>a.id===id).category==='garnish'?'effects':'ingredients'].push(id);
+ return state;
+});
+const scenes=states.map(s=>makeLayout(catalog,s));
+const needed=new Set([...foods.map(a=>a.id),...scenes.flat().filter(i=>i.visible).map(i=>i.assetId)]);
+const {images,missing}=await loadImages({...catalog,assets:catalog.assets.map(a=>({...a,path:'../'+a.path}))},needed);
+function card(id,name,desc,size){
+ const figure=document.createElement('figure'),canvas=document.createElement('canvas'),small=document.createElement('small');
+ canvas.width=canvas.height=size;small.textContent=desc;
+ figure.append(canvas,name,small);document.getElementById(id).append(figure);return canvas;
+}
+states.forEach((state,i)=>new Renderer(card('examples',examples[i][0],examples[i][1],1024)).draw(catalog,images,scenes[i],state));
+for(const a of foods){
+ const canvas=card(a.tint?'shared':'sheet',a.name,'',216),ctx=canvas.getContext('2d');
+ const scale=198/Math.max(a.size.width,a.size.height);
+ ctx.translate(108,108);
+ if(images.has(a.id))new Renderer(canvas).drawFood(ctx,images.get(a.id),a,{width:a.size.width*scale,height:a.size.height*scale},{});
+}
+status.textContent=missing.length?'読込失敗 '+missing.join('、'):'ローカル確認用　｜　6つの作例と追加素材';
+</script></html>

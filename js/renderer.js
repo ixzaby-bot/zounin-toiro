@@ -68,7 +68,7 @@ export class Renderer{
    if(a.clip&&!isFood(a)){regionPath(lc,catalog.regions[a.region]);lc.clip();}
    if(a.category==='soup')this.soup(lc,img,a,item,catalog);
    else{
-    this.transform(lc,item);this.image(lc,img,a,item);
+    this.transform(lc,item);this.drawFood(lc,img,a,item,state);
     if(item.immersion>0&&state.soup){
      lc.globalCompositeOperation='source-atop';
      const color=catalog.assets.find(a=>a.id===state.soup)?.tint||'#d4a249';
@@ -79,7 +79,7 @@ export class Renderer{
    }
    lc.restore();
    ctx.save();ctx.globalAlpha=item.opacity;
-   if(innerRim&&(isFood(a)||a.category==='soup'))ctx.clip(innerRim);
+   if(innerRim&&!(a.id==='kinako'&&state.kinakoSide)&&(isFood(a)||a.category==='soup'))ctx.clip(innerRim);
    if(state.soup&&item.shadow?.opacity)this.foodShadow(ctx,item,catalog.regions.soup);
    ctx.drawImage(this.layer,0,0);ctx.restore();
    if(a.category==='bowl'){
@@ -104,9 +104,43 @@ export class Renderer{
    const img=images.get(item.assetId);
    if(!item.visible||!item.opacity||!img)continue;
    ctx.save();ctx.globalAlpha=item.opacity;this.transform(ctx,item);
-   this.image(ctx,img,assets.get(item.assetId),item);ctx.restore();
+   const asset=assets.get(item.assetId);
+   if(!asset.tint && !(asset.category==='mochi'&&state.mochiCooking==='fried') && !(asset.id==='kinako'&&state.kinakoSide)){
+    this.image(ctx,img,asset,item);ctx.restore();continue;
+   }
+   const layer=this.layer.getContext('2d');
+   layer.clearRect(0,0,1024,1024);layer.save();layer.translate(512,512);
+   this.drawFood(layer,img,asset,item,state);layer.restore();
+   ctx.drawImage(this.layer,-512,-512);ctx.restore();
   }
   this.guides(catalog,images,items,debug);
+ }
+ drawFood(ctx,img,asset,item,state){
+  if(asset.id==='kinako' && state.kinakoSide){
+   for(const [y,rx,ry,color] of [[14,105,55,'#783827'],[9,106,55,'#bd4e30'],[9,101,51,'#f9e4ad'],[9,98,49,'#fff5e0'],[10,87,42,'#ead7b3']]){
+    ctx.beginPath();ctx.ellipse(0,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+   }
+  }
+  this.image(ctx,img,asset,item);
+  const fried=asset.category==='mochi'&&state.mochiCooking==='fried';
+  if(!fried&&!asset.tint)return;
+  ctx.save();
+  ctx.globalCompositeOperation='source-atop';
+  const w=item.width,h=item.height;
+  if(fried){
+   const crust=ctx.createRadialGradient(0,0,0,0,0,w*.54);
+   crust.addColorStop(0,'#ffbf4666');crust.addColorStop(1,'#c46a11bc');
+   ctx.fillStyle=crust;
+  }else ctx.fillStyle=asset.tint+({surimi:'76',white_onion:'c5',white_kamaboko:'b5'}[asset.id]??'45');
+  ctx.fillRect(-w/2,-h/2,w,h);
+  if(fried){
+   // Fixed flecks keep the same crust when the user moves or exports the mochi.
+   for(let i=0;i<135;i++){
+    ctx.fillStyle=i%3?'#fff4c874':'#95400f55';
+    ctx.beginPath();ctx.arc(Math.sin(i*74.39)*w*.49,Math.sin(i*3.33)*h*.48,1+i%4*.55,0,Math.PI*2);ctx.fill();
+   }
+  }
+  ctx.restore();
  }
  foodShadow(ctx,item,region){
   ctx.save();
@@ -125,7 +159,7 @@ export class Renderer{
   ctx.fillStyle=a.tint;ctx.fillRect(0,0,1024,1024);
   ctx.save();ctx.globalAlpha=s.textureStrength;ctx.filter=`brightness(${s.brightness}) saturate(${s.saturation})`;
   this.transform(ctx,item);this.image(ctx,image,a,item);ctx.restore();
-  ctx.save();ctx.globalAlpha=s.tintStrength;ctx.fillStyle=a.tint;ctx.fillRect(0,0,1024,1024);ctx.restore();
+  ctx.save();ctx.globalAlpha=a.tintStrength??s.tintStrength;ctx.fillStyle=a.tint;ctx.fillRect(0,0,1024,1024);ctx.restore();
   ctx.save();ctx.translate(r.cx,r.cy);ctx.rotate(r.rotation*Math.PI/180);ctx.scale(r.rx,r.ry);
   const shade=ctx.createRadialGradient(0,0,.72,0,0,1.04);shade.addColorStop(0,'#51301d00');shade.addColorStop(1,`rgba(81,48,29,${s.edgeShade})`);ctx.fillStyle=shade;ctx.fillRect(-2,-2,4,4);ctx.restore();
  }

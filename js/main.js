@@ -63,6 +63,8 @@ const app={state:structuredClone(DEFAULT_STATE),overrides:{},items:[],renderer:n
   const {catalog,images}=this;
   const items=this.items=makeLayout(catalog,this.state,this.overrides);
   this.updateDebug?.();
+  $('editor-kinako-choice').hidden=!this.state.effects.includes('kinako');
+  $('editor-kinako-side').checked=Boolean(this.state.kinakoSide);
   const garnishes=this.state.effects.filter(id=>catalog.assets.some(a=>a.id===id&&a.category==='garnish')).length;
   $('summary').textContent=`具材 ${this.state.ingredients.length+garnishes}種類 ・ お餅 ${this.state.count}個`;
   if(this.missingAssets().length){
@@ -99,6 +101,8 @@ function controls(){
   }
   $(id).replaceChildren(...options);
  }
+ $('mochiCooking').replaceChildren(...activeQuestions.find(q=>q.id==='mochiCooking').options.map(o=>new Option(o.label,o.value)));
+ $('mochiCooking').value=app.state.mochiCooking??'grilled';
  for(const id of ['bowl','soup','mochi','size','count','seed'])if($(id))$(id).value=app.state[id];
  $('ingredients').replaceChildren();
  for(const a of app.catalog.assets.filter(a=>a.category==='ingredient'&&!a.selection?.hidden)){
@@ -107,10 +111,17 @@ function controls(){
   const count=document.createElement('input');Object.assign(count,{type:'number',min:1,max:12,step:1,value:app.state.counts[a.id]??a.defaultCount});count.setAttribute('aria-label',`${a.name}の表示単位`);
   count.onchange=()=>{const n=Number(count.value);if(!Number.isInteger(n)||n<1||n>12){count.value=app.state.counts[a.id]??a.defaultCount;return;}app.state.counts[a.id]=n;custom();app.refresh();};row.append(label,count);$('ingredients').append(row);
  }
+ $('editor-kinako-choice').hidden=!app.state.effects.includes('kinako');
+ $('editor-kinako-side').checked=Boolean(app.state.kinakoSide);
+ $('editor-kinako-side').onchange=()=>{
+  app.state.kinakoSide=$('editor-kinako-side').checked;
+  delete app.overrides['kinako:0'];
+  custom();app.refresh();
+ };
  $('effects').replaceChildren();
  for(const a of app.catalog.assets.filter(a=>['effect','garnish'].includes(a.category))){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=app.state.effects.includes(a.id);input.onchange=()=>{app.state.effects=input.checked?[...app.state.effects,a.id]:app.state.effects.filter(id=>id!==a.id);if(app.overrides[`${a.id}:0`])delete app.overrides[`${a.id}:0`].visible;custom();app.refresh();};label.append(input,document.createTextNode(' '+a.name));$('effects').append(label);}
 }
-for(const id of ['soup','mochi','size','count','seed'])if($(id))$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=id==='soup' && value==='soup_unknown'?'soup_sumashi':value;custom();app.buildSceneControls?.();app.refresh();};
+for(const id of ['soup','mochi','mochiCooking','size','count','seed'])if($(id))$(id).onchange=()=>{let value=$(id).value;if(['count','seed'].includes(id)){value=Number(value);if(!$(id).value||!Number.isInteger(value)||value<0||value>(id==='count'?3:4294967295)){$(id).value=app.state[id];return;}}app.state[id]=id==='soup' && value==='soup_unknown'?'soup_sumashi':value;custom();app.buildSceneControls?.();app.refresh();};
 /* local-only */
 $('preset').onchange=()=>{app.state=presetState($('preset').value,app.catalog);app.overrides={};controls();app.buildSceneControls?.();void app.refresh('プリセットを適用しました。個体上書きはリセットし、素材・マスクの基準値を維持しています。');};
 $('export').onclick=()=>download(new Blob([JSON.stringify({format:'zounin-toiro/0.3',catalog:app.catalog,state:app.state,overrides:app.overrides},null,2)],{type:'application/json'}),'zounin-toiro-v03-settings.json');
@@ -347,7 +358,7 @@ $('editor').addEventListener('change',event=>{
     setSeasoning(currentAnswers,event.target.value);
     syncEditorDashi(currentAnswers);
   }
-  else if(id==='mochi'||id==='count'){
+  else if(id==='mochi'||id==='count'||id==='mochiCooking'){
     if(!count)currentAnswers.set('without-mochi',[]);
     else currentAnswers.delete('without-mochi');
     if(id==='mochi'||!currentAnswers.has('mochi'))currentAnswers.set('mochi',[mochi]);

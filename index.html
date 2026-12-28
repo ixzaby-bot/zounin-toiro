@@ -84,6 +84,7 @@
       <p id="ingredient-results" role="status"></p>
     </div>
     <fieldset class="picture-options" id="answer-options" aria-labelledby="question-title" aria-describedby="question-hint"></fieldset>
+    <label id="kinako-side-choice" hidden><input id="kinako-side" type="checkbox"> きな粉を別皿に添える</label>
     <button id="ingredient-more" type="button" aria-controls="answer-options" aria-expanded="false" hidden>もっと具材を見る</button>
     <button id="ingredient-request" class="request-open" type="button" aria-haspopup="dialog" hidden>＋ 具材をリクエスト</button>
     <div class="flow-actions">
@@ -160,7 +161,7 @@
     </section>
     <p id="status" role="status"></p>
   </section>
-  <aside id="editor" hidden><section class="panel"><h2>お雑煮を組み立てる</h2><!-- local-only --><label>検証プリセット<select id="preset"><option value="empty">空のお椀</option><option value="base">基本：すまし汁＋角餅1個</option><option value="A">A：鶏肉と三つ葉</option><option value="B">B：野菜中心</option><option value="C" selected>C：標準</option><option value="miso">比較：白味噌＋丸餅＋4種類</option><option value="D">D：具材全部入り</option><option value="custom" disabled>カスタム</option></select></label><!-- end-local --><div class="row"><label>お椀<select id="bowl"></select></label><label>汁<select id="soup"></select></label></div><h3>お餅</h3><div class="row"><label>形<select id="mochi"></select></label><label>大きさ<select id="size"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>個数<select id="count"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div><h3>具材 <span>1単位＝画像内のまとまり</span></h3><div id="ingredients"></div><h3>薬味・演出 <span>個別にON / OFF</span></h3><div id="effects" class="effect-options"></div><!-- local-only --><label class="seed">配置シード<input id="seed" type="number" min="0" max="4294967295" value="42" step="1"></label><!-- end-local --></section>
+  <aside id="editor" hidden><section class="panel"><h2>お雑煮を組み立てる</h2><!-- local-only --><label>検証プリセット<select id="preset"><option value="empty">空のお椀</option><option value="base">基本：すまし汁＋角餅1個</option><option value="A">A：鶏肉と三つ葉</option><option value="B">B：野菜中心</option><option value="C" selected>C：標準</option><option value="miso">比較：白味噌＋丸餅＋4種類</option><option value="D">D：具材全部入り</option><option value="custom" disabled>カスタム</option></select></label><!-- end-local --><div class="row"><label>お椀<select id="bowl"></select></label><label>汁<select id="soup"></select></label></div><h3>お餅</h3><div class="row"><label>形<select id="mochi"></select></label><label>大きさ<select id="size"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>個数<select id="count"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div><label>餅の調理<select id="mochiCooking"></select></label><h3>具材 <span>1単位＝画像内のまとまり</span></h3><div id="ingredients"></div><h3>薬味・演出 <span>個別にON / OFF</span></h3><div id="effects" class="effect-options"></div><label id="editor-kinako-choice" hidden><input id="editor-kinako-side" type="checkbox"> きな粉を別皿に添える</label><!-- local-only --><label class="seed">配置シード<input id="seed" type="number" min="0" max="4294967295" value="42" step="1"></label><!-- end-local --></section>
 <!-- local-only --><details id="debug" class="panel"><summary>02　素材・配置の調整</summary><p class="hint">1024 × 1024基準。選択した個体をドラッグして移動できます。お椀前面の位置・大きさは背面に連動します。</p><label class="check"><input id="touch-drag" type="checkbox">画像上のタッチ操作で具材を移動する</label><div class="checks"><label><input id="showMask" type="checkbox">汁面・配置領域</label><label><input id="showFront" type="checkbox">前面マスク</label><label><input id="showPoints" type="checkbox">配置点</label></div><label>調整する個体<select id="instance"></select></label><label class="check"><input id="visible" type="checkbox">表示する</label><div class="row"><label>X<input id="x" type="number" step="1"></label><label>Y<input id="y" type="number" step="1"></label></div><div class="row"><label>倍率<input id="scale" type="number" min="0.1" max="5" step="0.05"></label><label>角度 °<input id="rotation" type="number" step="1"></label><label>描画順<input id="z" type="number" step="1"></label></div><div class="row"><label>透明度<input id="opacity" type="number" min="0" max="1" step="0.05"></label><label>沈み込み<input id="immersion" type="number" min="0" max="1" step="0.02"></label></div>
 <details class="subpanel"><summary>素材の基準値（同素材の全個体）</summary><p class="hint">個体への上書きとは別に保存します。基準位置は自動配置へのオフセットです。個体上書きがある項目は上書き値が優先されます。</p><div id="assetFields" class="field-grid"></div></details>
 <details class="subpanel"><summary>汁面・具材領域の形状</summary><div id="maskFields"></div></details>
@@ -208,7 +209,7 @@
 <footer>
   <button type="button" id="about-open" aria-haspopup="dialog">この作品について</button>
   <button class="request-open" type="button" aria-haspopup="dialog">具材をリクエスト</button>
-  <span>雑煮ン十色 v1.0.6</span>
+  <span>雑煮ン十色 v1.0.7</span>
   <small id="revision" hidden></small>
 </footer>
 <dialog id="request-dialog" aria-labelledby="request-title">

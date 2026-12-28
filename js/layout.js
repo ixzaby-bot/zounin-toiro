@@ -11,10 +11,13 @@ export function presetState(key,catalog){
 /* end-local */
 // Each illustration may contain several pieces; its whole group is one unit.
 const ROLE_SLOTS={protein:[[-128,27],[135,32],[-215,12]],root:[[116,-51],[-124,-47],[177,72],[-167,75]],mushroom:[[-64,79],[73,84],[207,-28]],leaf:[[42,-82]]};
+export function cookingCategory(value){
+ return value==='grilled_simmered'?'grilled':value==='separate'?'plain':value;
+}
 export function resolveMochi(catalog,state){
  const base=catalog.assets.find(a=>a.id===state.mochi);
  const variants=catalog.assets.filter(a=>a.variantOf===state.mochi);
- const cooking=state.mochiCooking??'grilled';
+ const cooking=state.mochiCooking==='fried'?'plain':cookingCategory(state.mochiCooking??'grilled');
  const size=state.size==='small'?'small':'medium';
  return variants.find(a=>(a.cooking??'grilled')===cooking&&(a.mochiSize??'small')===size)
   ?? (base?.cooking===cooking&&size==='medium'?base:undefined)
@@ -33,12 +36,15 @@ export function makeLayout(catalog,state,overrides={}){
   if(a.category==='bowl'&&(a.id===state.bowl||a.parent===state.bowl))add(a,0);
   if(a.category==='soup'&&a.id===state.soup)add(a,0,catalog.soupPosition&&{x:catalog.soupPosition.x,y:catalog.soupPosition.y});
   if(['effect','garnish'].includes(a.category)){
-   if(a.placement&&state.effects.includes(a.id))food.push({asset:a,count:1,size:1});
+   if(a.id==='kinako'&&state.kinakoSide&&state.effects.includes(a.id)){
+    add(a,0,{x:205,y:823,width:135,height:80,z:85,immersion:0});
+   }else if(a.placement&&state.effects.includes(a.id))food.push({asset:a,count:1,size:1});
    else add(a,0,{visible:state.effects.includes(a.id)});
   }
  }
  const mochi=resolveMochi(catalog,state);
- if(mochi?.placement)food.push({asset:mochi,count:state.count,size:(state.size==='large'?1.16:1)*(state.count===3?.92:1)});
+ const mochiScale=state.size==='large'?1.16:(state.size==='small' && mochi?.mochiSize!=='small' ? .78 : 1);
+ if(mochi?.placement)food.push({asset:mochi,count:state.count,size:mochiScale*(state.count===3?.92:1)});
  else if(mochi)for(let i=0;i<state.count;i++)add(mochi,i,{x:layout.centerX+mochi.position.x-512+(i-(state.count-1)/2)*layout.mochiSpacing,y:layout.centerY+mochi.position.y-525+(i%2)*25,scale:(state.size==='large'?1.16:1)*(state.count===3?.92:1),rotation:mochi.rotation+(i-(state.count-1)/2)*8,z:mochi.order+i});
  const used={};
  for(const a of [...selected].sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id))){

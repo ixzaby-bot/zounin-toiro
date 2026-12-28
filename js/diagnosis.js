@@ -1,3 +1,4 @@
+import {cookingCategory} from './layout.js';
 import {dashiLabels,comparableDashi} from './dashi.js';
 
 const single = (answers, id) => answers.get(id)?.[0] ?? null;
@@ -21,7 +22,7 @@ export function diagnosisAnswers(questions, answers, config) {
     soup,
     dashi:new Set(soup==='azuki'?[]:(answers.get('dashi')??[]).filter(comparableDashi)),
     mochi: excluded ? null : mochi,
-    mochiCooking: noMochi || excluded ? null : single(answers, 'mochiCooking'),
+    mochiCooking: noMochi || excluded ? null : cookingCategory(single(answers, 'mochiCooking')),
     comparableFoods, ingredients
   };
 }
@@ -94,6 +95,16 @@ export function compareRecipe(dish, recipe, config, foods) {
     if (!dish.comparableFoods.has(id)) continue;
     if (!candidates.has(id) || sourceId === id) candidates.set(id, sourceId);
   }
+  // A general name in the source can match one selected member, never the reverse.
+  // Keep additional varieties in the union and reserve specific matches first.
+  for(const sourceId of recipe.ingredients){
+    const members=config.genericIngredients?.[sourceId];
+    if(!members || candidates.has(sourceId))continue;
+    const choices=members.filter(id=>dish.comparableFoods.has(id) && !candidates.has(id));
+    if(!choices.length)continue;
+    const selected=choices.find(id=>dish.ingredients.has(id));
+    candidates.set(selected??sourceId,sourceId);
+  }
   // Exclude unavailable foods, but still count extra selections from answered groups.
   if (dish.comparableFoods.size && (candidates.size || dish.ingredients.size || !recipe.ingredients.length)) {
     const union = new Set([...candidates.keys(), ...dish.ingredients]);
@@ -156,14 +167,13 @@ export function setupRegionalList(survey,config) {
   const recipes=survey.recipes.filter(recorded);
   for(const pref of new Set(recipes.map(r=>r.prefecture))) select.add(new Option(pref,pref));
   const labels={...config.featureLabels.soup,...config.featureLabels.mochi,
-    white_shinshu_miso:'白みそ・信州みそ',light_miso:'淡色みそ',salt_soy:'塩・醤油',filled:'あん餅',rice_dumpling:'米粉団子',
     grilled:'焼く',plain:'焼かない',fried:'揚げる'};
   function showExamples(){
     list.replaceChildren();
     for(const recipe of recipes.filter(r=>r.prefecture===select.value)){
       const item=document.createElement('li');
       const features=document.createElement('span');
-      features.textContent=[labels[recipe.soup],labels[recipe.mochi],labels[recipe.mochiCooking],
+      features.textContent=[labels[recipe.soup],labels[recipe.mochi],recipe.cookingDetail??labels[recipe.mochiCooking],
         ...recipe.ingredients.map(id=>survey.foods[id])].filter(Boolean).join('・');
       item.append(recipe.name,features);
       if(recipe.dashi?.length){
@@ -171,6 +181,7 @@ export function setupRegionalList(survey,config) {
         stock.textContent='出汁：'+recipe.dashi.map(id=>dashiLabels[id]).join(' ＋ ');
         item.append(stock);
       }
+      if(recipe.servingNote)features.append('（'+recipe.servingNote+'）');
       item.append(reference(recipe));
       list.append(item);
     }

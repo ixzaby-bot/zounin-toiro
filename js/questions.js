@@ -78,6 +78,7 @@ export function stateFromAnswers(questions, answers) {
       if (values.includes(option.value)) state[option.field].push(option.value);
     }
   }
+  if(state.effects.includes('kinako') && answers.get('kinakoSide')?.[0])state.kinakoSide=true;
   return state;
 }
 
@@ -120,6 +121,12 @@ export function setupQuestions(questions, generate, reset) {
   const navigation = $('question-navigation');
   const answers = new Map();
   const syncDashi=setupDashi(options);
+  const side=$('kinako-side');
+  side.onchange=()=>answers.set('kinakoSide',[side.checked]);
+  function showSideChoice(){
+    $('kinako-side-choice').hidden=questions[index].id!=='finish'||!answers.get('finish')?.includes('kinako');
+    side.checked=Boolean(answers.get('kinakoSide')?.[0]);
+  }
   let index = 0;
   let resultAnswers;
   let skipCooking;
@@ -145,6 +152,11 @@ export function setupQuestions(questions, generate, reset) {
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    if(asset.id.startsWith('mochi_hanabira'))img.style.transform='scaleY(.6)';
+    if(asset.id.startsWith('mochi_rice_dumpling'))img.style.transform='scale(.65)';
+    if(asset.id==='white_onion')img.style.filter='saturate(.15) brightness(1.2)';
+    if(asset.id==='white_kamaboko')img.style.filter='saturate(.1) brightness(1.08)';
+    if(asset.id==='spinach')img.style.filter='hue-rotate(18deg) brightness(.82)';
     img.src = asset.thumbnail ?? asset.path;
     img.addEventListener('error', () => { img.hidden = true; });
     return img;
@@ -166,6 +178,7 @@ export function setupQuestions(questions, generate, reset) {
     else selected.delete(id);
     answers.set(question.id, question.options.filter(option=>selected.has(option.value)).map(option=>option.value));
     updateProgress();
+    showSideChoice();
     renderSelected(question);
   }
 
@@ -274,6 +287,7 @@ export function setupQuestions(questions, generate, reset) {
     expanded = false;
     search.value = '';
     selectedPanel.open = false;
+    showSideChoice();
     picker.hidden = !question.multiple;
     options.classList.toggle('ingredient-options',question.multiple);
     const categories = new Set(question.options.map(option=>option.asset?.selection?.subcategory ?? 'その他'));

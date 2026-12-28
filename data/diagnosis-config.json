@@ -5,28 +5,122 @@
     "mochiCooking": 10,
     "ingredients": 40
   },
-  "withDashi": {"soup":20,"dashi":15,"mochi":15,"mochiCooking":10,"ingredients":40},
-  "dashiBonuses": {"ago":40,"haze":75,"fish":35,"shrimp":55},
-  "excludedMochiTypes": ["sheep"],
+  "withDashi": {
+    "soup": 20,
+    "dashi": 15,
+    "mochi": 15,
+    "mochiCooking": 10,
+    "ingredients": 40
+  },
+  "dashiBonuses": {
+    "ago": 40,
+    "haze": 75,
+    "fish": 35,
+    "shrimp": 55
+  },
+  "excludedMochiTypes": [
+    "sheep"
+  ],
   "minimumWeight": 60,
   "minimumEvidence": 3,
   "featureLimit": 5,
   "resultLimit": 3,
   "foodWeights": {},
   "signatureGroups": [
-    {"label":"小豆汁・小豆","soup":"azuki","soupWeight":110,"foods":["F-4744856d73"],"weight":65},
-    {"label":"ごっこ・ごっこの卵","foods":["F-dd7a3ab3ed","F-227fba8c95"],"weight":90},
-    {"label":"ほや","foods":["F-d0db22977d"],"weight":80},
-    {"label":"きな粉","foods":["F-13efbdacc4"],"weight":80},
-    {"label":"干し焼きえび","foods":["F-b5d59bf888"],"weight":80},
-    {"label":"もち菜","foods":["F-6e517cc3e9"],"weight":65},
-    {"label":"広島菜","foods":["F-d093342199"],"weight":65},
-    {"label":"愛彩菜","foods":["F-f8e7ca2b9a"],"weight":65},
-    {"label":"潮江菜","foods":["F-5c38d772f3"],"weight":65},
-    {"label":"かつお菜","foods":["F-d853fd1cbf"],"weight":65},
-    {"label":"じゃこ天","foods":["F-f1aa3e4c72"],"weight":65},
-    {"label":"もだし","foods":["F-c35f8cf82e"],"weight":65},
-    {"label":"黒すり身","foods":["F-95698ec217"],"weight":65}
+    {
+      "label": "小豆汁・小豆",
+      "soup": "azuki",
+      "soupWeight": 110,
+      "foods": [
+        "F-4744856d73"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "ごっこ・ごっこの卵",
+      "foods": [
+        "F-dd7a3ab3ed",
+        "F-227fba8c95"
+      ],
+      "weight": 90
+    },
+    {
+      "label": "ほや",
+      "foods": [
+        "F-d0db22977d"
+      ],
+      "weight": 80
+    },
+    {
+      "label": "きな粉",
+      "foods": [
+        "F-13efbdacc4"
+      ],
+      "weight": 80
+    },
+    {
+      "label": "干し焼きえび",
+      "foods": [
+        "F-b5d59bf888"
+      ],
+      "weight": 80
+    },
+    {
+      "label": "もち菜",
+      "foods": [
+        "F-6e517cc3e9"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "広島菜",
+      "foods": [
+        "F-d093342199"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "愛彩菜",
+      "foods": [
+        "F-f8e7ca2b9a"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "潮江菜",
+      "foods": [
+        "F-5c38d772f3"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "かつお菜",
+      "foods": [
+        "F-d853fd1cbf"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "じゃこ天",
+      "foods": [
+        "F-f1aa3e4c72"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "もだし",
+      "foods": [
+        "F-c35f8cf82e"
+      ],
+      "weight": 65
+    },
+    {
+      "label": "黒すり身",
+      "foods": [
+        "F-95698ec217"
+      ],
+      "weight": 65
+    }
   ],
   "assetIds": {
     "soup": {
@@ -37,14 +131,23 @@
       "soup_shiromiso": "white_miso",
       "soup_awase_miso": "mixed_miso",
       "soup_akamiso": "red_miso",
-      "soup_azuki": "azuki"
+      "soup_azuki": "azuki",
+      "soup_salt_soy": "salt_soy",
+      "soup_white_shinshu_miso": "white_shinshu_miso",
+      "soup_milk_miso": "milk_miso",
+      "soup_mentsuyu": "mentsuyu",
+      "soup_unseasoned": "unseasoned",
+      "soup_light_miso": "light_miso"
     },
     "mochi": {
       "mochi_square": "square",
       "mochi_round": "round",
       "mochi_sheep_square": "square",
       "mochi_sheep_round": "round",
-      "mochi_sheep": "sheep"
+      "mochi_sheep": "sheep",
+      "mochi_filled": "filled",
+      "mochi_rice_dumpling": "rice_dumpling",
+      "mochi_hanabira": "hanabira"
     },
     "ingredients": {
       "chicken": "F-75e3347309",
@@ -125,7 +228,34 @@
       "kabosu": "F-f58631f66f",
       "sansho_powder": "F-fe31246357",
       "kinako": "F-13efbdacc4",
-      "black_sugar": "F-cabd94839c"
+      "black_sugar": "F-cabd94839c",
+      "aburaage": "F-96316d6f74",
+      "chikuwa": "F-93d54febb3",
+      "zenmai": "F-5d51372436",
+      "ginnan": "F-6b01eb70f0",
+      "walnut": "F-78cef29d6c",
+      "grilled_haze": "F-60cb0b7090",
+      "oyster": "F-1a59a3c170",
+      "natto": "F-398d632cb1",
+      "corn": "F-d39b64263f",
+      "spinach": "F-2a144ac5e3",
+      "uppurui_nori": "F-5512bd5195",
+      "kashira_imo": "F-86e5508e3b",
+      "kezuribushi": "F-e34c6324da",
+      "nama_nori": "F-98f55a5b0e",
+      "fuki": "F-a7216246df",
+      "kintoki": "F-79a83d4be7",
+      "haba_nori": "F-395cb1ebf3",
+      "yatsugashira": "F-b1294ad99f",
+      "mana": "F-5a03177206",
+      "takana": "F-5610a2e74e",
+      "kumamoto_kyona": "F-c3bd742f2e",
+      "potato": "F-722cf2d6c6",
+      "cabbage": "F-963b87c8ed",
+      "aosa": "F-cc92172d6e",
+      "surimi": "F-68c08faa7b",
+      "white_onion": "F-2704382d54",
+      "white_kamaboko": "F-2d3ce16c8f"
     }
   },
   "partial": {
@@ -149,7 +279,14 @@
         "white_shinshu_miso": 0.7
       }
     },
-    "mochi": {},
+    "mochi": {
+      "round": {
+        "hanabira": 0.8
+      },
+      "hanabira": {
+        "round": 0.8
+      }
+    },
     "mochiCooking": {
       "plain": {
         "fried": 0.65
@@ -165,17 +302,27 @@
       "white_miso": "白味噌",
       "mixed_miso": "合わせ味噌",
       "red_miso": "赤味噌",
-      "azuki": "小豆汁"
+      "azuki": "小豆汁",
+      "salt_soy": "塩・醤油",
+      "white_shinshu_miso": "白味噌＋信州味噌",
+      "milk_miso": "味噌＋乳製品",
+      "mentsuyu": "めんつゆ",
+      "unseasoned": "出汁のみ（調味なし）",
+      "light_miso": "淡色味噌"
     },
     "mochi": {
       "square": "角餅",
       "round": "丸餅",
       "sheep": "羊もち",
-      "none": "餅なし"
+      "none": "餅なし",
+      "filled": "あん餅",
+      "rice_dumpling": "米粉団子",
+      "hanabira": "花びら餅（伊賀）"
     },
     "mochiCooking": {
       "grilled": "焼いたお餅",
-      "plain": "焼かないお餅"
+      "plain": "焼かないお餅",
+      "fried": "揚げ餅"
     }
   },
   "messages": [
@@ -234,5 +381,26 @@
       "appearance": "reuse",
       "comparisonFoodId": "F-8d0a7a65fe"
     }
+  },
+  "genericIngredients": {
+    "F-78bbeb40f8": [
+      "F-2704382d54",
+      "F-f2b9709715"
+    ],
+    "F-5873742c37": [
+      "F-0665472537",
+      "F-8d0a7a65fe",
+      "F-4fb538ea26",
+      "F-753057576e",
+      "F-0e8165e61d",
+      "F-c35f8cf82e"
+    ],
+    "extra-nori": [
+      "F-bd9b509b81",
+      "F-5512bd5195",
+      "F-98f55a5b0e",
+      "F-395cb1ebf3",
+      "F-b3e3ded4a4"
+    ]
   }
 }

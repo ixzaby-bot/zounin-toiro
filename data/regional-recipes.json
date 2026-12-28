@@ -2283,7 +2283,7 @@
       "prefecture": "北海道",
       "region": "北海道・道南",
       "name": "北海道・道南のお雑煮",
-      "soup": null,
+      "soup": "milk_miso",
       "mochi": "square",
       "mochiCooking": "grilled",
       "ingredients": [
@@ -2297,7 +2297,7 @@
         "F-fdf2c44a8a",
         "F-fe31246357"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#01_01",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4457/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded",
       "dashi": [
@@ -2334,7 +2334,7 @@
       "prefecture": "東京都",
       "region": "東京都・足立",
       "name": "東京都・足立のお雑煮",
-      "soup": null,
+      "soup": "mentsuyu",
       "mochi": "square",
       "mochiCooking": "fried",
       "ingredients": [
@@ -2346,7 +2346,7 @@
         "F-2a144ac5e3",
         "F-cc92172d6e"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#13_01",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4107/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded"
     },
@@ -2444,13 +2444,14 @@
         "F-364e5f8aac",
         "F-74adb5595e"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#16_02",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4798/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded",
       "dashi": [
         "katsuo",
         "kombu"
-      ]
+      ],
+      "cookingDetail": "別鍋で煮る"
     },
     {
       "id": "C5025",
@@ -2487,13 +2488,14 @@
         "F-74adb5595e",
         "F-2704382d54"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#20_01",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4885/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded",
       "dashi": [
         "katsuo",
         "kombu"
-      ]
+      ],
+      "servingNote": "長ねぎは白髪ねぎ"
     },
     {
       "id": "C4755",
@@ -2521,7 +2523,7 @@
       "region": "三重県・伊賀",
       "name": "三重県・伊賀のお雑煮",
       "soup": "clear",
-      "mochi": null,
+      "mochi": "hanabira",
       "mochiCooking": "grilled",
       "ingredients": [
         "F-4fc10d8f39",
@@ -2529,7 +2531,7 @@
         "F-1df7aad047",
         "F-1e96fdaadf"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_02",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4803/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded"
     },
@@ -2547,9 +2549,10 @@
         "F-1e96fdaadf",
         "F-13efbdacc4"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_03",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4804/",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "servingNote": "きな粉は別皿に添える"
     },
     {
       "id": "C4926",
@@ -2565,14 +2568,15 @@
         "F-364e5f8aac",
         "F-74adb5595e"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#27_01",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/4926/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded",
       "dashi": [
         "kombu",
         "saba",
         "katsuo"
-      ]
+      ],
+      "servingNote": "かまぼこは紅白"
     },
     {
       "id": "C5013",
@@ -2657,7 +2661,7 @@
       "prefecture": "広島県",
       "region": "広島県・安芸高田",
       "name": "広島県・安芸高田のお雑煮",
-      "soup": null,
+      "soup": "unseasoned",
       "mochi": "round",
       "mochiCooking": "plain",
       "ingredients": [
@@ -2668,7 +2672,7 @@
         "F-1df7aad047",
         "F-9b8bc1b61d"
       ],
-      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#34_01",
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/5001/",
       "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded",
       "dashi": [
@@ -2725,7 +2729,8 @@
       "verificationStatus": "source_recorded",
       "dashi": [
         "ingredients"
-      ]
+      ],
+      "cookingDetail": "焼いてから煮る"
     }
   ]
 }
