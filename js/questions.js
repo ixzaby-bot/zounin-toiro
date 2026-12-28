@@ -1,5 +1,6 @@
 import {DEFAULT_STATE,resolveMochi} from './layout.js';
 import {bowlOptions} from './bowls.js';
+import {setupDashi,setSeasoning} from './dashi.js';
 
 const FEATURED_LIMIT = 8;
 
@@ -40,6 +41,8 @@ export function resolveQuestions(definitions, catalog) {
       : question.options
   }));
   if (basic.some(q => !q.options?.length)) throw Error('基本設定の回答候補がありません');
+  const soup=basic.find(q=>q.id==='soup');
+  soup.options.push({value:'soup_unknown',label:'その他・不明',imageId:'soup_sumashi'});
   const groups = definitions.groups.map(group => ({
     ...group, multiple: true,
     options: catalog.assets.filter(a => a.foodGroup === group.id && !a.selection?.hidden).map(a => ({
@@ -69,7 +72,7 @@ export function stateFromAnswers(questions, answers) {
     if (!question.multiple) {
       // Multiple answers can share one illustration while keeping distinct diagnosis IDs.
       const selected = question.options.find(option => option.value === values[0]);
-      state[question.field] = selected.asset?.id ?? selected.value;
+      state[question.field] = selected.imageId ?? selected.asset?.id ?? selected.value;
     }
     else for (const option of question.options) {
       if (values.includes(option.value)) state[option.field].push(option.value);
@@ -116,6 +119,7 @@ export function setupQuestions(questions, generate, reset) {
   const returnResult = $('question-cancel');
   const navigation = $('question-navigation');
   const answers = new Map();
+  const syncDashi=setupDashi(options);
   let index = 0;
   let resultAnswers;
   let skipCooking;
@@ -218,7 +222,11 @@ export function setupQuestions(questions, generate, reset) {
         if (question.multiple) {
           updateIngredient(question, option.value, input.checked);
         } else {
-          answers.set(question.id,[option.value]);
+          if(question.id==='soup'){
+            setSeasoning(answers,option.value);
+            syncDashi(answers);
+            $('question-hint').textContent=seasoningHint(question);
+          }else answers.set(question.id,[option.value]);
           if(question.id==='mochi')answers.delete('without-mochi');
           next.disabled = false;
           updateProgress();
@@ -229,6 +237,12 @@ export function setupQuestions(questions, generate, reset) {
       label.append(document.createTextNode(option.label));
       return label;
     }));
+  }
+
+  function seasoningHint(question){
+    if(answers.get('soup')?.[0]==='soup_azuki')return '小豆汁は出汁を選ばずに進みます。';
+    return answers.get('soup')?.[0]==='soup_unknown'
+      ? 'すまし汁の画像で表示し、味付けは診断から外します。' : question.hint;
   }
 
   function showQuestion() {
@@ -267,6 +281,9 @@ export function setupQuestions(questions, generate, reset) {
     $('ingredient-subcategory-field').hidden = categories.size <= 1;
     if (question.multiple) renderSelected(question);
     renderChoices();
+    options.classList.toggle('seasoning',question.id==='soup');
+    syncDashi(question.id==='soup'?answers:null);
+    if(question.id==='soup')$('question-hint').textContent=seasoningHint(question);
     show(form, 'question-title');
   }
 

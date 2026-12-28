@@ -49,3 +49,13 @@
 #request-dialog #request-x { background:#191919; }
 #request-dialog .request-hint { font-size:.8rem; }
 #request-dialog button { min-height:44px; display:block; margin:auto; font-size:.9rem; }
+.dashi-picker { margin:.65rem 0; border-block:1px solid var(--line); }
+.dashi-picker summary { display:list-item; min-height:44px; padding:.75rem .25rem; color:var(--green); font-weight:bold; cursor:pointer; overflow-wrap:anywhere; }
+.dashi-picker p { font-size:.85rem; margin:0 0 .55rem; }
+.dashi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; padding-bottom:.7rem; }
+.dashi-grid label, #editor .dashi-grid label { display:flex; align-items:center; gap:.35rem; min-height:44px; padding:.4rem; margin:0; background:#fffcf5; border:1px solid var(--line); border-radius:6px; font-size:.88rem; cursor:pointer; }
+.dashi-grid label:has(:checked) { box-shadow:inset 0 0 0 1px var(--green); background:#e8eddf; }
+.dashi-grid input { flex:none; margin:0; }
+#answer-options.seasoning { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+#answer-options.seasoning label { font-size:.92rem; gap:.4rem; padding:.4rem; min-height:46px; }
+#answer-options.seasoning img { width:1.7rem; height:1.7rem; }

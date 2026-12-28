@@ -1,3 +1,5 @@
+import {dashiLabels,comparableDashi} from './dashi.js';
+
 const single = (answers, id) => answers.get(id)?.[0] ?? null;
 
 export function diagnosisAnswers(questions, answers, config) {
@@ -14,8 +16,10 @@ export function diagnosisAnswers(questions, answers, config) {
   const noMochi = answers.has('without-mochi');
   const mochi = noMochi ? 'none' : mapped('mochi', single(answers, 'mochi'));
   const excluded = config.excludedMochiTypes?.includes(mochi);
+  const soup=mapped('soup',single(answers,'soup'));
   return {
-    soup: mapped('soup', single(answers, 'soup')),
+    soup,
+    dashi:new Set(soup==='azuki'?[]:(answers.get('dashi')??[]).filter(comparableDashi)),
     mochi: excluded ? null : mochi,
     mochiCooking: noMochi || excluded ? null : single(answers, 'mochiCooking'),
     comparableFoods, ingredients
@@ -24,7 +28,7 @@ export function diagnosisAnswers(questions, answers, config) {
 
 // A related set (e.g. fish and roe) shares one vote. Mixed regional
 // signatures split the strongest vote instead of stacking bonuses.
-function compareSignatures(dish, recipe, candidates, config) {
+function compareSignatures(dish, recipe, candidates, config, stock) {
   let budget=0, total=0, matched=0;
   const highlights=new Set();
   for (const group of config.signatureGroups ?? []) {
@@ -39,14 +43,26 @@ function compareSignatures(dish, recipe, candidates, config) {
     for (const id of shared) highlights.add(id);
     if (soup ? recipe.soup===dish.soup : shared.length) matched+=weight;
   }
+  for(const id of stock.size ? dish.dashi : []){
+    const weight=config.dashiBonuses[id];
+    if(!weight)continue;
+    total+=weight;
+    budget=Math.max(budget,weight);
+    if(stock.has(id)){
+      matched+=weight;
+      highlights.add('dashi');
+    }
+  }
   return {budget, ratio:total ? matched/total : 0, highlights};
 }
 
 export function compareRecipe(dish, recipe, config, foods) {
   let points = 0, coverage = 0, evidence = 0;
   const matches = [];
+  const weights=dish.dashi?.size ? config.withDashi : config.weights;
+  const stock=new Set(dish.dashi?.size ? recipe.dashi?.filter(comparableDashi) : []);
   function add(key, ratio, count) {
-    const weight = config.weights[key];
+    const weight = weights[key];
     coverage += weight;
     points += ratio * weight;
     evidence += count;
@@ -61,8 +77,14 @@ export function compareRecipe(dish, recipe, config, foods) {
     if (ratio) matches.push({
       key,
       text: (config.featureLabels[key]?.[dish[key]] ?? dish[key]) + (exact ? '' : 'に近い'),
-      value: config.weights[key] * ratio
+      value: weights[key] * ratio
     });
+  }
+  if(stock.size){
+    const shared=[...stock].filter(id=>dish.dashi.has(id));
+    const ratio=shared.length/new Set([...stock,...dish.dashi]).size;
+    add('dashi',ratio,1);
+    if(shared.length)matches.push({key:'dashi',text:shared.map(id=>dashiLabels[id]).join('＋')+'の出汁',value:weights.dashi*ratio});
   }
   // Recipe IDs preserve the source record. Only the comparison set merges
   // ingredients covered by an explicitly shared question option.
@@ -72,8 +94,8 @@ export function compareRecipe(dish, recipe, config, foods) {
     if (!dish.comparableFoods.has(id)) continue;
     if (!candidates.has(id) || sourceId === id) candidates.set(id, sourceId);
   }
-  // A recipe consisting entirely of unavailable or skipped foods cannot score this section.
-  if (dish.comparableFoods.size && (candidates.size || !recipe.ingredients.length)) {
+  // Exclude unavailable foods, but still count extra selections from answered groups.
+  if (dish.comparableFoods.size && (candidates.size || dish.ingredients.size || !recipe.ingredients.length)) {
     const union = new Set([...candidates.keys(), ...dish.ingredients]);
     let intersectionWeight = 0, unionWeight = 0;
     for (const id of union) {
@@ -89,14 +111,13 @@ export function compareRecipe(dish, recipe, config, foods) {
   }
   if (!coverage) return null;
   // Keep coverage and evidence tied to actual answers, even for a strong match.
-  const signature=compareSignatures(dish,recipe,candidates,config);
+  const signature=compareSignatures(dish,recipe,candidates,config,stock);
   const score = 100 * (points + signature.budget * signature.ratio) / (coverage + signature.budget);
   const priority=match=>Number(signature.highlights.has(match.key));
   const percent = Math.round(score);
   return {
     recipe, score, percent, coverage, signatureMatch:signature.ratio>0,
     insufficient: coverage < config.minimumWeight || evidence < config.minimumEvidence,
-    limitedPerfect: percent === 100 && coverage < Object.values(config.weights).reduce((total, weight)=>total+weight, 0),
     matches: matches.sort((a,b)=>priority(b)-priority(a) || b.value-a.value).slice(0,config.featureLimit).map(match=>match.text)
   };
 }
@@ -115,7 +136,7 @@ export function rankRecipes(dish, survey, config) {
   const defer=result=>Number(result.insufficient && !result.signatureMatch);
   const top = [...regional.values()].sort((a,b)=>defer(a)-defer(b) || compare(a,b));
   return top.slice(0,config.resultLimit).map((result,index)=>{
-    const peers=top.filter(peer=>peer.percent===result.percent && peer.insufficient===result.insufficient && peer.limitedPerfect===result.limitedPerfect);
+    const peers=top.filter(peer=>peer.percent===result.percent && peer.insufficient===result.insufficient);
     return {...result,tied:peers.length>1,rank:top.indexOf(peers[0])+1};
   });
 }
@@ -144,7 +165,13 @@ export function setupRegionalList(survey,config) {
       const features=document.createElement('span');
       features.textContent=[labels[recipe.soup],labels[recipe.mochi],labels[recipe.mochiCooking],
         ...recipe.ingredients.map(id=>survey.foods[id])].filter(Boolean).join('・');
-      item.append(recipe.name,features,reference(recipe));
+      item.append(recipe.name,features);
+      if(recipe.dashi?.length){
+        const stock=document.createElement('span');
+        stock.textContent='出汁：'+recipe.dashi.map(id=>dashiLabels[id]).join(' ＋ ');
+        item.append(stock);
+      }
+      item.append(reference(recipe));
       list.append(item);
     }
   }
@@ -167,12 +194,11 @@ export function renderDiagnosis(panel, results, config) {
     panel.append(h('p',config?.insufficientMessage ?? '診断データを読み込めませんでした。'));
     return;
   }
-  const {recipe,percent,insufficient,limitedPerfect}=best;
+  const {recipe,percent,insufficient}=best;
   const prefecture=recipe.prefecture;
   const message=config.messages.find(entry=>percent>=entry.min)?.text.replace('{prefecture}',prefecture);
-  const showWarning=insufficient || limitedPerfect;
   const headline=best.tied && percent>=60 ? '似ている一椀が、いくつかの地域にありました！' : message;
-  panel.append(h('p',showWarning ? config.insufficientMessage : headline,'diagnosis-headline'));
+  panel.append(h('p',insufficient ? config.insufficientMessage : headline,'diagnosis-headline'));
   if (best.tied) panel.append(h('p','同率の地域があります。'));
   if (best.matches.length) panel.append(h('p','一致・類似した特徴：'+best.matches.join('、')));
   const list=h('ol','','diagnosis-candidates');
@@ -180,7 +206,7 @@ export function renderDiagnosis(panel, results, config) {
   for (const item of results) {
     const row=h('li','');
     const {recipe}=item;
-    const score=item.insufficient || item.limitedPerfect ? '参考' : '一致度 '+item.percent+'％';
+    const score=item.insufficient ? '参考' : '一致度 '+item.percent+'％';
     const heading=h('div','','diagnosis-candidate-heading');
     heading.append(h('strong',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture),
       h('span',score,'diagnosis-score'));

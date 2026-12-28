@@ -2,10 +2,16 @@
   "questions": [
     {
       "id": "soup",
-      "title": "出汁はどうしますか？",
+      "title": "おつゆはどんな味？",
+      "hint": "味付けをひとつ選んでください。",
       "field": "soup",
       "source": {
-        "category": "soup"
+        "category": "soup",
+        "choicesByAsset": {
+          "soup_chicken": [],
+          "soup_shio": [{"value":"soup_shio","label":"塩仕立て"}],
+          "soup_shoyu": [{"value":"soup_shoyu","label":"醤油仕立て"}]
+        }
       }
     },
     {

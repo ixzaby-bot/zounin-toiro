@@ -16,8 +16,7 @@ test('X intent preserves real names, percent, newlines, hashtags and canonical U
 });
 test('reference scores take precedence over original and regional verdicts',()=>{
   assert.match(shareText({best,original:true}),/オリジナル雑煮/);
-  for(const flag of ['insufficient','limitedPerfect'])
-    assert.doesNotMatch(shareText({best:{...best,[flag]:true},original:true}),/京都|％|オリジナル/);
+  assert.doesNotMatch(shareText({best:{...best,insufficient:true},original:true}),/京都|％|オリジナル/);
   assert.doesNotMatch(shareText(),/undefined|一致度/);
 });
 test('postcard hashtag follows year without disclosing custom text',()=>{

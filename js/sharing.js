@@ -15,7 +15,7 @@ export function shareText({best, original, year} = {}) {
     return copy.postcard + '\n\n' + copy.cardTags + (digits ? ' #'+digits[1]+'年' : '');
   }
   const parts = [copy.intro];
-  if (!best || best.insufficient || best.limitedPerfect) parts.push(copy.question);
+  if (!best || best.insufficient) parts.push(copy.question);
   else if (original) parts.push(copy.original);
   else parts.push(`お雑煮ふるさと診断で見つけた一例、\n【${best.recipe.prefecture}・${best.recipe.name}】と一致度${best.percent}％！`, copy.question);
   return [...parts,copy.tags].join('\n\n');

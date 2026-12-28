@@ -1,5 +1,5 @@
 {
-  "version": "v0.2+zukan+chef",
+  "version": "v0.2+zukan+chef+dashi",
   "excludedPrefectures": [
     {
       "prefecture": "沖縄県",
@@ -134,7 +134,8 @@
     "F-5873742c37": "きのこ",
     "F-d39b64263f": "コーン",
     "F-cc92172d6e": "あおさ",
-    "F-68c08faa7b": "すり身"
+    "F-68c08faa7b": "すり身",
+    "extra-nori": "海苔"
   },
   "aliases": {
     "とと豆": "F-fdf2c44a8a",
@@ -190,7 +191,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe02.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "R03-01",
@@ -217,7 +222,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe03.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "chicken"
+      ]
     },
     {
       "id": "R04-01",
@@ -241,7 +249,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe04.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "haze"
+      ]
     },
     {
       "id": "R05-01",
@@ -260,7 +272,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe05.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "shiitake",
+        "chicken"
+      ]
     },
     {
       "id": "R06-01",
@@ -281,7 +298,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe06.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "shiitake"
+      ]
     },
     {
       "id": "R07-01",
@@ -303,7 +324,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe_fukushima.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "R08-01",
@@ -324,7 +348,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe08.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "R09-01",
@@ -347,7 +374,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe09.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R10-01",
@@ -367,7 +398,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe10.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R11-01",
@@ -390,7 +425,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe11.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R12-01",
@@ -410,7 +449,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe12.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "R13-01",
@@ -432,7 +474,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe13.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R14-01",
@@ -451,7 +497,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe14.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R15-01",
@@ -501,7 +551,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe16.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "R17-01",
@@ -518,7 +571,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe17.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "R18-01",
@@ -533,7 +589,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe18.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "R19-01",
@@ -553,7 +612,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe_yamanashi.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "niboshi"
+      ]
     },
     {
       "id": "R20-01",
@@ -577,7 +641,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe_nagano.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R21-01",
@@ -665,7 +733,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe25.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R26-01",
@@ -730,7 +802,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe28.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R29-01",
@@ -749,7 +825,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe29.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R30-01",
@@ -767,7 +847,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe_wakayama.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R31-01",
@@ -798,7 +882,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe32.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R33-01",
@@ -820,7 +908,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe33.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "surume"
+      ]
     },
     {
       "id": "R34-01",
@@ -860,7 +952,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe35.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "R36-01",
@@ -878,7 +974,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe36.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R37-01",
@@ -899,7 +999,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe37.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "R38-01",
@@ -922,7 +1026,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe38.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "fish"
+      ]
     },
     {
       "id": "R39-01",
@@ -939,7 +1048,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe_kouchi.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "R40-01",
@@ -961,7 +1074,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe40.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "ago"
+      ]
     },
     {
       "id": "R41-01",
@@ -980,7 +1098,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe41.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "ago"
+      ]
     },
     {
       "id": "R42-01",
@@ -1003,7 +1125,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe42.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "ago"
+      ]
     },
     {
       "id": "R43-01",
@@ -1024,7 +1151,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe43.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "surume"
+      ]
     },
     {
       "id": "R44-01",
@@ -1046,7 +1178,11 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe44.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "R45-01",
@@ -1064,7 +1200,10 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe45.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "chicken"
+      ]
     },
     {
       "id": "R46-01",
@@ -1084,7 +1223,12 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe46.jpg",
       "sourceName": "全国調理師養成施設協会",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "katsuo",
+        "shrimp"
+      ]
     },
     {
       "id": "Z01",
@@ -1107,7 +1251,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z02",
@@ -1130,7 +1277,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "Z03",
@@ -1153,7 +1304,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi"
+      ]
     },
     {
       "id": "Z04",
@@ -1176,7 +1330,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "haze"
+      ]
     },
     {
       "id": "Z05",
@@ -1198,7 +1355,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "chicken"
+      ]
     },
     {
       "id": "Z06",
@@ -1220,7 +1380,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z07",
@@ -1240,7 +1403,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z08",
@@ -1261,7 +1427,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z09",
@@ -1283,7 +1452,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z10",
@@ -1308,7 +1480,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "Z11",
@@ -1327,7 +1502,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z12",
@@ -1344,7 +1523,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z13",
@@ -1363,7 +1545,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z14",
@@ -1380,7 +1566,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z15",
@@ -1403,7 +1592,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi"
+      ]
     },
     {
       "id": "Z16",
@@ -1418,7 +1610,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "Z17",
@@ -1433,7 +1628,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z18",
@@ -1450,7 +1649,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "Z19",
@@ -1473,7 +1675,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi"
+      ]
     },
     {
       "id": "Z20",
@@ -1492,7 +1697,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z21",
@@ -1508,7 +1717,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z22",
@@ -1527,7 +1739,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z23",
@@ -1543,7 +1758,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z24",
@@ -1576,7 +1794,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z26",
@@ -1596,7 +1818,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z27",
@@ -1615,7 +1841,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z28",
@@ -1635,7 +1865,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z29",
@@ -1655,7 +1889,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "Z30",
@@ -1674,7 +1911,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z31",
@@ -1704,7 +1944,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z33",
@@ -1723,7 +1967,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z34",
@@ -1742,7 +1989,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z35",
@@ -1761,7 +2011,12 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi",
+        "kombu",
+        "katsuo"
+      ]
     },
     {
       "id": "Z36",
@@ -1779,7 +2034,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi"
+      ]
     },
     {
       "id": "Z37",
@@ -1797,7 +2055,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "niboshi"
+      ]
     },
     {
       "id": "Z38",
@@ -1814,7 +2075,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z39",
@@ -1833,7 +2098,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "Z40",
@@ -1854,7 +2122,12 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "ago",
+        "kombu",
+        "shiitake"
+      ]
     },
     {
       "id": "Z41",
@@ -1872,7 +2145,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "surume",
+        "kombu"
+      ]
     },
     {
       "id": "Z42",
@@ -1897,7 +2174,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z43",
@@ -1919,7 +2200,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "Z44",
@@ -1939,7 +2223,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "Z45",
@@ -1960,7 +2248,10 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "shiitake"
+      ]
     },
     {
       "id": "Z46",
@@ -1981,7 +2272,11 @@
       ],
       "sourceUrl": "https://www.ozoni-zukan.jp/",
       "sourceName": "全国お雑煮図鑑",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "shrimp",
+        "shiitake"
+      ]
     },
     {
       "id": "C4457",
@@ -2004,7 +2299,10 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#01_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu"
+      ]
     },
     {
       "id": "C4906",
@@ -2026,7 +2324,10 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#04_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo"
+      ]
     },
     {
       "id": "C4107",
@@ -2070,7 +2371,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#15_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "C4125",
@@ -2091,7 +2396,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#15_02",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4797",
@@ -2115,7 +2424,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#16_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4798",
@@ -2133,7 +2446,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#16_02",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C5025",
@@ -2148,7 +2465,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#18_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4885",
@@ -2168,7 +2489,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#20_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4755",
@@ -2184,7 +2509,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4803",
@@ -2238,7 +2567,12 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#27_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "saba",
+        "katsuo"
+      ]
     },
     {
       "id": "C5013",
@@ -2257,7 +2591,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#28_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C4735",
@@ -2287,7 +2625,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#32_02",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "kombu",
+        "niboshi"
+      ]
     },
     {
       "id": "C4739",
@@ -2304,7 +2646,11 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#33_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "katsuo",
+        "kombu"
+      ]
     },
     {
       "id": "C5001",
@@ -2324,7 +2670,12 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#34_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "surume",
+        "niboshi",
+        "clam"
+      ]
     },
     {
       "id": "C1160",
@@ -2344,7 +2695,37 @@
       ],
       "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#40_01",
       "sourceName": "シェフごはん",
-      "verificationStatus": "source_recorded"
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "ago",
+        "shiitake",
+        "katsuo",
+        "kombu"
+      ]
+    },
+    {
+      "id": "C5093",
+      "prefecture": "千葉県",
+      "region": "千葉県",
+      "name": "鶏肉と野菜の旨みで作る雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1e96fdaadf",
+        "F-1df7aad047",
+        "F-412941f154",
+        "F-96316d6f74",
+        "F-75e3347309",
+        "F-e77941de14",
+        "extra-nori"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/detail/5093/",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded",
+      "dashi": [
+        "ingredients"
+      ]
     }
   ]
 }

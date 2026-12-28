@@ -5,6 +5,8 @@
     "mochiCooking": 10,
     "ingredients": 40
   },
+  "withDashi": {"soup":20,"dashi":15,"mochi":15,"mochiCooking":10,"ingredients":40},
+  "dashiBonuses": {"ago":40,"haze":75,"fish":35,"shrimp":55},
   "excludedMochiTypes": ["sheep"],
   "minimumWeight": 60,
   "minimumEvidence": 3,
@@ -206,6 +208,31 @@
       "imageAssetId": "salmon_small",
       "appearance": "reuse",
       "comparisonFoodId": "game-salmon"
+    },
+    "F-3c6db0be56": {
+      "imageAssetId": "green_onion",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-f2b9709715"
+    },
+    "F-a67396e4fd": {
+      "imageAssetId": "koya_dofu",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-5198b0d085"
+    },
+    "F-55afb3357e": {
+      "imageAssetId": "tofu",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-4fc10d8f39"
+    },
+    "F-9bf3904028": {
+      "imageAssetId": "shimeji",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-8d0a7a65fe"
+    },
+    "F-3716367794": {
+      "imageAssetId": "shimeji",
+      "appearance": "reuse",
+      "comparisonFoodId": "F-8d0a7a65fe"
     }
   }
 }

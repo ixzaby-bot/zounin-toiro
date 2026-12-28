@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {compareRecipe,diagnosisAnswers,rankRecipes} from '../js/diagnosis.js';
-import {resolveQuestions,stateFromAnswers} from '../js/questions.js';
+import {ingredientChoices,resolveQuestions,stateFromAnswers} from '../js/questions.js';
+import {comparableDashi,setSeasoning} from '../js/dashi.js';
 
 const read = name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
 const config=read('diagnosis-config'), survey=read('regional-recipes');
@@ -15,9 +16,9 @@ const kyotoAnswers=[['soup',['soup_shiromiso']],['mochi',['mochi_round']],['moch
  ['vegetables',['daikon','carrot_flower']]];
 
 test('source-backed recipes retain 46 prefectures, provenance and unsupported ingredients', () => {
-  assert.equal(survey.recipes.length,111);
-  assert.equal(new Set(survey.recipes.map(r=>r.id)).size,111);
-  for(const [host,count] of [['www.jatcc.or.jp',46],['www.ozoni-zukan.jp',46],['chefgohan.gnavi.co.jp',19]]){
+  assert.equal(survey.recipes.length,112);
+  assert.equal(new Set(survey.recipes.map(r=>r.id)).size,112);
+  for(const [host,count] of [['www.jatcc.or.jp',46],['www.ozoni-zukan.jp',46],['chefgohan.gnavi.co.jp',20]]){
     assert.equal(survey.recipes.filter(r=>new URL(r.sourceUrl).hostname===host).length,count);
   }
   for(const r of survey.recipes)assert.ok(r.ingredients.every(id=>survey.foods[id]),r.id);
@@ -92,7 +93,7 @@ test('skipped groups, explicit empty selections, unknown cooking and no mochi di
   assert.equal(match(empty).percent,43);
   const unknown=match(newBowl(kyotoAnswers),{...kyoto,mochiCooking:null});
   assert.equal(unknown.coverage,90);
-  assert.ok(unknown.limitedPerfect);
+  assert.equal(unknown.insufficient,false);
   assert.equal(newBowl([['without-mochi',[]]]).mochi,'none');
   assert.deepEqual(stateFromAnswers(questions,new Map([['soup',['soup_shiromiso']],['vegetables',null]])).ingredients,[]);
 });
@@ -167,7 +168,7 @@ test('related signatures share a budget, mixed signatures split it, and sparse a
   assert.ok(early.tied && other.tied);
   assert.deepEqual(new Set([early.recipe.prefecture,other.recipe.prefecture]),new Set(['鳥取県','島根県']));
   assert.ok(early.insufficient);
-  assert.equal(early.coverage,30);
+  assert.equal(early.coverage,70); // The extra daikon counts even when the azuki group was skipped.
 });
 
 test('different preparations of azuki soup and multiple examples per prefecture',()=>{
@@ -190,5 +191,118 @@ test('all recorded recipes retain a perfect match on their comparable features',
       .filter(id=>comparableFoods.has(id)));
     const dish={soup:recipe.soup,mochi:recipe.mochi,mochiCooking:recipe.mochiCooking,ingredients,comparableFoods};
     assert.equal(match(dish,recipe).percent,100,recipe.name);
+  }
+});
+
+test('seasoning and optional dashi share a step and do not add visible food',()=>{
+  const answers=new Map([['soup',['soup_shoyu']],['dashi',['ago','kombu','ago']]]);
+  assert.equal(questions.length,11);
+  assert.ok(!questions[0].options.some(o=>o.value==='soup_chicken'));
+  assert.deepEqual(newBowl(answers).dashi,new Set(['ago','kombu']));
+  assert.deepEqual(stateFromAnswers(questions,answers),stateFromAnswers(questions,new Map([['soup',['soup_shoyu']]])));
+  setSeasoning(answers,'soup_unknown');
+  assert.equal(newBowl(answers).soup,null);
+  assert.equal(stateFromAnswers(questions,answers).soup,'soup_sumashi');
+  setSeasoning(answers,'soup_azuki');
+  assert.ok(!answers.has('dashi'));
+  answers.set('dashi',['ago']);
+  assert.equal(newBowl(answers).dashi.size,0);
+});
+
+test('dashi uses recorded roles and omits unavailable stocks',()=>{
+  const withStock=survey.recipes.filter(r=>r.dashi);
+  assert.equal(withStock.length,96);
+  for(const r of withStock){
+    assert.equal(new Set(r.dashi).size,r.dashi.length);
+    assert.ok(r.dashi.every(comparableDashi),r.id);
+    assert.notEqual(r.soup,'azuki');
+  }
+  const stock=id=>survey.recipes.find(r=>r.id===id).dashi;
+  assert.deepEqual(stock('Z40'),['ago','kombu','shiitake']);
+  assert.deepEqual(stock('C5093'),['ingredients']);
+  assert.deepEqual(new Set(stock('C4303')),new Set(['niboshi','kombu']));
+  assert.deepEqual(stock('Z13'),['katsuo','kombu']);
+  assert.ok(!stock('R26-01'));
+});
+
+test('multi-stock overlap is proportional, no information is neutral',()=>{
+  const dish=newBowl(kyotoAnswers);
+  const recipe={...kyoto,dashi:['kombu','katsuo']};
+  const withStock=(...dashi)=>newBowl([...kyotoAnswers,['dashi',dashi]]);
+  for(const id of ['unknown','instant'])assert.deepEqual(withStock(id),dish);
+  assert.equal(match(withStock('kombu','katsuo'),recipe).percent,100);
+  assert.equal(match(withStock('kombu'),recipe).score,92.5);
+  assert.equal(match(withStock('kombu','chicken'),recipe).percent,90);
+  assert.equal(match(withStock('chicken'),recipe).percent,85);
+  const unknown=match(withStock('kombu'),kyoto);
+  assert.equal(unknown.coverage,85);
+  assert.equal(unknown.percent,100);
+  assert.equal(unknown.insufficient,false);
+});
+
+test('Yaizu uses the available evidence even without a recorded stock',()=>{
+  const ids=['satoimo','daikon','carrot_flower','shiitake_sliced','mizuna','katsuobushi'];
+  const answers=[['soup',['soup_shoyu']],['mochi',['mochi_sheep_square']],['mochiCooking',['plain']],['dashi',['katsuo']],
+    ...questions.filter(q=>q.multiple).map(q=>[q.id,ids.filter(id=>q.options.some(o=>o.value===id))])];
+  const [best]=rankRecipes(newBowl(answers),survey,config);
+  assert.equal(best.recipe.id,'R22-01');
+  assert.equal(best.coverage,85);
+  assert.equal(best.percent,100);
+  assert.equal(best.insufficient,false);
+  const partial=match(newBowl([...answers,['mochiCooking',['grilled']]]),best.recipe);
+  assert.ok(partial.percent<100);
+  assert.equal(partial.insufficient,false);
+  const sparse=match(newBowl(answers.slice(0,1)),best.recipe);
+  assert.equal(sparse.percent,100);
+  assert.equal(sparse.insufficient,true);
+});
+
+test('changing only the stock can change the regional result',()=>{
+  const base=[['soup',['soup_shoyu']],['vegetables',['daikon']]];
+  for(const [id,region] of [['haze','宮城県'],['ago','福岡県']]){
+    const [best]=rankRecipes(newBowl([...base,['dashi',[id]]]),survey,config);
+    assert.equal(best.recipe.prefecture,region);
+    assert.ok(best.matches[0].includes('出汁'));
+  }
+});
+
+test('regional names search and score as one choice without changing source records',()=>{
+  for(const [key,names] of [['green_onion',['細ねぎ']],['koya_dofu',['凍み豆腐']],
+    ['tofu',['絹豆腐']],['shimeji',['白しめじ','茶しめじ']]]){
+    const group=questions.find(q=>q.multiple && q.options.some(o=>o.value===key));
+    for(const query of names){
+      assert.ok(ingredientChoices(group.options,{query}).some(o=>o.value===key));
+      assert.ok(survey.recipes.some(r=>r.ingredients.includes(foodId(query))));
+    }
+    const recipe={...kyoto,ingredients:names.map(foodId)};
+    const result=match(newBowl([[group.id,[key]]]),recipe);
+    assert.equal(result.percent,100);
+    assert.equal(result.matches.length,1);
+  }
+});
+
+test('Yaizu and Toyama differ with six foods, even without stock or with finish skipped',()=>{
+  const toyama=survey.recipes.find(r=>r.id==='Z16');
+  const dish={...fullDish('soup_shoyu','satoimo','daikon','carrot_flower','shiitake_sliced','mizuna','katsuobushi'),mochiCooking:'plain'};
+  const [first,second]=rankRecipes(dish,survey,config);
+  assert.equal(first.recipe.id,'R22-01');
+  assert.equal(first.percent,100);
+  assert.ok(!first.tied && second.percent<100);
+  assert.equal(match(dish,toyama).percent,60);
+  assert.equal(match({...dish,dashi:new Set(['katsuo'])},toyama).percent,45);
+  assert.equal(match({...dish,ingredients:new Set([foodId('青ねぎ')])},toyama).percent,100);
+  const base=[['soup',['soup_shoyu']],['finish',null]];
+  assert.equal(match(newBowl(base),toyama).coverage,30);
+  assert.equal(match(newBowl([...base,['vegetables',['daikon']]]),toyama).coverage,70);
+  assert.equal(match(newBowl([...base,['finish',[]]]),toyama).percent,43);
+});
+
+test('extra selectable ingredients lower the score for every regional example',()=>{
+  const base=fullDish('soup_shoyu');
+  for(const recipe of survey.recipes){
+    const known=new Set(recipe.ingredients.map(id=>config.ingredientImageReuse[id]?.comparisonFoodId??id));
+    const extra=[...base.comparableFoods].find(id=>!known.has(id));
+    const dish={...base,soup:recipe.soup,mochi:recipe.mochi,mochiCooking:recipe.mochiCooking,ingredients:new Set([extra])};
+    assert.ok(match(dish,recipe).percent<100,recipe.id);
   }
 });
