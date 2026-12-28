@@ -29,3 +29,9 @@
 #diagnosis a { display: inline-flex; align-items: center; min-height: 44px; color: #683326; }
 #diagnosis .diagnosis-note { color: #655747; font-size: .8rem; margin-bottom: 0; }
 #workspace.direct-editing #diagnosis { display: none; }
+#about .reference-sites, #regional-examples { list-style:none; padding:0; margin:.3rem 0; }
+#about a, #regional-list summary { display:flex; align-items:center; min-height:44px; color:#683326; font-size:.9rem; }
+#regional-list summary { display:list-item; cursor:pointer; padding:.6rem 0; color:var(--green); }
+#regional-list select { min-height:44px; padding:0 .75rem; font:inherit; }
+#regional-examples li { border-top:1px solid var(--line); padding-top:.55rem; }
+#regional-examples span { display:block; font-size:.88rem; line-height:1.7; margin-top:.25rem; }

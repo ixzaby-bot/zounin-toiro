@@ -15,7 +15,12 @@ const kyotoAnswers=[['soup',['soup_shiromiso']],['mochi',['mochi_round']],['moch
  ['vegetables',['daikon','carrot_flower']]];
 
 test('source-backed recipes retain 46 prefectures, provenance and unsupported ingredients', () => {
-  assert.equal(survey.recipes.length,46);
+  assert.equal(survey.recipes.length,111);
+  assert.equal(new Set(survey.recipes.map(r=>r.id)).size,111);
+  for(const [host,count] of [['www.jatcc.or.jp',46],['www.ozoni-zukan.jp',46],['chefgohan.gnavi.co.jp',19]]){
+    assert.equal(survey.recipes.filter(r=>new URL(r.sourceUrl).hostname===host).length,count);
+  }
+  for(const r of survey.recipes)assert.ok(r.ingredients.every(id=>survey.foods[id]),r.id);
   assert.equal(new Set(survey.recipes.map(recipe=>recipe.prefecture)).size,46);
   assert.deepEqual(survey.excludedPrefectures.map(entry=>entry.prefecture),['沖縄県']);
   assert.ok(survey.recipes.every(recipe=>new URL(recipe.sourceUrl).protocol==='https:'));
@@ -134,10 +139,10 @@ test('signature soup and foods outweigh common ingredients, while ordinary bowls
   const ordinary=fullDish('soup_sumashi','daikon','carrot_round','kamaboko');
   assert.deepEqual(rankRecipes(ordinary,survey,config),rankRecipes(ordinary,survey,baseline));
   for(const [dish,region,label] of [
-    [fullDish('soup_azuki','daikon','carrot_round'),'鳥取県','小豆汁'],
+    [fullDish('soup_azuki','daikon','carrot_round'),'島根県','小豆汁'],
     [fullDish('soup_sumashi','gokko','daikon','carrot_round','kamaboko'),'北海道','ごっこ'],
     [fullDish('soup_sumashi','gokko_roe'),'北海道','ごっこの卵'],
-    [fullDish('soup_sumashi','kinako'),'奈良県','きな粉']
+    [fullDish('soup_shiromiso','kinako'),'奈良県','きな粉']
   ]){
     const [best]=rankRecipes(dish,survey,config);
     assert.equal(best.recipe.prefecture,region);
@@ -158,10 +163,21 @@ test('related signatures share a budget, mixed signatures split it, and sparse a
   assert.ok(mixed[0].percent<80);
   const shared=rankRecipes(fullDish('soup_sumashi','katsuona'),survey,config);
   assert.deepEqual(new Set(shared.slice(0,2).map(r=>r.recipe.prefecture)),new Set(['福岡県','佐賀県']));
-  const [early]=rankRecipes(newBowl([['soup',['soup_azuki']],['vegetables',['daikon']]]),survey,config);
-  assert.equal(early.recipe.prefecture,'鳥取県');
+  const [early,other]=rankRecipes(newBowl([['soup',['soup_azuki']],['vegetables',['daikon']]]),survey,config);
+  assert.ok(early.tied && other.tied);
+  assert.deepEqual(new Set([early.recipe.prefecture,other.recipe.prefecture]),new Set(['鳥取県','島根県']));
   assert.ok(early.insufficient);
   assert.equal(early.coverage,30);
+});
+
+test('different preparations of azuki soup and multiple examples per prefecture',()=>{
+  const dish={...fullDish('soup_azuki','azuki'),mochi:'round'};
+  for(const [mochiCooking,pref] of [['plain','鳥取県'],['grilled','島根県']]){
+    const results=rankRecipes({...dish,mochiCooking},survey,config);
+    assert.equal(results[0].recipe.prefecture,pref);
+    assert.equal(results[0].percent,100);
+    assert.equal(new Set(results.map(r=>r.recipe.prefecture)).size,3);
+  }
 });
 
 test('all recorded recipes retain a perfect match on their comparable features',()=>{

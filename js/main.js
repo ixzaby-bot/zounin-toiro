@@ -9,7 +9,7 @@ import {presetState} from './layout.js';
 import {setupDebug} from './debug.js';
 /* end-local */
 import {resolveQuestions,setupQuestions} from './questions.js';
-import {diagnosisAnswers,rankRecipes,renderDiagnosis} from './diagnosis.js';
+import {diagnosisAnswers,rankRecipes,renderDiagnosis,setupRegionalList} from './diagnosis.js';
 import {setupPostcard} from './postcard.js';
 /* local-only */
 import {captureSample,setupSamples} from './plating-samples.js';
@@ -358,6 +358,7 @@ async function start(){
     activeQuestions=questions;
     diagnosisData=Promise.all([readData('data/regional-recipes.json'),readData('data/diagnosis-config.json')])
       .then(([survey,config])=>({survey,config,questions})).catch(()=>null);
+    void diagnosisData.then(data=>{if(data)setupRegionalList(data.survey,data.config);});
     questionFlow=setupQuestions(questions,generate,resetBowl);
     $('begin').disabled=false;
     $('title-status').textContent='';

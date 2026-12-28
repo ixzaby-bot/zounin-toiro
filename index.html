@@ -208,7 +208,7 @@
 <footer>
   <button type="button" id="about-open" aria-haspopup="dialog">この作品について</button>
   <button class="request-open" type="button" aria-haspopup="dialog">具材をリクエスト</button>
-  <span>雑煮ン十色 v1.0.4</span>
+  <span>雑煮ン十色 v1.0.5</span>
   <small id="revision" hidden></small>
 </footer>
 <dialog id="request-dialog" aria-labelledby="request-title">
@@ -228,9 +228,21 @@
   <p>『雑煮ン十色（ぞうにんといろ）』は、お餅や出汁、具材を自由に選んで、自分だけのお雑煮を作ることができる、お雑煮ジェネレーターです。</p>
   <p>いつもの我が家のお雑煮を再現したり、食べたことのないお雑煮を作ってみたり。十人十色のお雑煮をお楽しみください。</p>
   <h3>お雑煮ふるさと診断について</h3>
-  <p>全国各地のお雑煮の資料を参考に、選択した内容との類似度を算出しています。</p>
-  <p>地域や家庭によってお雑煮の作り方はさまざまです。診断結果は出身地を特定するものではありません。</p>
-  <p>参考資料　公益社団法人 全国調理師養成施設協会の雑煮レシピ</p>
+  <p>同じ地域でも、お雑煮は家庭ごとに十人十色。「こんなお雑煮もあるんだ！」と、各地の一椀に出会うきっかけとしてお楽しみください。</p>
+  <p>下の資料を参考に、汁・お餅・具材の組み合わせを独自のリストにまとめました。一致度は、選んだ内容とリストの各例を本作独自の配点で比べた目安です。各サイトによる判定ではなく、掲載内容と結果が異なることもあります。</p>
+  <p>どの例もその地域の一つの作り方です。地域の定番を決めたり、出身地を特定したりするものではありません。</p>
+  <h3>参考にしたサイト</h3>
+  <ul class="reference-sites">
+    <li><a href="https://www.jatcc.or.jp/works/education/nza/" target="_blank" rel="noopener noreferrer">日本列島お雑煮あれこれ（全国調理師養成施設協会）</a></li>
+    <li><a href="https://www.ozoni-zukan.jp/" target="_blank" rel="noopener noreferrer">全国お雑煮図鑑</a></li>
+    <li><a href="https://chefgohan.gnavi.co.jp/season/ozoni/" target="_blank" rel="noopener noreferrer">日本全国お雑煮マップ（シェフごはん）</a></li>
+  </ul>
+  <details id="regional-list" hidden>
+    <summary>診断に使うお雑煮の例を見る</summary>
+    <label>都道府県 <select id="regional-prefecture"></select></label>
+    <p>料理名は一部、本作用に特徴をまとめたものです。</p>
+    <ul id="regional-examples"></ul>
+  </details>
   <h3>生成画像について</h3>
   <p>生成したお雑煮画像や年賀状は、個人での利用やSNSへの投稿などにお楽しみいただけます。</p>
   <p>画像はお使いの端末で作成します。作品側で画像や入力したメッセージを収集することはありません。残したい画像は、画面を閉じる前に保存してください。</p>

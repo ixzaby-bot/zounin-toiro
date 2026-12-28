@@ -101,9 +101,11 @@ export function compareRecipe(dish, recipe, config, foods) {
   };
 }
 
+const recorded=recipe=>['source_recorded','verified'].includes(recipe.verificationStatus);
+
 export function rankRecipes(dish, survey, config) {
   const compare = (a,b)=>b.score-a.score || b.coverage-a.coverage || a.recipe.id.localeCompare(b.recipe.id);
-  const results = survey.recipes.filter(recipe=>recipe.verificationStatus==='source_recorded' || recipe.verificationStatus==='verified')
+  const results = survey.recipes.filter(recorded)
     .map(recipe=>compareRecipe(dish,recipe,config,survey.foods)).filter(Boolean).sort(compare);
   const regional = new Map();
   for (const result of results) {
@@ -116,6 +118,39 @@ export function rankRecipes(dish, survey, config) {
     const peers=top.filter(peer=>peer.percent===result.percent && peer.insufficient===result.insufficient && peer.limitedPerfect===result.limitedPerfect);
     return {...result,tied:peers.length>1,rank:top.indexOf(peers[0])+1};
   });
+}
+
+const sources=['https://www.jatcc.or.jp/','https://www.ozoni-zukan.jp/','https://chefgohan.gnavi.co.jp/'];
+function reference(recipe) {
+  const linked=sources.some(prefix=>recipe.sourceUrl?.startsWith(prefix));
+  const node=document.createElement(linked?'a':'small');
+  node.textContent='参考：'+recipe.sourceName;
+  if(linked) Object.assign(node,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
+  return node;
+}
+
+export function setupRegionalList(survey,config) {
+  const select=document.getElementById('regional-prefecture');
+  const list=document.getElementById('regional-examples');
+  const recipes=survey.recipes.filter(recorded);
+  for(const pref of new Set(recipes.map(r=>r.prefecture))) select.add(new Option(pref,pref));
+  const labels={...config.featureLabels.soup,...config.featureLabels.mochi,
+    white_shinshu_miso:'白みそ・信州みそ',light_miso:'淡色みそ',salt_soy:'塩・醤油',filled:'あん餅',rice_dumpling:'米粉団子',
+    grilled:'焼く',plain:'焼かない',fried:'揚げる'};
+  function showExamples(){
+    list.replaceChildren();
+    for(const recipe of recipes.filter(r=>r.prefecture===select.value)){
+      const item=document.createElement('li');
+      const features=document.createElement('span');
+      features.textContent=[labels[recipe.soup],labels[recipe.mochi],labels[recipe.mochiCooking],
+        ...recipe.ingredients.map(id=>survey.foods[id])].filter(Boolean).join('・');
+      item.append(recipe.name,features,reference(recipe));
+      list.append(item);
+    }
+  }
+  select.addEventListener('change',showExamples);
+  showExamples();
+  document.getElementById('regional-list').hidden=false;
 }
 
 export function renderDiagnosis(panel, results, config) {
@@ -133,10 +168,11 @@ export function renderDiagnosis(panel, results, config) {
     return;
   }
   const {recipe,percent,insufficient,limitedPerfect}=best;
-  const prefecture=recipe.prefecture.replace(/[都府県]$/,'');
+  const prefecture=recipe.prefecture;
   const message=config.messages.find(entry=>percent>=entry.min)?.text.replace('{prefecture}',prefecture);
-  const reference=insufficient || limitedPerfect;
-  panel.append(h('p',reference ? config.insufficientMessage : message,'diagnosis-headline'));
+  const showWarning=insufficient || limitedPerfect;
+  const headline=best.tied && percent>=60 ? '似ている一椀が、いくつかの地域にありました！' : message;
+  panel.append(h('p',showWarning ? config.insufficientMessage : headline,'diagnosis-headline'));
   if (best.tied) panel.append(h('p','同率の地域があります。'));
   if (best.matches.length) panel.append(h('p','一致・類似した特徴：'+best.matches.join('、')));
   const list=h('ol','','diagnosis-candidates');
@@ -149,12 +185,8 @@ export function renderDiagnosis(panel, results, config) {
     heading.append(h('strong',(item.tied?'同率':'')+item.rank+'位 '+recipe.prefecture),
       h('span',score,'diagnosis-score'));
     row.append(heading,h('span',recipe.name,'diagnosis-dish'));
-    if (recipe.sourceUrl?.startsWith('https://www.jatcc.or.jp/')) {
-      const link=h('a','出典：'+(recipe.sourceName || '全国調理師養成施設協会'));
-      Object.assign(link,{href:recipe.sourceUrl,target:'_blank',rel:'noopener noreferrer'});
-      row.append(link);
-    } else if (recipe.sourceName) row.append(h('small','出典：'+recipe.sourceName));
+    if (recipe.sourceName) row.append(reference(recipe));
     list.append(row);
   }
-  panel.append(list,h('p','資料に採録されたお雑煮との比較です。','diagnosis-note'));
+  panel.append(list,h('p','お雑煮は同じ地域でも家庭ごとにさまざま。一致度は複数の資料をもとにした本作独自の目安です。「こんなお雑煮もあるんだ！」と気軽にお楽しみください。','diagnosis-note'));
 }

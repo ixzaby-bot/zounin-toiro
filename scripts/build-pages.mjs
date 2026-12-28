@@ -43,7 +43,8 @@ try{
   await mkdir(path.dirname(target),{recursive:true});
   if(file==='index.html'){
    const html=(await readFile(input,'utf8')).replace(/<!-- local-only -->[\s\S]*?<!-- end-local -->/g,'');
-   queueRefs(file,html,/(?:src|href)="([^"]+)"/g);
+   // External reference links are navigation, not files to bundle.
+   queueRefs(file,html,/(?:src|href)="(?!https:\/\/)([^"]+)"/g);
    const version=sha?'?v='+sha:'';
    await writeFile(target,html.replace(/(js\/main\.js|css\/[\w-]+\.css)"/g,'$1'+version+'"'));
   }else{

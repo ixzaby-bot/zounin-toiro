@@ -1,5 +1,5 @@
 {
-  "version": "v0.2",
+  "version": "v0.2+zukan+chef",
   "excludedPrefectures": [
     {
       "prefecture": "沖縄県",
@@ -113,7 +113,28 @@
     "F-95698ec217": "黒すり身",
     "F-cabd94839c": "黒砂糖",
     "game-salmon": "鮭",
-    "game-shichimi": "七味"
+    "game-shichimi": "七味",
+    "F-6b01eb70f0": "ぎんなん",
+    "F-5d51372436": "ぜんまい",
+    "F-a7216246df": "ふき",
+    "F-96316d6f74": "油揚げ",
+    "F-79a83d4be7": "金時豆",
+    "F-78cef29d6c": "くるみ",
+    "F-93d54febb3": "竹輪",
+    "F-395cb1ebf3": "はば海苔",
+    "F-3c6db0be56": "細ねぎ",
+    "F-b1294ad99f": "八つ頭",
+    "F-5a03177206": "真菜",
+    "F-1a59a3c170": "牡蠣",
+    "F-5610a2e74e": "高菜",
+    "F-c3bd742f2e": "熊本京菜",
+    "F-398d632cb1": "納豆",
+    "F-722cf2d6c6": "じゃがいも",
+    "F-963b87c8ed": "キャベツ",
+    "F-5873742c37": "きのこ",
+    "F-d39b64263f": "コーン",
+    "F-cc92172d6e": "あおさ",
+    "F-68c08faa7b": "すり身"
   },
   "aliases": {
     "とと豆": "F-fdf2c44a8a",
@@ -1063,6 +1084,1266 @@
       ],
       "sourceUrl": "https://www.jatcc.or.jp/upload_files/zouni_recipe46.jpg",
       "sourceName": "全国調理師養成施設協会",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z01",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "name": "鶏肉といくらの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-fdf2c44a8a",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-0665472537",
+        "F-364e5f8aac",
+        "F-c66f53130f",
+        "F-6b01eb70f0",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z02",
+      "prefecture": "青森県",
+      "region": "青森県",
+      "name": "にんじんと大根の雑煮",
+      "soup": "red_miso",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-412941f154",
+        "F-5d51372436",
+        "F-b2ef39d8ec",
+        "F-a7216246df",
+        "F-a67396e4fd",
+        "F-96316d6f74",
+        "F-79a83d4be7",
+        "F-38ac2b6808"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z03",
+      "prefecture": "岩手県",
+      "region": "岩手県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-427a39409b",
+        "F-8d0a7a65fe",
+        "F-a67396e4fd",
+        "F-96316d6f74",
+        "F-c142b78ce7",
+        "F-78cef29d6c"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z04",
+      "prefecture": "宮城県",
+      "region": "宮城県",
+      "name": "大根とにんじんの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-427a39409b",
+        "F-8e3002525b",
+        "F-a67396e4fd",
+        "F-60cb0b7090",
+        "F-c142b78ce7",
+        "F-fdf2c44a8a",
+        "F-c66f53130f"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z05",
+      "prefecture": "秋田県",
+      "region": "秋田県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-b2ef39d8ec",
+        "F-427a39409b",
+        "F-6a334f4914",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z06",
+      "prefecture": "山形県",
+      "region": "山形県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-5d51372436",
+        "F-38ac2b6808",
+        "F-c66f53130f",
+        "F-427a39409b",
+        "F-c142b78ce7",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z07",
+      "prefecture": "福島県",
+      "region": "福島県",
+      "name": "凍み豆腐と鶏肉の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-a67396e4fd",
+        "F-75e3347309",
+        "F-1df7aad047",
+        "F-427a39409b",
+        "F-412941f154",
+        "F-c142b78ce7"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z08",
+      "prefecture": "茨城県",
+      "region": "茨城県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-0665472537",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z09",
+      "prefecture": "栃木県",
+      "region": "栃木県",
+      "name": "大根とこんにゃくの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-38ac2b6808",
+        "F-427a39409b",
+        "F-1e96fdaadf",
+        "F-1df7aad047",
+        "F-2704382d54",
+        "F-4fc10d8f39",
+        "F-93d54febb3"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z10",
+      "prefecture": "群馬県",
+      "region": "群馬県",
+      "name": "里芋と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1e96fdaadf",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-2704382d54",
+        "F-9b8bc1b61d",
+        "F-2a144ac5e3",
+        "F-4fc10d8f39",
+        "F-93d54febb3",
+        "F-c66f53130f",
+        "F-74adb5595e",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z11",
+      "prefecture": "埼玉県",
+      "region": "埼玉県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-9b12154277"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z12",
+      "prefecture": "千葉県",
+      "region": "千葉県",
+      "name": "はば海苔とかつお節の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-395cb1ebf3",
+        "F-e77941de14",
+        "F-b3e3ded4a4"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z13",
+      "prefecture": "東京都",
+      "region": "東京都",
+      "name": "鶏肉と小松菜の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-9b12154277",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z14",
+      "prefecture": "神奈川県",
+      "region": "神奈川県",
+      "name": "大根と里芋の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-b3e3ded4a4"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z15",
+      "prefecture": "新潟県",
+      "region": "新潟県",
+      "name": "塩鮭といくらの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-76a16d382a",
+        "F-fdf2c44a8a",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-427a39409b",
+        "F-78bbeb40f8",
+        "F-2a144ac5e3",
+        "F-38ac2b6808"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z16",
+      "prefecture": "富山県",
+      "region": "富山県",
+      "name": "細ねぎの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-3c6db0be56"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z17",
+      "prefecture": "石川県",
+      "region": "石川県",
+      "name": "せりの雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-c142b78ce7"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z18",
+      "prefecture": "福井県",
+      "region": "福井県",
+      "name": "かぶとかつお節の雑煮",
+      "soup": "mixed_miso",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-ad16bacfb5",
+        "F-e77941de14",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z19",
+      "prefecture": "山梨県",
+      "region": "山梨県",
+      "name": "大根とごぼうの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-427a39409b",
+        "F-0665472537",
+        "F-1df7aad047",
+        "F-9b8bc1b61d",
+        "F-96316d6f74",
+        "F-93d54febb3",
+        "F-875a932553",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z20",
+      "prefecture": "長野県",
+      "region": "長野県",
+      "name": "ぶりとしいたけの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-0dc0e074c6",
+        "F-0665472537",
+        "F-1df7aad047",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z21",
+      "prefecture": "岐阜県",
+      "region": "岐阜県",
+      "name": "もち菜とかつお節の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-6e517cc3e9",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z22",
+      "prefecture": "静岡県",
+      "region": "静岡県",
+      "name": "大根とにんじんの雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-9b12154277",
+        "F-b3e3ded4a4",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z23",
+      "prefecture": "愛知県",
+      "region": "愛知県",
+      "name": "もち菜とかつお節の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-6e517cc3e9",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z24",
+      "prefecture": "三重県",
+      "region": "三重県",
+      "name": "大根と里芋の雑煮",
+      "soup": null,
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1e96fdaadf"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z25",
+      "prefecture": "滋賀県",
+      "region": "滋賀県",
+      "name": "水菜と大根の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-f6c363278f",
+        "F-412941f154",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z26",
+      "prefecture": "京都府",
+      "region": "京都府",
+      "name": "八つ頭と大根の雑煮",
+      "soup": "white_miso",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-b1294ad99f",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-364e5f8aac",
+        "F-74adb5595e",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z27",
+      "prefecture": "大阪府",
+      "region": "大阪府",
+      "name": "大根とにんじんの雑煮",
+      "soup": "white_miso",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-6a334f4914",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z28",
+      "prefecture": "兵庫県",
+      "region": "兵庫県",
+      "name": "焼穴子と鶏肉の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-da16add7dd",
+        "F-75e3347309",
+        "F-412941f154",
+        "F-6a334f4914",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z29",
+      "prefecture": "奈良県",
+      "region": "奈良県",
+      "name": "大根とにんじんの雑煮",
+      "soup": "white_miso",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-4fc10d8f39",
+        "F-38ac2b6808",
+        "F-13efbdacc4"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z30",
+      "prefecture": "和歌山県",
+      "region": "和歌山県",
+      "name": "大根と里芋の雑煮",
+      "soup": "white_miso",
+      "mochi": null,
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-1df7aad047",
+        "F-5a03177206",
+        "F-96316d6f74"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z31",
+      "prefecture": "鳥取県",
+      "region": "鳥取県",
+      "name": "小豆の雑煮",
+      "soup": "azuki",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-4744856d73"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z32",
+      "prefecture": "島根県",
+      "region": "島根県",
+      "name": "十六島海苔の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-5512bd5195"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z33",
+      "prefecture": "岡山県",
+      "region": "岡山県",
+      "name": "にんじんとほうれん草の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-2a144ac5e3",
+        "F-412941f154",
+        "F-75e3347309",
+        "F-2d3ce16c8f"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z34",
+      "prefecture": "広島県",
+      "region": "広島県",
+      "name": "牡蠣と大根の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1a59a3c170",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-9b8bc1b61d",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z35",
+      "prefecture": "山口県",
+      "region": "山口県",
+      "name": "にんじんと白菜の雑煮",
+      "soup": null,
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-9b8bc1b61d",
+        "F-0665472537",
+        "F-75e3347309",
+        "F-93d54febb3"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z36",
+      "prefecture": "徳島県",
+      "region": "徳島県",
+      "name": "大根と里芋の雑煮",
+      "soup": "white_miso",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-1df7aad047",
+        "F-9b12154277"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z37",
+      "prefecture": "香川県",
+      "region": "香川県",
+      "name": "あん餅の白味噌雑煮",
+      "soup": "white_miso",
+      "mochi": "filled",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-b3e3ded4a4"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z38",
+      "prefecture": "愛媛県",
+      "region": "愛媛県",
+      "name": "大根とにんじんの雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-364e5f8aac"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z39",
+      "prefecture": "高知県",
+      "region": "高知県",
+      "name": "にんじんとほうれん草の雑煮",
+      "soup": "soy",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-2a144ac5e3",
+        "F-75e3347309",
+        "F-1e96fdaadf",
+        "F-2d3ce16c8f"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z40",
+      "prefecture": "福岡県",
+      "region": "福岡県",
+      "name": "ぶりと大根の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-0dc0e074c6",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf",
+        "F-d853fd1cbf",
+        "F-becfe2fbd7",
+        "F-45cd14b6f5"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z41",
+      "prefecture": "佐賀県",
+      "region": "佐賀県",
+      "name": "大根とにんじんの雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-5610a2e74e",
+        "F-1e96fdaadf"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z42",
+      "prefecture": "長崎県",
+      "region": "長崎県",
+      "name": "鶏肉と里芋の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-75e3347309",
+        "F-1e96fdaadf",
+        "F-9b8bc1b61d",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-427a39409b",
+        "F-40b978dd32",
+        "F-becfe2fbd7",
+        "F-a67396e4fd",
+        "F-96316d6f74",
+        "F-2d3ce16c8f"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z43",
+      "prefecture": "熊本県",
+      "region": "熊本県",
+      "name": "鶏肉と大根の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-1df7aad047",
+        "F-427a39409b",
+        "F-45cd14b6f5",
+        "F-c3bd742f2e",
+        "F-398d632cb1"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z44",
+      "prefecture": "大分県",
+      "region": "大分県",
+      "name": "鶏肉とにんじんの雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-75e3347309",
+        "F-1df7aad047",
+        "F-f6c363278f",
+        "F-0665472537",
+        "F-2d3ce16c8f",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z45",
+      "prefecture": "宮崎県",
+      "region": "宮崎県",
+      "name": "鶏肉と白菜の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-9b8bc1b61d",
+        "F-afa6abf3fe",
+        "F-1e96fdaadf",
+        "F-becfe2fbd7",
+        "F-74adb5595e",
+        "F-364e5f8aac"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "Z46",
+      "prefecture": "鹿児島県",
+      "region": "鹿児島県",
+      "name": "干し焼きえびと里芋の雑煮",
+      "soup": "soy",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-b5d59bf888",
+        "F-1e96fdaadf",
+        "F-40b978dd32",
+        "F-afa6abf3fe",
+        "F-2d3ce16c8f",
+        "F-becfe2fbd7",
+        "F-1df7aad047"
+      ],
+      "sourceUrl": "https://www.ozoni-zukan.jp/",
+      "sourceName": "全国お雑煮図鑑",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4457",
+      "prefecture": "北海道",
+      "region": "北海道・道南",
+      "name": "北海道・道南のお雑煮",
+      "soup": null,
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "game-salmon",
+        "F-1df7aad047",
+        "F-722cf2d6c6",
+        "F-2704382d54",
+        "F-963b87c8ed",
+        "F-5873742c37",
+        "F-d39b64263f",
+        "F-fdf2c44a8a",
+        "F-fe31246357"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#01_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4906",
+      "prefecture": "宮城県",
+      "region": "宮城県・仙台",
+      "name": "宮城県・仙台のお雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-8e3002525b",
+        "F-c142b78ce7",
+        "F-5198b0d085",
+        "F-75e3347309",
+        "F-fdf2c44a8a",
+        "F-2d3ce16c8f"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#04_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4107",
+      "prefecture": "東京都",
+      "region": "東京都・足立",
+      "name": "東京都・足立のお雑煮",
+      "soup": null,
+      "mochi": "square",
+      "mochiCooking": "fried",
+      "ingredients": [
+        "F-75e3347309",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-2704382d54",
+        "F-ad16bacfb5",
+        "F-2a144ac5e3",
+        "F-cc92172d6e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#13_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4303",
+      "prefecture": "新潟県",
+      "region": "新潟県",
+      "name": "れんこんと舞茸の雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-1df7aad047",
+        "F-4984231f08",
+        "F-38ac2b6808",
+        "F-1e96fdaadf",
+        "F-75e3347309",
+        "F-412941f154",
+        "F-427a39409b",
+        "F-4fb538ea26",
+        "F-becfe2fbd7"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#15_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4125",
+      "prefecture": "新潟県",
+      "region": "新潟県",
+      "name": "ぜんまいと白菜の雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-96316d6f74",
+        "F-9b8bc1b61d",
+        "F-1df7aad047",
+        "F-5d51372436",
+        "F-2704382d54",
+        "F-75e3347309",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#15_02",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4797",
+      "prefecture": "富山県",
+      "region": "富山県・富山",
+      "name": "富山県・富山のお雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-75e3347309",
+        "F-7ac5e5ccd1",
+        "F-427a39409b",
+        "F-2d3ce16c8f",
+        "F-96316d6f74",
+        "F-0665472537",
+        "F-2704382d54",
+        "F-68c08faa7b",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#16_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4798",
+      "prefecture": "富山県",
+      "region": "富山県・砺波",
+      "name": "富山県・砺波のお雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-c66f53130f",
+        "F-2704382d54",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#16_02",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C5025",
+      "prefecture": "福井県",
+      "region": "福井県・坂井",
+      "name": "福井県・坂井のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#18_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4885",
+      "prefecture": "長野県",
+      "region": "長野県・松本",
+      "name": "長野県・松本のお雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-0dc0e074c6",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-0665472537",
+        "F-74adb5595e",
+        "F-2704382d54"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#20_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4755",
+      "prefecture": "三重県",
+      "region": "三重県・北勢",
+      "name": "三重県・北勢のお雑煮",
+      "soup": "clear",
+      "mochi": "square",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-2a144ac5e3",
+        "F-e77941de14"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4803",
+      "prefecture": "三重県",
+      "region": "三重県・伊賀",
+      "name": "三重県・伊賀のお雑煮",
+      "soup": "clear",
+      "mochi": null,
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-4fc10d8f39",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-1e96fdaadf"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_02",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4804",
+      "prefecture": "三重県",
+      "region": "三重県・名張",
+      "name": "三重県・名張のお雑煮",
+      "soup": "light_miso",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-4fc10d8f39",
+        "F-412941f154",
+        "F-1e96fdaadf",
+        "F-13efbdacc4"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#24_03",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4926",
+      "prefecture": "大阪府",
+      "region": "大阪府・河内",
+      "name": "大阪府・河内のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-75e3347309",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#27_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C5013",
+      "prefecture": "兵庫県",
+      "region": "兵庫県・神戸",
+      "name": "兵庫県・神戸のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-da16add7dd",
+        "F-75e3347309",
+        "F-2d3ce16c8f",
+        "F-364e5f8aac",
+        "F-74adb5595e"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#28_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4735",
+      "prefecture": "島根県",
+      "region": "島根県・松江",
+      "name": "松江の小豆雑煮",
+      "soup": "azuki",
+      "mochi": "round",
+      "mochiCooking": "grilled",
+      "ingredients": [
+        "F-4744856d73"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#32_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4705",
+      "prefecture": "島根県",
+      "region": "島根県・出雲",
+      "name": "島根県・出雲のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-5512bd5195"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#32_02",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C4739",
+      "prefecture": "岡山県",
+      "region": "岡山県・県南",
+      "name": "岡山県・県南のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-0dc0e074c6",
+        "F-2d3ce16c8f",
+        "F-2a144ac5e3"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#33_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C5001",
+      "prefecture": "広島県",
+      "region": "広島県・安芸高田",
+      "name": "広島県・安芸高田のお雑煮",
+      "soup": null,
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-f05ba67f8c",
+        "F-45cd14b6f5",
+        "F-4fc10d8f39",
+        "F-412941f154",
+        "F-1df7aad047",
+        "F-9b8bc1b61d"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#34_01",
+      "sourceName": "シェフごはん",
+      "verificationStatus": "source_recorded"
+    },
+    {
+      "id": "C1160",
+      "prefecture": "福岡県",
+      "region": "福岡県・博多",
+      "name": "福岡県・博多のお雑煮",
+      "soup": "clear",
+      "mochi": "round",
+      "mochiCooking": "plain",
+      "ingredients": [
+        "F-0dc0e074c6",
+        "F-2d3ce16c8f",
+        "F-9b12154277",
+        "F-6a334f4914",
+        "F-74adb5595e",
+        "F-becfe2fbd7"
+      ],
+      "sourceUrl": "https://chefgohan.gnavi.co.jp/season/ozoni/#40_01",
+      "sourceName": "シェフごはん",
       "verificationStatus": "source_recorded"
     }
   ]

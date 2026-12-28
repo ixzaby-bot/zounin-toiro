@@ -17,7 +17,7 @@ export function shareText({best, original, year} = {}) {
   const parts = [copy.intro];
   if (!best || best.insufficient || best.limitedPerfect) parts.push(copy.question);
   else if (original) parts.push(copy.original);
-  else parts.push(`お雑煮ふるさと診断の結果は、\n【${best.recipe.prefecture}・${best.recipe.name}】と一致度${best.percent}％！`, copy.question);
+  else parts.push(`お雑煮ふるさと診断で見つけた一例、\n【${best.recipe.prefecture}・${best.recipe.name}】と一致度${best.percent}％！`, copy.question);
   return [...parts,copy.tags].join('\n\n');
 }
 

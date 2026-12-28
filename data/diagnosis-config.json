@@ -139,9 +139,11 @@
         "salt_soy": 0.8
       },
       "white_miso": {
+        "light_miso": 0.55,
         "white_shinshu_miso": 0.55
       },
       "mixed_miso": {
+        "light_miso": 0.55,
         "white_shinshu_miso": 0.7
       }
     },
@@ -177,11 +179,11 @@
   "messages": [
     {
       "min": 80,
-      "text": "{prefecture}風のお雑煮！"
+      "text": "{prefecture}に、よく似た一椀がありました！"
     },
     {
       "min": 60,
-      "text": "{prefecture}のお雑煮に近いようです！"
+      "text": "{prefecture}の一例と似ているところがあります！"
     },
     {
       "min": 40,
